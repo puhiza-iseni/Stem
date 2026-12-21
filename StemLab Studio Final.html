@@ -1,0 +1,1136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StemLab Studio · Code workspace</title>
+<meta name="claude:search" content="StemLab Studio: a coding course for students where they build a Bootstrap website step by step in about 24 steps: navbar, photo carousel, title and text, button, 2 to 4 cards with text, photo or button, an optional form, footer and JavaScript. Students choose options and write their own text, then type the code themselves and each step is checked. Also a website builder with typing practice, a free editor, live preview, Run and download.">
+<style>
+*{box-sizing:border-box} :root{font-family:system-ui,Arial,sans-serif;color:#202124;background:#f4f5f7;font-size:16px} body{margin:0} button,input,select,textarea{font:inherit} button,a,select{cursor:pointer} button{border:1px solid #c9cdd3;background:white;color:#202124;border-radius:9px;padding:10px 14px;font-weight:600} button:hover{background:#edf0f4} button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #5583e8;outline-offset:2px} button.primary{background:#ed5600;color:white;border-color:#ed5600} button.primary:hover{background:#c84900} button:disabled{opacity:.5;cursor:default} a{color:#234eaa} h1,h2,h3,p{margin:0} h1{font-size:24px} h2{font-size:21px} h3{font-size:17px} .muted,small{color:#505762} .shell{max-width:1480px;margin:auto;padding:16px} .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0 18px} .brand{font-weight:800} .brand span{color:#d84c00} .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center} .top .actions{margin-left:auto} .card{background:white;border:1px solid #d7dbe1;border-radius:14px;padding:18px;min-width:0} .start{max-width:620px;margin:4vh auto} .start h2{margin-bottom:8px} label{display:grid;gap:5px;font-weight:600} input:not([type=color]),select,textarea{border:1px solid #c9cdd3;border-radius:8px;background:white;color:#202124;padding:10px;min-width:0;width:100%} .fields{display:grid;gap:14px;margin:15px 0} .layout{display:grid;grid-template-columns:minmax(260px,340px) minmax(300px,1fr) minmax(240px,.85fr);gap:14px;align-items:start} .step{display:flex;gap:9px;align-items:center;margin:16px 0 9px;font-weight:700} .num{display:grid;place-items:center;border-radius:50%;width:26px;height:26px;background:#24272c;color:white;font-size:14px;flex-shrink:0} .categories{display:grid;grid-template-columns:1fr 1fr;gap:7px} .categories button[aria-pressed=true],.tabs button[aria-pressed=true]{background:#24272c;color:white;border-color:#24272c} .guide{display:grid;gap:9px} .hint{background:#f2f4f7;border-radius:9px;padding:10px 12px;font-size:14px;line-height:1.5} .mini{width:100%;height:140px;border:1px solid #d7dbe1;border-radius:8px;background:white} details{margin:12px 0} summary{cursor:pointer;font-weight:650} pre,textarea.code{font:13px/1.55 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere} pre{background:#f1f3f6;padding:12px;border-radius:8px;max-height:280px;overflow:auto} textarea.code{resize:vertical;min-height:360px;background:#191b20;color:#f4f5f7;white-space:pre;overflow:auto;tab-size:2} .tabs{display:flex;gap:6px;margin:12px 0} .tabs button{flex:1;padding:8px}.tabs button[aria-pressed=true]{background:#24272c;color:white;border-color:#24272c} .preview{width:100%;height:440px;border:1px solid #d7dbe1;border-radius:8px;background:white;margin-top:12px} .status{min-height:24px;margin-top:10px;font-size:14px;color:#374151} .smallrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px} .smallrow>*{flex:1} [hidden]{display:none!important} .sub{margin-top:6px;line-height:1.45;font-size:14px;color:#505762} .colorrow{display:flex;gap:10px;align-items:center} input[type=color]{height:36px;width:54px;border:1px solid #c9cdd3;border-radius:6px;background:white} @media(max-width:1050px){.layout{grid-template-columns:minmax(260px,330px) minmax(0,1fr)}.previewcard{grid-column:2}.preview{height:300px}} @media(max-width:660px){.layout{grid-template-columns:1fr}.previewcard{grid-column:auto}.shell{padding:10px}.top .actions{margin-left:0}.card{padding:13px}}
+
+.guidepanel{margin-bottom:14px}
+.guidebar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.guidefield{display:grid;gap:12px;margin:14px 0}.guidefield label{font-size:15px}
+.guidepanel pre{max-height:420px}
+/* Component workspace */
+.guidepanel{padding:18px}
+.stepnav{display:flex;gap:6px;overflow-x:auto;padding:12px 0 14px;border-bottom:1px solid #d7dbe1;margin-bottom:16px}
+.stepnav button{white-space:nowrap;padding:8px 13px;font-size:14px}
+.stepnav button[aria-current=step]{background:#24272c;color:#fff;border-color:#24272c}
+.stepnav button.done::after{content:" ✓"}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,320px);gap:18px;align-items:start}
+.workspaceMain{min-width:0}
+.workspaceOptions{background:#f5f6f8;border:1px solid #d7dbe1;border-radius:12px;padding:16px;min-width:0}
+.workspaceOptions .guidefield{margin:12px 0}
+.workspaceOptions label{font-size:14px}
+.workspaceOptions details{margin:0}
+.workspaceOptions details label{margin-top:10px}
+.paneHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.paneHead button,.stepActions button{font-size:14px;padding:8px 11px}
+.codeView{margin:0;min-height:230px;max-height:420px;background:#191b20;color:#f4f5f7;padding:16px;white-space:pre;overflow:auto;overflow-wrap:normal}
+#guideTabs{margin:8px 0;max-width:260px}
+#guideTabs button{font-size:14px}
+.codeHelp{margin:10px 0;font-size:14px}
+#guidePreview{height:300px;margin-top:8px}
+.stepActions{display:flex;gap:8px;justify-content:space-between}
+.topicSettings{margin:0;font-size:14px}
+.topicSettings[open]{max-width:240px}
+.topicSettings label{margin-top:6px}
+@media(max-width:760px){.workspace{grid-template-columns:1fr}.workspaceOptions{grid-row:1}.guidepanel{padding:12px}#guidePreview{height:250px}}
+
+
+.guideprogress{height:7px;background:#e5e7eb;border-radius:8px;overflow:hidden}
+.choiceGroup{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.choiceGroup button[aria-pressed=true]{background:#24272c;color:#fff;border-color:#24272c}
+.courseTop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.labWorkspace{margin-top:8px}
+.labWorkspace{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(260px,320px)}
+.labPvCol{min-width:0;position:sticky;top:12px}
+#labPreview{height:calc(100vh - 140px)!important;min-height:380px}
+.labEditor{white-space:pre-wrap!important;overflow-wrap:anywhere;min-height:calc(100vh - 260px)!important;font-size:15px!important;line-height:1.6!important}
+@media(max-width:1250px){.labWorkspace{grid-template-columns:minmax(0,1fr) minmax(250px,320px)}.labPvCol{grid-column:1;position:static}#labPreview{height:380px!important}.labEditor{min-height:340px!important}}
+@media(max-width:760px){.labWorkspace{grid-template-columns:1fr}.labPvCol{grid-column:auto}}
+.labMap{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.labMap button{font-size:12.5px;padding:6px 10px;border-radius:999px;font-weight:600;background:#fff}
+.labMap button.done{background:#e6f4ea;border-color:#1e8e3e;color:#137333}
+.labMap button.done::before{content:"✓ "}
+.labMap button.now{background:#24272c;border-color:#24272c;color:#fff}
+.labMap button.todo{color:#80868b}
+.secTag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#ede7f6;color:#5e35b1;margin:0 0 6px}
+.secTag[data-s=CSS]{background:#e3f2fd;color:#1565c0}.secTag[data-s=JavaScript]{background:#fff8d6;color:#8a6d00}.secTag[data-s=Test]{background:#e6f4ea;color:#137333}
+#labStatus{font-weight:600;margin:6px 0 0;min-height:0}
+.topActions{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;margin:4px 0 0}
+.topActions button{padding:11px 12px;font-size:15px}
+.topActions .nextBtn{background:#1e8e3e;border-color:#1e8e3e;color:#fff}
+.topActions .nextBtn:hover{background:#137333}
+#labCount,#labTitle,#labTask,.optIntro{display:none!important}
+.writeBox #labHintText{color:#9fd3ff;font-size:13.5px;margin-top:10px}
+[data-lab-tab=css]{display:none}
+.writeBox{margin:12px 0;padding:14px;border-radius:12px;background:#191b20;color:#fff}
+.writeBox b{font-size:15px}
+.writeCode{background:none!important;color:#ffd479;margin:8px 0 0!important;padding:0!important;font-size:14.5px;line-height:1.6;white-space:pre-wrap;max-height:none!important;user-select:none;-webkit-user-select:none}
+.writeBox .sub{color:#c8ccd2;margin-top:8px}
+#guideCode{user-select:none;-webkit-user-select:none}
+#labStatus.ok{color:#137333;background:#e6f4ea;border:2px solid #1e8e3e;padding:10px 12px;border-radius:10px;font-size:15px}
+#labStatus.bad{color:#b3261e;background:#fce8e6;border:2px solid #d93025;padding:10px 12px;border-radius:10px;font-size:15px}
+#labPreview.flashOk{outline:5px solid #1e8e3e;outline-offset:-5px}
+#labEditor.flashBad{box-shadow:0 0 0 4px #d93025}
+.party{margin:12px 0;padding:16px;border-radius:12px;background:linear-gradient(135deg,#fff3e0,#e8f5e9);border:1px solid #ffcc80;text-align:center}
+.party b{display:block;font-size:22px;margin-bottom:4px}
+.keys{font-size:12px;color:#5f6368;margin-top:6px}
+.labEditor{min-height:320px;resize:vertical}
+#labPreview{height:260px;margin-top:8px}
+#labProgress{height:100%;background:#ed5600;border-radius:8px}
+#labCodeFields{display:grid}
+.typeToggle{display:flex;gap:8px;align-items:center;margin-top:14px}.typeToggle input{width:auto}
+.typeArea{min-height:200px;margin-top:6px}
+#runBox{position:fixed;inset:0;z-index:50;background:#fff;display:flex;flex-direction:column}
+#runBox .runbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;background:#24272c;color:#fff}
+#runBox iframe{flex:1;border:0;width:100%}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top"><h1 class="brand">StemLab <span>Studio</span></h1><div id="projectName" class="muted"></div>
+<div class="actions" id="toolbar" hidden>
+<button id="run" class="primary">▶ Run</button>
+<button id="guideToggle">Practice guide</button>
+<button id="codeLabBtn">Code Lab</button>
+<button id="save">Save work</button>
+<button id="importBtn">Import</button>
+<details id="files"><summary>Files</summary><div class="smallrow"><button id="htmlFile">.html</button><button id="txtFile">.txt</button><button id="copyAll">Copy</button></div></details>
+<button id="change">Change student</button>
+</div></header>
+<section class="card start" id="start">
+<h2>Build code step by step</h2><p class="sub">Enter your name, then build your code one tag at a time.</p>
+<form id="startForm" class="fields">
+<label>Your name<input id="student" required maxlength="80" placeholder="Your first and last name"></label>
+<label>Project name<input id="title" maxlength="100" placeholder="My website"></label>
+<button class="primary" type="submit" id="startLab">Build code step by step →</button>
+</form>
+<div class="smallrow"><button id="resume" hidden>Continue saved work</button><button id="importStart">Import saved work</button></div>
+<p class="status" id="startStatus" role="status"></p>
+</section>
+<main id="studio" hidden>
+<section class="card guidepanel" id="practicePanel" hidden aria-label="Practice project">
+<div class="guidebar">
+ <div><h2>Website builder</h2><p class="sub">Choose a part, change its options and see the code update.</p></div>
+ <div class="actions"><details class="topicSettings"><summary>Project topic</summary>
+ <label>Example topic<select id="guideTheme"><option value="animals">Animals</option><option value="sports">Sports</option><option value="games">Games</option><option value="school">School</option><option value="free">My own topic</option></select></label>
+ <p class="sub">New suggestions apply to parts you have not added.</p></details>
+ <button id="openCodeLab">Code Lab</button><button id="freeBuild">Free builder</button></div>
+</div>
+<div class="stepnav" id="wire" aria-label="Website parts">
+ <button data-step="0">Navbar</button><button data-step="1">Title</button>
+ <button data-step="2">Text</button><button data-step="3">Image</button>
+ <button data-step="4">Card</button><button data-step="5">JavaScript</button>
+ <button data-step="6">Footer</button><button data-step="7">Style</button>
+</div>
+<div class="workspace">
+ <div class="workspaceMain">
+  <div class="paneHead"><h3>Write this code</h3></div>
+  <div class="tabs" id="guideTabs"><button data-guide-tab="html">HTML</button><button data-guide-tab="css">CSS</button><button data-guide-tab="js">JS</button></div>
+  <pre id="guideCode" class="codeView" tabindex="0" aria-label="Generated component code"></pre>
+  <label class="typeToggle"><input type="checkbox" id="typeMode" checked> I type the code myself</label>
+  <div id="typeBox">
+   <p class="sub">Read the code above and type it here. Pasting is turned off, so you learn by writing. Then click Check.</p>
+   <textarea id="typeArea" class="code typeArea" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Type the code here"></textarea>
+   <div class="smallrow"><button id="typeCheck" class="primary">Check my code</button></div>
+   <p class="status" id="typeStatus" role="status" aria-live="polite"></p>
+  </div>
+  <div class="smallrow"><button id="editSavedCode">Edit saved code</button></div>
+  <details class="codeHelp"><summary>Explain this code</summary><p class="sub" id="guideExplain"></p><a id="guideLesson" target="_blank" rel="noopener">Read lesson ↗</a></details>
+  <div class="paneHead" style="margin-top:18px"><h3>Live preview</h3><div class="actions"><button id="guideRun">▶ Run</button><button id="guideUndo">↶ Undo</button></div></div>
+  <p class="sub">Try the links and buttons here. Add the part to keep it in your project.</p>
+  <iframe id="guidePreview" class="preview guidepreview" title="Website preview" sandbox="allow-scripts"></iframe>
+  <p class="sub" id="guideEnd" hidden>Use Save work or Files to download your project.</p>
+ </div>
+ <aside class="workspaceOptions" aria-label="Component options">
+  <p class="muted" id="stepCount"></p><h2 id="stepTitle"></h2>
+  <p class="sub" id="stepInstruction"></p>
+  <div class="guidefield" id="stepFields"></div>
+  <img id="pictureSample" hidden alt="Current picture for your project" style="width:100%;max-width:240px;border:1px solid #ccc;border-radius:8px;margin-bottom:10px">
+  <button class="primary" id="applyStep" style="width:100%">Add to project</button>
+  <p class="status" id="guideStatus" role="status"></p>
+  <div class="stepActions"><button id="guideBack">← Back</button><button id="guideNext">Next →</button></div>
+ </aside>
+</div>
+</section>
+<section id="codeLab" class="card" hidden aria-label="Website coding course">
+<div class="courseTop"><button id="labClose">Project editor</button></div>
+<div class="workspace labWorkspace">
+ <div class="workspaceMain">
+  <div class="paneHead"><h3>Your code</h3><button id="labCopy">Copy tab</button></div>
+  <div class="tabs"><button data-lab-tab="html">HTML</button><button data-lab-tab="css">CSS</button><button data-lab-tab="js">JS</button></div>
+  <textarea id="labEditor" class="code labEditor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Editable code"></textarea>
+  <p class="keys">Tip: Tab adds spaces. Ctrl + Enter checks your code.</p>
+  <details class="codeHelp"><summary>Full page source</summary><p class="sub">The HTML tab contains the body. The document wrapper and Bootstrap links are included automatically.</p><pre id="labFullCode"></pre><button id="labCopyPage">Copy full page</button></details>
+ </div>
+ <div class="labPvCol">
+  <div class="paneHead"><h3>Live preview</h3><button id="labRun">▶ Run</button></div>
+  <iframe id="labPreview" class="preview" title="Website preview" sandbox="allow-scripts allow-forms"></iframe>
+ </div>
+ <aside class="workspaceOptions">
+  <div id="labMap" class="labMap" aria-label="Parts of your website"></div>
+  <p id="labSection" class="secTag"></p>
+  <div class="guideprogress" style="margin:12px 0"><div id="labProgress"></div></div>
+  <div class="topActions"><button id="labBack">←</button><button id="labAction" class="primary">Check</button><button id="labNext" class="nextBtn">Next →</button></div>
+  <p id="labStatus" class="status" role="status" aria-live="polite"></p>
+  <button id="labRepair" hidden>Go to step</button>
+  <p id="labCount" class="muted"></p><h3 id="labTitle"></h3>
+  <p id="labInstruction" class="sub"></p>
+  <div class="writeBox" id="writeBox"><b id="writeTitle">Write this code:</b><pre id="labHintCode" class="writeCode" aria-label="Code to write"></pre><p id="labHintText" class="sub"></p></div>
+  <div id="labTask" class="hint" style="margin:12px 0"></div>
+  <div id="labChoices"></div>
+  <div id="labAsset" hidden style="margin:12px 0">
+   <label>Choose a photo (up to 700 KB)<input type="file" id="labImageFile" accept="image/png,image/jpeg,image/webp"></label>
+   <button id="labInsertAsset" disabled style="margin-top:8px">Insert image address at cursor</button>
+   <p class="sub" id="assetStatus">Place the cursor between the quotes of src first.</p>
+  </div>
+  <label id="labTestLabel" hidden style="margin:12px 0"><input type="checkbox" id="labTested" style="width:auto;justify-self:start"> I tested the carousel, links and form or button.</label>
+  <div id="labParty" class="party" hidden><b>Well done!</b>You built a whole website. Click “Add to website”, then Run it or download it.</div>
+  <div class="smallrow"><button id="labReset">Reset course</button></div>
+  <hr style="border:0;border-top:1px solid #ccc;margin:16px 0">
+  <button id="labApply" style="width:100%">Add to website</button>
+  <p class="sub">Your code is saved with your work. Add it to your project when all steps are complete.</p>
+ </aside>
+</div>
+</section>
+<div class="layout">
+<section class="card">
+<h2>Build a piece</h2>
+<p class="sub">Follow the three steps below.</p>
+<div class="step"><span class="num">1</span> Choose a tool</div>
+<div class="categories" id="categories">
+<button data-cat="HTML" aria-pressed="true">HTML</button><button data-cat="Bootstrap" aria-pressed="false">Bootstrap</button>
+<button data-cat="CSS" aria-pressed="false">CSS</button><button data-cat="JavaScript" aria-pressed="false">JavaScript</button>
+</div>
+<p class="sub" id="catHelp"></p>
+<div class="step"><span class="num">2</span> Choose a piece</div>
+<div class="guide">
+<label>Search (optional)<input id="search" type="search" placeholder="e.g. heading"></label>
+<label>Piece<select id="piece"></select></label>
+<p class="hint" id="explain"></p>
+<div id="options" class="guide"></div>
+</div>
+<div class="step"><span class="num">3</span> Add it</div>
+<details><summary>Show code and how it works</summary><p class="sub" id="codeHelp"></p><div class="tabs" id="sampleTabs"><button data-sample="html">HTML</button><button data-sample="css">CSS</button><button data-sample="js">JS</button></div><pre id="sampleCode"></pre><button id="copyPiece">Copy this code</button> <a id="lesson" target="_blank" rel="noopener">Read lesson ↗</a></details>
+<label>Place HTML<select id="place"><option value="end">At the end</option><option value="cursor">At cursor in HTML editor</option></select></label>
+<div class="smallrow"><button id="add" class="primary">+ Add to project</button></div>
+<button id="nextTip" style="margin-top:10px;width:100%">What can I add next?</button>
+<details><summary>More examples</summary>
+<p class="sub">Search the larger library when you need another idea.</p>
+<div class="fields">
+<label>Language<select id="extraLang"><option>All</option><option>HTML</option><option>Bootstrap</option><option>CSS</option><option>JavaScript</option></select></label>
+<label>Search<input id="extraSearch" type="search" placeholder="e.g. accordion"></label>
+<label>Example<select id="extraPiece"></select></label>
+</div><p class="hint" id="extraHelp"></p>
+<details><summary>See example code</summary><pre id="extraCode"></pre></details>
+<div class="smallrow"><button id="extraAdd">Add example</button><a id="extraLink" target="_blank" rel="noopener">Read lesson ↗</a></div>
+</details>
+<p class="status" id="status" role="status"></p>
+</section>
+<section class="card">
+<h2>Your code</h2><p class="sub">You can edit the code yourself. Use the tabs to switch languages.</p>
+<div class="tabs" id="tabs"><button data-tab="html" aria-pressed="true">HTML</button><button data-tab="css" aria-pressed="false">CSS</button><button data-tab="js" aria-pressed="false">JS</button></div>
+<label for="editor" id="editorLabel">HTML editor</label>
+<textarea class="code" id="editor" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Add your first piece and its code will appear here."></textarea>
+<div class="smallrow"><button id="undo" disabled>↶ Undo</button><button id="copyTab">Copy tab</button></div>
+<p class="sub">HTML holds your page content. CSS changes its look. JS adds actions.</p>
+</section>
+<section class="card previewcard">
+<h2>Your website</h2><p class="sub">Preview updates as you type. Run opens your website in a new tab.</p>
+<iframe id="preview" class="preview" title="Website preview" sandbox="allow-scripts"></iframe>
+<p id="previewNote" class="sub">Your page is empty. Add a heading to begin.</p>
+</section>
+</div>
+</main>
+<div id="runBox" hidden role="dialog" aria-label="Your website"><div class="runbar"><b>Your website</b><button id="runClose">Close (Esc)</button></div><iframe id="runFrame" title="Your website full screen" sandbox="allow-scripts allow-forms allow-modals"></iframe></div>
+<input type="file" id="file" accept=".json,.html,.htm,application/json,text/html" hidden>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const BS='https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/';
+const endScript='</scr'+'ipt>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const w3='https://www.w3schools.com/';
+const bs='https://getbootstrap.com/docs/5.3/';
+const catalog={
+ HTML:[
+ ['Heading','A heading gives your page a title.','Change the text between the opening and closing tags.','html/html_headings.asp'],
+ ['Paragraph','A paragraph holds a piece of text.','The p tag groups your text into a paragraph.','html/html_paragraphs.asp'],
+ ['Button','A button people can click.','The button tag creates a clickable button. Add JavaScript to make it do something.','html/html_buttons.asp'],
+ ['Link','A link opens another page.','The href is the address and the text is what people click.','html/html_links.asp'],
+ ['Image','Show a picture using its address.','The src is the image address. Alt text describes the picture.','html/html_images.asp'],
+ ['List','Show several items in a list.','Each li is one item inside the list.','html/html_lists.asp'],
+ ['Section','Group a heading and some text.','The section tag groups related content.','html/html5_semantic_elements.asp'],
+ ['Form','Let a visitor type a name.','The input creates a field. This example does not send data to a server.','html/html_forms.asp'],
+ ['Table','Arrange information in rows and columns.','A tr is a row, th is a heading cell and td is a data cell.','html/html_tables.asp'],
+ ['Footer','Add a closing part to your page.','The footer often contains a name or copyright.','html/html5_semantic_elements.asp'],
+ ['Menu','Group links to sections of your page.','The nav tag groups links. The #home link needs an element with id home.','html/html5_semantic_elements.asp'],
+ ['Show more','Let readers open and close some text.','Summary is the clickable label inside details.','html/tryit.asp?filename=tryhtml_details']
+ ],
+ Bootstrap:[
+ ['Button','Use a ready-made styled button.','btn gives button styling. btn-primary chooses its style.','components/buttons/'],
+ ['Card','Show a small content box.','The card class makes a box and card-body adds space inside.','components/card/'],
+ ['Navbar','Add a navigation bar.','navbar styles the menu and container keeps its contents aligned.','components/navbar/'],
+ ['Alert','Show an important message.','alert gives the message its box style.','components/alerts/'],
+ ['Columns','Place two blocks side by side on larger screens.','row holds the columns. col-md-6 takes half the width on medium screens and up.','layout/grid/'],
+ ['Badge','Show a small label.','badge styles the label. The background class changes its color.','components/badge/'],
+ ['Progress','Show how far a task has reached.','The width percentage controls the filled part.','components/progress/'],
+ ['Accordion','Show expandable sections.','Bootstrap JavaScript opens and closes the sections.','components/accordion/'],
+ ['Dropdown','Show a menu when a button is clicked.','data-bs-toggle tells Bootstrap to open the menu.','components/dropdowns/'],
+ ['Form input','Style a text input.','form-control gives the input a standard Bootstrap style.','forms/form-control/'],
+ ['Modal','Open a small dialog.','The button targets the dialog by its id. Bootstrap JavaScript opens it.','components/modal/']
+ ],
+ CSS:[
+ ['Page background','Change the background of your page.','body selects the page. background sets its background color.','css/css_background.asp'],
+ ['Text style','Change the size and color of a heading.','h1 selects headings of level 1. font-size controls their size.','css/css_font.asp'],
+ ['Center text','Place headings in the center.','text-align: center puts text in the middle.','css/css_text.asp'],
+ ['Button style','Give buttons a new look.','Padding adds space inside the button. Border radius rounds the corners.','css/css3_buttons.asp'],
+ ['Rounded image','Round the corners of pictures.','img selects images. border-radius controls the curve.','css/css3_borders.asp'],
+ ['Spacing','Add room around sections.','Margin adds space outside. Padding adds space inside.','css/css_boxmodel.asp'],
+ ['Card style','Style elements with the card class.','Add class="card-box" to an HTML element to use this rule.','css/css_boxmodel.asp'],
+ ['Grid','Arrange items in two columns.','Add class="my-grid" to a parent with two or more children.','css/css_grid.asp'],
+ ['Hover effect','Change a link when the pointer is over it.','The :hover part applies while the pointer is over a link.','css/css_pseudo_classes.asp']
+ ],
+ JavaScript:[
+ ['Click message','Show a message after a button click.','This adds a button and a message area. The click listener changes the text.','js/js_events.asp'],
+ ['Click counter','Count how many times a button is clicked.','A variable stores the number. Each click increases it by one.','js/js_variables.asp'],
+ ['Change background','Change the page background with a button.','The click listener changes document.body.style.backgroundColor.','js/js_htmldom.asp'],
+ ['Show or hide','Show and hide a piece of text.','The hidden property controls whether the text is visible.','js/js_htmldom.asp'],
+ ['Greeting','Write a name and click to greet someone.','The value property reads the input. textContent displays the greeting.','js/js_htmldom.asp'],
+ ['Console message','Print a message in the browser console.','Open the browser developer tools and select Console to see it.','js/js_output.asp']
+ ]
+};
+let state={name:'',title:'',html:'',css:'',js:'',bootstrap:false},cat='HTML',tab='html',history=[],selected=null,uid=0,timer;
+const key='stemlab-guided-v1';
+function status(msg){$('status').textContent=msg}
+function remember(){history.push({...state});if(history.length>80)history.shift();$('undo').disabled=false}
+function setTab(t){tab=t;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===t)));$('editorLabel').textContent=t.toUpperCase()+' editor';$('editor').value=state[t]}
+// Smart typing: tags close by themselves, Tab adds spaces, Enter keeps the indent, Ctrl+Enter checks.
+const VOID_TAGS=/^(area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr)$/i;
+function smartEditor(ed,onCheck){
+ let left='';
+ const put=(text,after='')=>{const s=ed.selectionStart;ed.setRangeText(text+after,s,ed.selectionEnd,'end');const p=s+text.length;ed.setSelectionRange(p,p);ed.dispatchEvent(new Event('input'))};
+ ed.addEventListener('keydown',e=>{
+  if(e.ctrlKey&&e.key==='Enter'||e.metaKey&&e.key==='Enter'){if(onCheck){e.preventDefault();onCheck()}return}
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  const v=ed.value,s=ed.selectionStart,z=ed.selectionEnd;
+  if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();put('  ');return}
+  if(e.key==='Enter'){
+   const ind=(v.slice(v.lastIndexOf('\n',s-1)+1,s).match(/^\s*/)||[''])[0];
+   if(s===z&&/<[a-zA-Z][^<>]*>$/.test(v.slice(0,s))&&/^<\/[a-zA-Z]/.test(v.slice(s))){e.preventDefault();left='';put('\n'+ind+'  ','\n'+ind);return}
+   if(ind){e.preventDefault();put('\n'+ind)}return;
+  }
+  if(e.key.length!==1||s!==z){left='';return}
+  if(left&&e.key===left[0]&&v[s]===e.key){e.preventDefault();ed.setSelectionRange(s+1,s+1);left=left.slice(1);return}
+  left='';
+  if(e.key==='/'&&v[s-1]==='<'){
+   const m=v.slice(s).match(/^<\/([a-zA-Z][\w-]*)>/);
+   if(m){e.preventDefault();ed.setRangeText('',s-1,s,'end');ed.setSelectionRange(s+1,s+1);left=m[1]+'>';ed.dispatchEvent(new Event('input'));return}
+  }
+  if(e.key==='>'){
+   const m=v.slice(0,s).match(/<([a-zA-Z][\w-]*)([^<>]*)$/);
+   if(m&&!VOID_TAGS.test(m[1])&&!m[2].endsWith('/')&&((m[2].match(/"/g)||[]).length%2===0)){e.preventDefault();put('>','</'+m[1]+'>');}
+  }
+ });
+ ed.addEventListener('mousedown',()=>{left=''});
+}
+function persist(){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}}
+function documentHTML(s){
+ const links=s.bootstrap?'<link rel="stylesheet" href="'+BS+'css/bootstrap.min.css">':'';
+ const bsjs=s.bootstrap?'<script src="'+BS+'js/bootstrap.bundle.min.js">'+endScript:'';
+ return '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>'+esc(s.title)+'</title>\n'+links+'\n<style>\n'+s.css.replace(/<\/style/gi,'<\\/style')+'\n</style>\n</head>\n<body>\n'+s.html+'\n'+bsjs+'\n<script>\n'+s.js.replace(/<\/script/gi,'<\\/script')+'\n'+endScript+'\n</body>\n</html>';
+}
+function render(){clearTimeout(timer);timer=setTimeout(()=>{if(guideOpen){$('preview').srcdoc='';$('guidePreview').srcdoc=guidePreviewHTML()}else{$('guidePreview').srcdoc='';$('preview').srcdoc=documentHTML(state)}$('previewNote').textContent=state.html?'Preview of your current project.':'Your page is empty. Add a heading to begin.'},220);persist()}
+function enter(s){state={...s};labOpen=false;$('codeLab').hidden=true;pendingDrafts={};pendingPictures={};closeGuide();history=[];$('undo').disabled=true;$('start').hidden=true;$('studio').hidden=false;$('toolbar').hidden=false;$('projectName').textContent=state.name+' · '+state.title;setTab('html');render();status('Choose a piece to begin.')}
+const helps={HTML:'Build the content of your page.',Bootstrap:'Choose a ready-made design. Internet is needed to load Bootstrap.',CSS:'Change how your page looks.',JavaScript:'Make things happen when someone clicks.'};
+function chooseCat(c){cat=c;document.querySelectorAll('[data-cat]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cat===c)));$('catHelp').textContent=helps[c];$('search').value='';fillPieces()}
+function fillPieces(){const q=$('search').value.toLowerCase();$('piece').replaceChildren();catalog[cat].forEach((it,i)=>{if((it[0]+' '+it[1]).toLowerCase().includes(q)){const o=document.createElement('option');o.value=i;o.textContent=it[0];$('piece').append(o)}});pick()}
+function field(label,id,val,type='text',opts){const l=document.createElement('label');l.textContent=label;let i=document.createElement(opts?'select':'input');i.id=id;if(opts){opts.forEach(v=>{let o=document.createElement('option');o.value=v;o.textContent=v;i.append(o)})}else{i.type=type;i.value=val}l.append(i);$('options').append(l)}
+function pick(){selected=$('piece').value===''?null:catalog[cat][Number($('piece').value)];$('options').replaceChildren();$('add').disabled=!selected;if(!selected){$('explain').textContent='No matches. Try another search.';$('sampleCode').textContent='';return}
+ $('explain').textContent=selected[1];$('codeHelp').textContent=selected[2];
+ const n=selected[0];
+ if(cat==='HTML'||cat==='Bootstrap'||cat==='JavaScript'){
+  if(n!=='List'&&!['Image','Table','Columns','Navbar','Menu','Accordion','Dropdown','Modal','Progress','Form','Form input','Greeting','Click counter','Show or hide','Console message','Change background'].includes(n))field('Your text','value',({Heading:'My website',Paragraph:'Write your story here.',Button:'Click me',Link:'Visit a page',List:'First, Second, Third',Section:'About me',Footer:'Made by '+state.name,'Click message':'Hello!','Badge':'New','Alert':'Welcome!'})[n]||n);
+  if(n==='Heading')field('Heading size','level','',null,['h1','h2','h3','h4']);
+  if(n==='Link'||n==='Image')field(n==='Link'?'Web address':'Image address','url',n==='Link'?'https://www.w3schools.com/':'https://placehold.co/400x240');
+  if(n==='List')field('Items separated by commas','value','First, Second, Third');
+  if(n==='Button'&&cat==='Bootstrap'||n==='Alert'||n==='Badge')field('Style','variant','',null,['primary','secondary','success','danger','warning','info','dark','light']);
+  if(n==='Progress')field('Percent (0–100)','value','50','number');
+ }
+ if(cat==='CSS'){if(['Page background','Text style','Button style','Hover effect'].includes(n))field('Color','color','#222222','color');if(n==='Text style')field('Text size (px)','size','28','number')}
+ updateCode();
+}
+function build(id='example'){
+ if(!selected)return {html:'',css:'',js:'',bs:false};
+ const n=selected[0],v=$('value')?.value||'',t=esc(v),url=esc($('url')?.value||'#'),variant=$('variant')?.value||'primary',color=$('color')?.value||'#222222',size=Math.max(8,Math.min(120,Number($('size')?.value)||28));
+ let h='',c='',j='',b=cat==='Bootstrap';
+ if(cat==='HTML'){
+ const level=$('level')?.value||'h1';
+ const m={Heading:'<'+level+'>'+t+'</'+level+'>',Paragraph:'<p>'+t+'</p>',Button:'<button type="button">'+t+'</button>',Link:'<a href="'+url+'">'+t+'</a>',Image:'<img src="'+url+'" alt="A picture" width="400">',List:'<ul>\n'+v.split(',').map(x=>'  <li>'+esc(x.trim())+'</li>').join('\n')+'\n</ul>',Section:'<section>\n  <h2>'+t+'</h2>\n  <p>Write here.</p>\n</section>',Form:'<form>\n  <label>Name <input type="text" placeholder="Your name"></label>\n</form>',Table:'<table>\n  <tr><th>Name</th><th>Points</th></tr>\n  <tr><td>Arta</td><td>10</td></tr>\n</table>',Footer:'<footer><p>'+t+'</p></footer>',Menu:'<nav><a href="#home">Home</a></nav>', 'Show more':'<details>\n  <summary>'+t+'</summary>\n  <p>More information.</p>\n</details>'};h=m[n]||'';
+ }
+ if(b){
+ const button='<button type="button" class="btn btn-'+variant+'">'+t+'</button>';
+ const m={Button:button,Card:'<div class="card" style="max-width: 22rem;">\n  <div class="card-body">\n    <h2 class="card-title">'+t+'</h2>\n    <p class="card-text">Your description here.</p>\n  </div>\n</div>',Navbar:'<nav class="navbar navbar-light bg-light">\n  <div class="container">\n    <a class="navbar-brand" href="#home">My website</a>\n  </div>\n</nav>',Alert:'<div class="alert alert-'+variant+'" role="alert">'+t+'</div>',Columns:'<div class="container">\n  <div class="row g-3">\n    <div class="col-md-6">Column 1</div>\n    <div class="col-md-6">Column 2</div>\n  </div>\n</div>',Badge:'<span class="badge bg-'+variant+'">'+t+'</span>',Progress:'<div class="progress">\n  <div class="progress-bar" style="width: '+Math.max(0,Math.min(100,Number(v)||0))+'%;">'+Math.max(0,Math.min(100,Number(v)||0))+'%</div>\n</div>', 'Form input':'<label for="'+id+'" class="form-label">Name</label>\n<input id="'+id+'" class="form-control" type="text">',Dropdown:'<div class="dropdown">\n  <button class="btn btn-secondary dropdown-toggle" data-bs-toggle="dropdown">Menu</button>\n  <ul class="dropdown-menu"><li><a class="dropdown-item" href="#home">Home</a></li></ul>\n</div>',Accordion:'<div class="accordion" id="'+id+'">\n  <div class="accordion-item">\n    <h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#'+id+'-content">Open section</button></h2>\n    <div id="'+id+'-content" class="accordion-collapse collapse" data-bs-parent="#'+id+'"><div class="accordion-body">Your text here.</div></div>\n  </div>\n</div>',Modal:'<button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#'+id+'">Open dialog</button>\n<div class="modal" id="'+id+'" tabindex="-1"><div class="modal-dialog"><div class="modal-content"><div class="modal-body">Hello!</div><div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div></div></div></div>'};h=m[n]||'';
+ }
+ if(cat==='CSS'){
+ const m={'Page background':'body {\n  background: '+color+';\n}', 'Text style':'h1 {\n  color: '+color+';\n  font-size: '+size+'px;\n}', 'Center text':'h1, h2, p {\n  text-align: center;\n}', 'Button style':'button {\n  background: '+color+';\n  color: white;\n  padding: 10px 16px;\n  border-radius: 8px;\n}', 'Rounded image':'img {\n  border-radius: 16px;\n}',Spacing:'section {\n  margin: 16px;\n  padding: 12px;\n}', 'Card style':'.card-box {\n  border: 1px solid #aaa;\n  padding: 16px;\n  border-radius: 10px;\n}',Grid:'.my-grid {\n  display: grid;\n  grid-template-columns: repeat(2, 1fr);\n  gap: 12px;\n}', 'Hover effect':'a:hover {\n  color: '+color+';\n}'};c=m[n]||'';
+ }
+ if(cat==='JavaScript'){
+ const message=JSON.stringify(v||'Hello!').replace(/</g,'\\u003c');
+ if(n==='Console message'){j='console.log("Hello from StemLab!");'}
+ else {
+ const input=n==='Greeting'?'<input id="'+id+'-input" placeholder="Your name">\n':'';
+ h='<div>\n  '+input+'<button id="'+id+'">'+esc(n==='Click message'?v:({ 'Click counter':'Count','Change background':'Change color','Show or hide':'Show / hide',Greeting:'Greet'})[n])+'</button>\n  <p id="'+id+'-out"'+(n==='Show or hide'?' hidden':'')+'>'+(n==='Show or hide'?'Here is the text.':n==='Click counter'?'0':'')+'</p>\n</div>';
+ const action=n==='Click message'?'out.textContent = '+message+';':n==='Click counter'?'out.textContent = Number(out.textContent) + 1;':n==='Change background'?'document.body.style.backgroundColor = "lightblue";':n==='Show or hide'?'out.hidden = !out.hidden;':'out.textContent = "Hello, " + document.getElementById("'+id+'-input").value;';
+ j='(() => {\n  const button = document.getElementById("'+id+'");\n  const out = document.getElementById("'+id+'-out");\n  button.addEventListener("click", () => {\n    '+action+'\n  });\n})();';
+ }
+ }
+ return {html:h,css:c,js:j,bs:b};
+}
+function combined(p){return [p.html,p.css?'/* CSS */\n'+p.css:'',p.js?'// JavaScript\n'+p.js:''].filter(Boolean).join('\n\n')}
+let sampleTab='html';
+function updateCode(){
+ if(!selected)return;
+ const p=build('example');
+ const available=['html','css','js'].filter(t=>p[t]);
+ if(!available.includes(sampleTab))sampleTab=available[0]||'html';
+ document.querySelectorAll('[data-sample]').forEach(b=>{b.hidden=!available.includes(b.dataset.sample);b.setAttribute('aria-pressed',String(b.dataset.sample===sampleTab))});
+ $('sampleCode').textContent=p[sampleTab]||'';
+ $('lesson').href=(cat==='Bootstrap'?bs:w3)+selected[3];
+}
+document.querySelectorAll('[data-sample]').forEach(b=>b.onclick=()=>{sampleTab=b.dataset.sample;updateCode()});
+function insertPiece(){if(!selected)return;remember();let id='sl-'+Date.now()+'-'+(++uid);while((state.html+state.js).includes(id))id+='x';const p=build(id);
+ if(p.html){if($('place').value==='cursor'&&tab==='html'){const e=$('editor'),a=e.selectionStart,z=e.selectionEnd;state.html=state.html.slice(0,a)+'\n'+p.html+'\n'+state.html.slice(z)}else state.html+=(state.html?'\n\n':'')+p.html}
+ for(const t of ['css','js'])if(p[t])state[t]+=(state[t]?'\n\n':'')+p[t];
+ state.bootstrap=state.bootstrap||p.bs;setTab(p.html?'html':p.css?'css':'js');render();status(selected[0]+' added. You can edit it in Your code.');
+}
+async function copy(s){try{await navigator.clipboard.writeText(s);status('Copied to clipboard.')}catch(e){const t=document.createElement('textarea');t.value=s;document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();status(ok?'Copied to clipboard.':'Copy was blocked. Select the code and copy it manually.')}}
+let dl=null;(async()=>{try{dl=await window.claude?.use?.('downloads')}catch(e){dl=null}})();
+async function download(name,data,type){
+ const blob=new Blob([data],{type});
+ if(dl){try{await dl.save({filename:name,data:blob});status('Downloaded: '+name);return}catch(e){}}
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}catch(e){}
+ try{await navigator.clipboard.writeText(data);status('If no file appeared, the code was copied. Paste it into Notepad and save it as '+name)}catch(e){}
+}
+function openRunBox(html){$('runFrame').srcdoc=html;$('runBox').hidden=false;$('runClose').focus()}
+function runPage(html){let win=null;try{win=window.open(URL.createObjectURL(new Blob([html],{type:'text/html'})),'_blank')}catch(e){}if(win){try{win.opener=null}catch(e){}}else openRunBox(html)}
+function filename(){return (state.title||'StemLab').replace(/[^a-zA-Z0-9_-]+/g,'_').slice(0,70)||'StemLab'}
+function work(){return JSON.stringify({format:'stemlab-guided-1',...state},null,2)}
+function exported(){return documentHTML(state).replace('</head>','<meta name="stemlab-work" content="'+encodeURIComponent(work())+'">\n</head>')}
+function migrate(s){
+ if(s&&s.stemlab===2&&['name','title','html','css','js'].every(k=>typeof s[k]==='string'))
+  return {name:s.name,title:s.title,html:s.html,css:s.css,js:s.js,bootstrap:s.mode==='bs'||s.mode==='both'};
+ return s;
+}
+function valid(s){return s&&['name','title','html','css','js'].every(k=>typeof s[k]==='string')&&typeof s.bootstrap==='boolean'}
+$('startForm').addEventListener('submit',e=>{e.preventDefault();$('startLab').click()});
+document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>chooseCat(b.dataset.cat));
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+$('search').oninput=fillPieces;$('piece').onchange=pick;$('options').addEventListener('input',updateCode);$('options').addEventListener('change',updateCode);
+$('add').onclick=insertPiece;$('copyPiece').onclick=()=>copy(build('example')[sampleTab]||'');
+$('editor').addEventListener('input',()=>{if($('editor').value===state[tab])return;if(!history.length||Date.now()-(window.lastEdit||0)>700||window.editTab!==tab)remember();state[tab]=$('editor').value;window.lastEdit=Date.now();window.editTab=tab;render()});
+$('undo').onclick=()=>{if(!history.length)return;state=history.pop();window.lastEdit=0;setTab(tab);$('undo').disabled=!history.length;render();status('Last change undone.')};
+$('nextTip').onclick=()=>{let next=!/<h1[\s>]/i.test(state.html)?'Heading':!/<p[\s>]/i.test(state.html)?'Paragraph':!/<button[\s>]/i.test(state.html)?'Button':!state.css&&!state.bootstrap?'Page background':!state.js?'Click message':'Section';chooseCat(next==='Page background'?'CSS':next==='Click message'?'JavaScript':'HTML');const i=catalog[cat].findIndex(x=>x[0]===next);$('piece').value=String(i);pick();status('Suggestion: '+next+'. Change the options and add it when ready.')};
+$('run').onclick=()=>runPage(documentHTML(state));
+$('runClose').onclick=()=>{$('runBox').hidden=true;$('runFrame').srcdoc=''};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('runBox').hidden)$('runClose').click()});
+$('save').onclick=()=>{persist();download(filename()+'-work.json',work(),'application/json');status('Work copy downloaded. Import it next time to continue.')};
+$('htmlFile').onclick=()=>download(filename()+'.html',exported(),'text/html');
+$('txtFile').onclick=()=>download(filename()+'.txt',documentHTML(state),'text/plain');
+$('copyAll').onclick=()=>copy(documentHTML(state));$('copyTab').onclick=()=>copy(state[tab]);
+$('change').onclick=()=>{persist();$('studio').hidden=true;$('toolbar').hidden=true;$('start').hidden=false;$('projectName').textContent='';$('student').value=state.name;$('title').value='';$('resume').hidden=false;$('startStatus').textContent='Start a new project or continue the last saved work.'};
+function resume(){try{const s=JSON.parse(localStorage.getItem(key));if(valid(s)){enter(s);chooseCat('HTML')}}catch(e){}}
+$('resume').onclick=resume;
+try{const s=JSON.parse(localStorage.getItem(key));if(valid(s))$('resume').hidden=false}catch(e){}
+$('importBtn').onclick=$('importStart').onclick=()=>$('file').click();
+$('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;try{const raw=await f.text();let s;if(/\.html?$/i.test(f.name)){const doc=new DOMParser().parseFromString(raw,'text/html');const meta=doc.querySelector('meta[name="stemlab-work"]');if(!meta)throw Error('Choose a work copy or an HTML file exported by this Studio.');s=JSON.parse(decodeURIComponent(meta.content))}else{s=JSON.parse(raw)}s=migrate(s);if(!valid(s))throw Error('This is not a valid StemLab work copy.');if(!$('studio').hidden&&!confirm('Replace the current project with this work copy?'))return;enter(s);chooseCat('HTML');status('Project imported. Continue where you left off.')}catch(e){const msg=e.message||'Could not import this file.';if($('studio').hidden)$('startStatus').textContent=msg;else status(msg)}finally{$('file').value=''}};
+chooseCat('HTML');
+
+const extraCatalog=[{"name":"Headings h1, h2, h3","description":"Headings from biggest to smallest.","html":"\u003ch1>Main heading\u003c/h1>\n\u003ch2>Subheading\u003c/h2>\n\u003ch3>Smaller heading\u003c/h3>","css":"","js":"","url":"https://www.w3schools.com/html/html_headings.asp","bootstrap":false,"lang":"HTML"},{"name":"Paragraph","description":"A block of text.","html":"\u003cp>This is my paragraph. Here I write about my project.\u003c/p>","css":"","js":"","url":"https://www.w3schools.com/html/html_paragraphs.asp","bootstrap":false,"lang":"HTML"},{"name":"Bold and italic text","description":"\u003cb>, \u003ci> and \u003cmark>.","html":"\u003cp>This text is \u003cb>bold\u003c/b>, this is \u003ci>italic\u003c/i> and this is \u003cmark>highlighted\u003c/mark>.\u003c/p>","css":"","js":"","url":"https://www.w3schools.com/html/html_formatting.asp","bootstrap":false,"lang":"HTML"},{"name":"Link","description":"Takes you to another page.","html":"\u003ca href=\"https://www.w3schools.com\" target=\"_blank\">Visit W3Schools\u003c/a>","css":"","js":"","url":"https://www.w3schools.com/html/html_links.asp","bootstrap":false,"lang":"HTML"},{"name":"Photo","description":"Change foto.jpg to the address of your photo.","html":"\u003cimg src=\"foto.jpg\" alt=\"Photo description\" width=\"400\">","css":"","js":"","url":"https://www.w3schools.com/html/html_images.asp","bootstrap":false,"lang":"HTML"},{"name":"List","description":"Bulleted and numbered lists.","html":"\u003cul>\n  \u003cli>First item\u003c/li>\n  \u003cli>Second item\u003c/li>\n\u003c/ul>\n\u003col>\n  \u003cli>Step 1\u003c/li>\n  \u003cli>Step 2\u003c/li>\n\u003c/ol>","css":"","js":"","url":"https://www.w3schools.com/html/html_lists.asp","bootstrap":false,"lang":"HTML"},{"name":"Table","description":"Rows and columns.","html":"\u003ctable class=\"tabela\">\n  \u003ctr>\n    \u003cth>Name\u003c/th>\n    \u003cth>Grade\u003c/th>\n  \u003c/tr>\n  \u003ctr>\n    \u003ctd>Arta\u003c/td>\n    \u003ctd>7\u003c/td>\n  \u003c/tr>\n  \u003ctr>\n    \u003ctd>Dren\u003c/td>\n    \u003ctd>8\u003c/td>\n  \u003c/tr>\n\u003c/table>","css":"/* Tabela */\n.tabela {\n  border-collapse: collapse;\n  width: 100%;\n}\n.tabela th, .tabela td {\n  border: 1px solid #ccc;\n  padding: 8px;\n}\n.tabela th {\n  background: #0d6efd;\n  color: white;\n}","js":"","url":"https://www.w3schools.com/html/html_tables.asp","bootstrap":false,"lang":"HTML"},{"name":"Bootstrap table","description":"table table-striped.","html":"\u003ctable class=\"table table-striped\">\n  \u003cthead>\n    \u003ctr>\n      \u003cth>Name\u003c/th>\n      \u003cth>Grade\u003c/th>\n    \u003c/tr>\n  \u003c/thead>\n  \u003ctbody>\n    \u003ctr>\n      \u003ctd>Arta\u003c/td>\n      \u003ctd>7\u003c/td>\n    \u003c/tr>\n    \u003ctr>\n      \u003ctd>Dren\u003c/td>\n      \u003ctd>8\u003c/td>\n    \u003c/tr>\n  \u003c/tbody>\n\u003c/table>","css":"","js":"","url":"https://getbootstrap.com/docs/5.3/content/tables/","bootstrap":true,"lang":"Bootstrap"},{"name":"Container","description":"Puts the content in the middle of the page.","html":"\u003cdiv class=\"container my-5\">\n  \u003ch2>Title\u003c/h2>\n  \u003cp>Text inside the container.\u003c/p>\n\u003c/div>","css":"","js":"","url":"https://getbootstrap.com/docs/5.3/layout/containers/","bootstrap":true,"lang":"Bootstrap"},{"name":"Section","description":"A part of the page with a title and text.","html":"\u003csection>\n  \u003ch2>About us\u003c/h2>\n  \u003cp>Write something about yourself or your project here.\u003c/p>\n\u003c/section>","css":"","js":"","url":"https://www.w3schools.com/html/html5_semantic_elements.asp","bootstrap":false,"lang":"HTML"},{"name":"Two columns (Bootstrap)","description":"row + col-md-6.","html":"\u003cdiv class=\"container my-5\">\n  \u003cdiv class=\"row g-4\">\n    \u003cdiv class=\"col-md-6\">\n      \u003ch3>Column 1\u003c/h3>\n      \u003cp>Text of the first column.\u003c/p>\n    \u003c/div>\n    \u003cdiv class=\"col-md-6\">\n      \u003ch3>Column 2\u003c/h3>\n      \u003cp>Text of the second column.\u003c/p>\n    \u003c/div>\n  \u003c/div>\n\u003c/div>","css":"","js":"","url":"https://getbootstrap.com/docs/5.3/layout/grid/","bootstrap":true,"lang":"Bootstrap"},{"name":"Three columns (Bootstrap)","description":"row + col-md-4.","html":"\u003cdiv class=\"container my-5\">\n  \u003cdiv class=\"row g-4 text-center\">\n    \u003cdiv class=\"col-md-4\">Column 1\u003c/div>\n    \u003cdiv class=\"col-md-4\">Column 2\u003c/div>\n    \u003cdiv class=\"col-md-4\">Column 3\u003c/div>\n  \u003c/div>\n\u003c/div>","css":"","js":"","url":"https://getbootstrap.com/docs/5.3/layout/grid/","bootstrap":true,"lang":"Bootstrap"},{"name":"Columns with CSS (flex)","description":"display: flex.","html":"\u003cdiv class=\"kolonat\">\n  \u003cdiv class=\"kolona\">Column 1\u003c/div>\n  \u003cdiv class=\"kolona\">Column 2\u003c/div>\n  \u003cdiv class=\"kolona\">Column 3\u003c/div>\n\u003c/div>","css":"/* Kolonat */\n.kolonat {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 20px;\n  padding: 20px;\n}\n.kolona {\n  flex: 1;\n  min-width: 200px;\n  padding: 20px;\n  background: #f1f3f5;\n  border-radius: 10px;\n}","js":"","url":"https://www.w3schools.com/css/css3_flexbox.asp","bootstrap":false,"lang":"HTML"},{"name":"Dark navbar","description":"A menu that folds up on phones (\u2630).","html":"\u003cnav class=\"navbar navbar-expand-lg navbar-dark bg-dark\">\n  \u003cdiv class=\"container\">\n    \u003ca class=\"navbar-brand\" href=\"#\">My name\u003c/a>\n    \u003cbutton class=\"navbar-toggler\" type=\"button\" data-bs-toggle=\"collapse\" data-bs-target=\"#menu\">\n      \u003cspan class=\"navbar-toggler-icon\">\u003c/span>\n    \u003c/button>\n    \u003cdiv class=\"collapse navbar-collapse\" id=\"menu\">\n      \u003cul class=\"navbar-nav ms-auto\">\n        \u003cli class=\"nav-item\">\u003ca class=\"nav-link active\" href=\"#\">Home\u003c/a>\u003c/li>\n        \u003cli class=\"nav-item\">\u003ca class=\"nav-link\" href=\"#rreth\">About us\u003c/a>\u003c/li>\n        \u003cli class=\"nav-item\">\u003ca class=\"nav-link\" href=\"#kontakt\">Contact\u003c/a>\u003c/li>\n      \u003c/ul>\n    \u003c/div>\n  \u003c/div>\n\u003c/nav>","css":"","js":"","url":"https://getbootstrap.com/docs/5.3/components/navbar/","bootstrap":true,"lang":"Bootstrap"},{"name":"Light navbar","description":"A white menu with a shadow.","html":"\u003cnav class=\"navbar navbar-expand-lg bg-white shadow-sm\">\n  \u003cdiv class=\"container\">\n    \u003ca class=\"navbar-brand fw-bold\" href=\"#\">My name\u003c/a>\n    \u003cbutton class=\"navbar-toggler\" type=\"button\" data-bs-toggle=\"collapse\" data-bs-target=\"#menu2\">\n      \u003cspan class=\"navbar-toggler-icon\">\u003c/span>\n    \u003c/button>\n    \u003cdiv class=\"collapse navbar-collapse\" id=\"menu2\">\n      \u003cul class=\"navbar-nav ms-auto\">\n        \u003cli class=\"nav-item\">\u003ca class=\"nav-link\" href=\"#\">Home\u003c/a>\u003c/li>\n        \u003cli class=\"nav-item\">\u003ca class=\"nav-link\" href=\"#\">Gallery\u003c/a>\u003c/li>\n        \u003cli class=\"nav-item\">\u003ca class=\"nav-link\" href=\"#\">Contact\u003c/a>\u003c/li>\n      \u003c/ul>\n    \u003c/div>\n  \u003c/div>\n\u003c/nav>","css":"","js":"","url":"https://getbootstrap.com/docs/5.3/components/navbar/","bootstrap":true,"lang":"Bootstrap"},{"name":"Menu with CSS","description":"Top navigation from W3Schools.","html":"\u003cnav class=\"menu\">\n  \u003ca href=\"#\" class=\"aktiv\">Home\u003c/a>\n  \u003ca href=\"#rreth\">About us\u003c/a>\n  \u003ca href=\"#kontakt\">Contact\u003c/a>\n\u003c/nav>","css":"/* Menu */\n.menu {\n  background: #222;\n  display: flex;\n  flex-wrap: wrap;\n}\n.menu a {\n  color: white;\n  padding: 14px 18px;\n  text-decoration: none;\n}\n.menu a:hover {\n  background: #555;\n}\n.menu a.aktiv {\n  background: #0d6efd;\n}","js":"","url":"https://www.w3schools.com/howto/howto_js_topnav.asp","bootstrap":false,"lang":"HTML"},{"name":"Hero with a button","description":"The big first part of the page.","html":"\u003cheader class=\"py-5 text-center bg-light\">\n  \u003cdiv class=\"container\">\n    \u003ch1 class=\"display-4 fw-bold\">Welcome!\u003c/h1>\n    \u003cp class=\"lead\">This is my first page with Bootstrap.\u003c/p>\n    \u003ca href=\"#\" class=\"btn btn-primary btn-lg\">Start\u003c/a>\n  \u003c/div>\n\u003c/header>","css":"","js":"","url":"https://getbootstrap.com/docs/5.3/examples/heroes/","bootstrap":true,"lang":"Bootstrap"},{"name":"Colored hero","description":"Blue background and white text.","html":"\u003cheader class=\"py-5 text-center text-white bg-primary\">\n  \u003cdiv class=\"container\">\n    \u003ch1 class=\"display-3 fw-bold\">My project\u003c/h1>\n    \u003cp class=\"lead\">One sentence about what the page is for.\u003c/p>\n    \u003ca href=\"#\" class=\"btn btn-light btn-lg\">Learn more\u003c/a>\n  \u003c/div>\n\u003c/header>","css":"","js":"","url":"https://getbootstrap.com/docs/5.3/utilities/background/","bootstrap":true,"lang":"Bootstrap"},{"name":"Gradient hero (CSS)","description":"A two-color background.","html":"\u003cheader class=\"hero\">\n  \u003ch1>Welcome!\u003c/h1>\n  \u003cp>This is my page.\u003c/p>\n  \u003ca href=\"#\" class=\"buton\">Start\u003c/a>\n\u003c/header>","css":"/* Hero */\n.hero {\n  padding: 80px 20px;\n  text-align: center;\n  color: white;\n  background: linear-gradient(135deg, #6f42c1, #0d6efd);\n}\n.hero h1 {\n  font-size: 48px;\n  margin: 0 0 10px;\n}","js":"","url":"https://www.w3schools.com/css/css3_gradients.asp","bootstrap":false,"lang":"HTML"},{"name":"Colored buttons","description":"btn-primary, btn-success...","html":"\u003cbutton class=\"btn btn-primary\">Blue\u003c/button>\n\u003cbutton class=\"btn btn-success\">Green\u003c/button>\n\u003cbutton class=\"btn btn-danger\">Red\u003c/button>\n\u003cbutton class=\"btn btn-warning\">Yellow\u003c/button>","css":"","js":"","url":"https://getbootstrap.com/docs/5.3/components/buttons/","bootstrap":true,"lang":"Bootstrap"},{"name":"Outline buttons","description":"btn-outline.","html":"\u003cbutton class=\"btn btn-outline-primary\">Blue\u003c/button>\n\u003cbutton class=\"btn btn-outline-dark\">Black\u003c/button>","css":"","js":"","url":"https://getbootstrap.com/docs/5.3/components/buttons/","bootstrap":true,"lang":"Bootstrap"},{"name":"Round and big buttons","description":"rounded-pill and btn-lg.","html":"\u003cbutton class=\"btn btn-primary btn-lg rounded-pill px-4\">Big button\u003c/button>\n\u003cbutton class=\"btn btn-dark btn-sm rounded-pill\">Small\u003c/button>","css":"","js":"","url":"https://getbootstrap.com/docs/5.3/components/buttons/","bootstrap":true,"lang":"Bootstrap"},{"name":"Button with CSS","description":"With hover and rounded corners.","html":"\u003ca href=\"#\" class=\"buton\">Click here\u003c/a>","css":"/* Butoni */\n.buton {\n  display: inline-block;\n  padding: 12px 24px;\n  background: #ff6b00;\n  color: white;\n  text-decoration: none;\n  border-radius: 30px;\n  transition: transform 0.2s;\n}\n.buton:hover {\n  transform: scale(1.05);\n}","js":"","url":"https://www.w3schools.com/css/css3_buttons.asp","bootstrap":false,"lang":"HTML"},{"name":"Card","description":"A box with a title, text and a button.","html":"\u003cdiv class=\"card shadow-sm\" style=\"width: 18rem;\">\n  \u003cdiv class=\"card-body\">\n    \u003ch5 class=\"card-title\">Card title\u003c/h5>\n    \u003cp class=\"card-text\">A short text for the card.\u003c/p>\n    \u003ca href=\"#\" class=\"btn btn-primary\">View\u003c/a>\n  \u003c/div>\n\u003c/div>","css":"","js":"","url":"https://getbootstrap.com/docs/5.3/components/card/","bootstrap":true,"lang":"Bootstrap"},{"name":"Card with a photo","description":"card-img-top.","html":"\u003cdiv class=\"card\" style=\"width: 18rem;\">\n  \u003cimg src=\"foto.jpg\" class=\"card-img-top\" alt=\"Photo\">\n  \u003cdiv class=\"card-body\">\n    \u003ch5 class=\"card-title\">Title\u003c/h5>\n    \u003cp class=\"card-text\">Photo description.\u003c/p>\n  \u003c/div>\n\u003c/div>","css":"","js":"","url":"https://getbootstrap.com/docs/5.3/components/card/","bootstrap":true,"lang":"Bootstrap"},{"name":"Three cards in a row","description":"Grid + cards.","html":"\u003cdiv class=\"container my-5\">\n  \u003cdiv class=\"row g-4\">\n    \u003cdiv class=\"col-md-4\">\n      \u003cdiv class=\"card h-100 text-center p-3\">\n        \u003ch5>Card 1\u003c/h5>\n        \u003cp>First text.\u003c/p>\n      \u003c/div>\n    \u003c/div>\n    \u003cdiv class=\"col-md-4\">\n      \u003cdiv class=\"card h-100 text-center p-3\">\n        \u003ch5>Card 2\u003c/h5>\n        \u003cp>Second text.\u003c/p>\n      \u003c/div>\n    \u003c/div>\n    \u003cdiv class=\"col-md-4\">\n      \u003cdiv class=\"card h-100 text-center p-3\">\n        \u003ch5>Card 3\u003c/h5>\n        \u003cp>Third text.\u003c/p>\n      \u003c/div>\n    \u003c/div>\n  \u003c/div>\n\u003c/div>","css":"","js":"","url":"https://getbootstrap.com/docs/5.3/components/card/#grid-cards","bootstrap":true,"lang":"Bootstrap"},{"name":"Card with CSS","description":"With a shadow and rounded corners.","html":"\u003cdiv class=\"karta\">\n  \u003ch3>Title\u003c/h3>\n  \u003cp>The text of my card.\u003c/p>\n\u003c/div>","css":"/* Card */\n.karta {\n  max-width: 300px;\n  padding: 20px;\n  margin: 20px;\n  border-radius: 12px;\n  background: white;\n  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);\n}","js":"","url":"https://www.w3schools.com/howto/howto_css_cards.asp","bootstrap":false,"lang":"HTML"},{"name":"Message (alert)","description":"A colored box for notices.","html":"\u003cdiv class=\"alert alert-success\">Well done! You did it!\u003c/div>\n\u003cdiv class=\"alert alert-warning\">Careful: check your code.\u003c/div>","css":"","js":"","url":"https://getbootstrap.com/docs/5.3/components/alerts/","bootstrap":true,"lang":"Bootstrap"},{"name":"Badge","description":"A small label.","html":"\u003ch3>News \u003cspan class=\"badge bg-danger\">New\u003c/span>\u003c/h3>","css":"","js":"","url":"https://getbootstrap.com/docs/5.3/components/badge/","bootstrap":true,"lang":"Bootstrap"},{"name":"Progress bar","description":"How much you have finished.","html":"\u003cdiv class=\"progress\" style=\"height: 24px;\">\n  \u003cdiv class=\"progress-bar bg-success\" style=\"width: 70%;\">70%\u003c/div>\n\u003c/div>","css":"","js":"","url":"https://getbootstrap.com/docs/5.3/components/progress/","bootstrap":true,"lang":"Bootstrap"},{"name":"Accordion","description":"Questions that open on click.","html":"\u003cdiv class=\"accordion\" id=\"pyetjet\">\n  \u003cdiv class=\"accordion-item\">\n    \u003ch2 class=\"accordion-header\">\n      \u003cbutton class=\"accordion-button\" type=\"button\" data-bs-toggle=\"collapse\" data-bs-target=\"#p1\">What is HTML?\u003c/button>\n    \u003c/h2>\n    \u003cdiv id=\"p1\" class=\"accordion-collapse collapse show\" data-bs-parent=\"#pyetjet\">\n      \u003cdiv class=\"accordion-body\">HTML is the language that builds the structure of the page.\u003c/div>\n    \u003c/div>\n  \u003c/div>\n  \u003cdiv class=\"accordion-item\">\n    \u003ch2 class=\"accordion-header\">\n      \u003cbutton class=\"accordion-button collapsed\" type=\"button\" data-bs-toggle=\"collapse\" data-bs-target=\"#p2\">What is CSS?\u003c/button>\n    \u003c/h2>\n    \u003cdiv id=\"p2\" class=\"accordion-collapse collapse\" data-bs-parent=\"#pyetjet\">\n      \u003cdiv class=\"accordion-body\">CSS gives the page colors and style.\u003c/div>\n    \u003c/div>\n  \u003c/div>\n\u003c/div>","css":"","js":"","url":"https://getbootstrap.com/docs/5.3/components/accordion/","bootstrap":true,"lang":"Bootstrap"},{"name":"Window (modal)","description":"Opens when you click the button.","html":"\u003cbutton class=\"btn btn-primary\" data-bs-toggle=\"modal\" data-bs-target=\"#dritarja\">Open the window\u003c/button>\n\n\u003cdiv class=\"modal fade\" id=\"dritarja\" tabindex=\"-1\">\n  \u003cdiv class=\"modal-dialog\">\n    \u003cdiv class=\"modal-content\">\n      \u003cdiv class=\"modal-header\">\n        \u003ch5 class=\"modal-title\">Hello!\u003c/h5>\n        \u003cbutton type=\"button\" class=\"btn-close\" data-bs-dismiss=\"modal\">\u003c/button>\n      \u003c/div>\n      \u003cdiv class=\"modal-body\">This is a modal window.\u003c/div>\n    \u003c/div>\n  \u003c/div>\n\u003c/div>","css":"","js":"","url":"https://getbootstrap.com/docs/5.3/components/modal/","bootstrap":true,"lang":"Bootstrap"},{"name":"Carousel","description":"Slides that change by themselves.","html":"\u003cdiv id=\"karusel\" class=\"carousel slide\" data-bs-ride=\"carousel\">\n  \u003cdiv class=\"carousel-inner\">\n    \u003cdiv class=\"carousel-item active\">\n      \u003cdiv class=\"p-5 text-center text-white bg-primary\">\u003ch2>Slide 1\u003c/h2>\u003c/div>\n    \u003c/div>\n    \u003cdiv class=\"carousel-item\">\n      \u003cdiv class=\"p-5 text-center text-white bg-success\">\u003ch2>Slide 2\u003c/h2>\u003c/div>\n    \u003c/div>\n  \u003c/div>\n  \u003cbutton class=\"carousel-control-prev\" type=\"button\" data-bs-target=\"#karusel\" data-bs-slide=\"prev\">\n    \u003cspan class=\"carousel-control-prev-icon\">\u003c/span>\n  \u003c/button>\n  \u003cbutton class=\"carousel-control-next\" type=\"button\" data-bs-target=\"#karusel\" data-bs-slide=\"next\">\n    \u003cspan class=\"carousel-control-next-icon\">\u003c/span>\n  \u003c/button>\n\u003c/div>","css":"","js":"","url":"https://getbootstrap.com/docs/5.3/components/carousel/","bootstrap":true,"lang":"Bootstrap"},{"name":"Icons","description":"Bootstrap Icons: bi bi-name.","html":"\u003cp class=\"fs-2\">\n  \u003ci class=\"bi bi-heart-fill text-danger\">\u003c/i>\n  \u003ci class=\"bi bi-star-fill text-warning\">\u003c/i>\n  \u003ci class=\"bi bi-house\">\u003c/i>\n\u003c/p>","css":"","js":"","url":"https://icons.getbootstrap.com/","bootstrap":true,"lang":"Bootstrap"},{"name":"Contact form","description":"Name, email and message.","html":"\u003cform id=\"kontakt\" class=\"container my-5\" style=\"max-width: 500px;\">\n  \u003cdiv class=\"mb-3\">\n    \u003clabel class=\"form-label\">Name\u003c/label>\n    \u003cinput type=\"text\" class=\"form-control\">\n  \u003c/div>\n  \u003cdiv class=\"mb-3\">\n    \u003clabel class=\"form-label\">Email\u003c/label>\n    \u003cinput type=\"email\" class=\"form-control\">\n  \u003c/div>\n  \u003cdiv class=\"mb-3\">\n    \u003clabel class=\"form-label\">Message\u003c/label>\n    \u003ctextarea class=\"form-control\" rows=\"3\">\u003c/textarea>\n  \u003c/div>\n  \u003cbutton type=\"submit\" class=\"btn btn-primary\">Send\u003c/button>\n\u003c/form>","css":"","js":"","url":"https://getbootstrap.com/docs/5.3/forms/overview/","bootstrap":true,"lang":"Bootstrap"},{"name":"Form with CSS","description":"A simple HTML form.","html":"\u003cform id=\"kontakt\" class=\"forma\">\n  \u003clabel>Name\u003c/label>\n  \u003cinput type=\"text\">\n  \u003clabel>Message\u003c/label>\n  \u003ctextarea rows=\"3\">\u003c/textarea>\n  \u003cbutton type=\"submit\">Send\u003c/button>\n\u003c/form>","css":"/* Form */\n.forma {\n  max-width: 400px;\n  margin: 30px auto;\n  display: grid;\n  gap: 8px;\n}\n.forma input, .forma textarea {\n  padding: 10px;\n  border: 1px solid #ccc;\n  border-radius: 8px;\n}\n.forma button {\n  padding: 12px;\n  border: 0;\n  border-radius: 8px;\n  background: #0d6efd;\n  color: white;\n}","js":"","url":"https://www.w3schools.com/html/html_forms.asp","bootstrap":false,"lang":"HTML"},{"name":"Dark footer","description":"The end of the page.","html":"\u003cfooter class=\"bg-dark text-white text-center py-4 mt-5\">\n  \u003cp class=\"mb-0\">\u00a9 2026 My project. All rights reserved.\u003c/p>\n\u003c/footer>","css":"","js":"","url":"https://getbootstrap.com/docs/5.3/utilities/background/","bootstrap":true,"lang":"Bootstrap"},{"name":"Footer with CSS","description":"The end of the page in your own style.","html":"\u003cfooter class=\"fundi\">\n  \u003cp>\u00a9 2026 My project\u003c/p>\n\u003c/footer>","css":"/* Footer */\n.fundi {\n  background: #222;\n  color: white;\n  text-align: center;\n  padding: 20px;\n  margin-top: 40px;\n}","js":"","url":"https://www.w3schools.com/howto/howto_css_fixed_footer.asp","bootstrap":false,"lang":"HTML"},{"name":"Button that changes text","description":"Click \u2192 the text changes.","html":"\u003cp id=\"teksti\">Click the button.\u003c/p>\n\u003cbutton id=\"butoni\">Click me\u003c/button>","css":"","js":"// Change the text\nconst butoni = document.getElementById(\"butoni\");\nbutoni.addEventListener(\"click\", () => {\n  document.getElementById(\"teksti\").textContent = \"Well done! You clicked the button.\";\n});","url":"https://www.w3schools.com/js/js_htmldom_eventlistener.asp","bootstrap":false,"lang":"JavaScript"},{"name":"Click counter","description":"How many times you clicked.","html":"\u003cbutton id=\"shto\">+1\u003c/button>\n\u003cp>Clicks: \u003cspan id=\"numri\">0\u003c/span>\u003c/p>","css":"","js":"// Counter\nlet numri = 0;\ndocument.getElementById(\"shto\").addEventListener(\"click\", () => {\n  numri++;\n  document.getElementById(\"numri\").textContent = numri;\n});","url":"https://www.w3schools.com/js/js_variables.asp","bootstrap":false,"lang":"JavaScript"},{"name":"Change the background color","description":"A random color.","html":"\u003cbutton id=\"ngjyra\">Change color\u003c/button>","css":"","js":"// Background color\nconst ngjyrat = [\"#ffe066\", \"#a5d8ff\", \"#b2f2bb\", \"#ffc9c9\", \"#e5dbff\"];\ndocument.getElementById(\"ngjyra\").addEventListener(\"click\", () => {\n  const i = Math.floor(Math.random() * ngjyrat.length);\n  document.body.style.backgroundColor = ngjyrat[i];\n});","url":"https://www.w3schools.com/jsref/prop_style_backgroundcolor.asp","bootstrap":false,"lang":"JavaScript"},{"name":"Dark mode","description":"Turns the dark theme on and off.","html":"\u003cbutton id=\"erret\">Dark / Light\u003c/button>","css":"/* Dark mode */\nbody.dark {\n  background: #121212;\n  color: #f1f1f1;\n}","js":"// Dark mode\ndocument.getElementById(\"erret\").addEventListener(\"click\", () => {\n  document.body.classList.toggle(\"dark\");\n});","url":"https://www.w3schools.com/howto/howto_js_toggle_dark_mode.asp","bootstrap":false,"lang":"JavaScript"},{"name":"Clock","description":"A clock that changes every second.","html":"\u003ch2 id=\"ora\">\u003c/h2>","css":"","js":"// Clock\nfunction trego() {\n  document.getElementById(\"ora\").textContent = new Date().toLocaleTimeString();\n}\ntrego();\nsetInterval(trego, 1000);","url":"https://www.w3schools.com/jsref/met_win_setinterval.asp","bootstrap":false,"lang":"JavaScript"},{"name":"Greeting with a name","description":"Type your name and the page greets you.","html":"\u003cinput id=\"emri\" placeholder=\"Type your name\">\n\u003cbutton id=\"pershendet\">Greet\u003c/button>\n\u003cp id=\"pergjigja\">\u003c/p>","css":"","js":"// Hello\ndocument.getElementById(\"pershendet\").addEventListener(\"click\", () => {\n  const emri = document.getElementById(\"emri\").value;\n  document.getElementById(\"pergjigja\").textContent = \"Hello, \" + emri + \"!\";\n});","url":"https://www.w3schools.com/jsref/prop_text_value.asp","bootstrap":false,"lang":"JavaScript"},{"name":"Numbered list","description":"Lists steps or ideas.","html":"\u003col>\n  \u003cli>First step\u003c/li>\n  \u003cli>Second step\u003c/li>\n\u003c/ol>","css":"","js":"","url":"https://www.w3schools.com/html/html_lists_ordered.asp","bootstrap":false,"lang":"HTML"},{"name":"Questions that open","description":"Opens and closes the answer.","html":"\u003cdetails>\n  \u003csummary>What are we learning today?\u003c/summary>\n  \u003cp>HTML, CSS and JavaScript.\u003c/p>\n\u003c/details>","css":"","js":"","url":"https://www.w3schools.com/html/html5_details.asp","bootstrap":false,"lang":"HTML"},{"name":"Button with CSS","description":"Color and a mouse-over effect.","html":"\u003cbutton class=\"buton-im\">Click here\u003c/button>","css":".buton-im {\n  background: #2563eb;\n  color: white;\n  padding: 12px 20px;\n  border: 0;\n  border-radius: 8px;\n  cursor: pointer;\n}\n.buton-im:hover { background: #1d4ed8; }","js":"","url":"https://www.w3schools.com/css/css3_buttons.asp","bootstrap":false,"lang":"HTML"},{"name":"Bootstrap notice","description":"A notice that can be closed.","html":"\u003cdiv class=\"alert alert-success alert-dismissible fade show\" role=\"alert\">\n  Well done! The project was updated.\n  \u003cbutton type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\" aria-label=\"Close\">\u003c/button>\n\u003c/div>","css":"","js":"","url":"https://getbootstrap.com/docs/5.3/components/alerts/","bootstrap":true,"lang":"Bootstrap"},{"name":"Counter with minus and plus","description":"Increases or decreases the number.","html":"\u003cdiv class=\"numerues-im\">\n  \u003cbutton class=\"minus\">\u2212\u003c/button>\n  \u003cspan>0\u003c/span>\n  \u003cbutton class=\"plus\">+\u003c/button>\n\u003c/div>","css":"","js":"document.querySelectorAll(\".numerues-im\").forEach(kutia => {\n  let n = 0;\n  const t = kutia.querySelector(\"span\");\n  kutia.querySelector(\".plus\").onclick = () => { t.textContent = ++n; };\n  kutia.querySelector(\".minus\").onclick = () => { t.textContent = --n; };\n});","url":"https://www.w3schools.com/js/js_variables.asp","bootstrap":false,"lang":"JavaScript"},{"name":"Heading h1","description":"HTML \u00b7 Heading h1","html":"\u003ch1>My title\u003c/h1>","css":"","js":"","url":"https://www.w3schools.com/html/html_headings.asp","bootstrap":false,"lang":"HTML"},{"name":"Subheading h2","description":"HTML \u00b7 Subheading h2","html":"\u003ch2>My subheading\u003c/h2>","css":"","js":"","url":"https://www.w3schools.com/html/html_headings.asp","bootstrap":false,"lang":"HTML"},{"name":"Heading h3","description":"HTML \u00b7 Heading h3","html":"\u003ch3>My topic\u003c/h3>","css":"","js":"","url":"https://www.w3schools.com/html/html_headings.asp","bootstrap":false,"lang":"HTML"},{"name":"Paragraph","description":"HTML \u00b7 Paragraph","html":"\u003cp>Write your text here.\u003c/p>","css":"","js":"","url":"https://www.w3schools.com/html/html_paragraphs.asp","bootstrap":false,"lang":"HTML"},{"name":"Link","description":"HTML \u00b7 Link","html":"\u003ca href=\"https://www.w3schools.com/\">Open the link\u003c/a>","css":"","js":"","url":"https://www.w3schools.com/html/html_links.asp","bootstrap":false,"lang":"HTML"},{"name":"Photo","description":"HTML \u00b7 Photo","html":"\u003cimg src=\"foto.jpg\" alt=\"Photo description\" width=\"300\">","css":"","js":"","url":"https://www.w3schools.com/html/html_images.asp","bootstrap":false,"lang":"HTML"},{"name":"Bulleted list","description":"HTML \u00b7 Bulleted list","html":"\u003cul>\n  \u003cli>One\u003c/li>\n  \u003cli>Two\u003c/li>\n\u003c/ul>","css":"","js":"","url":"https://www.w3schools.com/html/html_lists.asp","bootstrap":false,"lang":"HTML"},{"name":"Numbered list","description":"HTML \u00b7 Numbered list","html":"\u003col>\n  \u003cli>Step 1\u003c/li>\n  \u003cli>Step 2\u003c/li>\n\u003c/ol>","css":"","js":"","url":"https://www.w3schools.com/html/html_lists.asp","bootstrap":false,"lang":"HTML"},{"name":"Table","description":"HTML \u00b7 Table","html":"\u003ctable>\n  \u003ctr>\u003cth>Name\u003c/th>\u003cth>Points\u003c/th>\u003c/tr>\n  \u003ctr>\u003ctd>Arta\u003c/td>\u003ctd>10\u003c/td>\u003c/tr>\n\u003c/table>","css":"","js":"","url":"https://www.w3schools.com/html/html_tables.asp","bootstrap":false,"lang":"HTML"},{"name":"Section","description":"HTML \u00b7 Section","html":"\u003csection>\n  \u003ch2>Topic\u003c/h2>\n  \u003cp>Description\u003c/p>\n\u003c/section>","css":"","js":"","url":"https://www.w3schools.com/html/html5_semantic_elements.asp","bootstrap":false,"lang":"HTML"},{"name":"Contact form","description":"HTML \u00b7 Contact form","html":"\u003cform>\n  \u003clabel>Name \u003cinput type=\"text\" required>\u003c/label>\n  \u003clabel>Message \u003ctextarea>\u003c/textarea>\u003c/label>\n  \u003cbutton type=\"submit\">Send\u003c/button>\n\u003c/form>","css":"","js":"","url":"https://www.w3schools.com/html/html_forms.asp","bootstrap":false,"lang":"HTML"},{"name":"Dropdown select","description":"HTML \u00b7 Dropdown select","html":"\u003clabel>Color\n  \u003cselect>\n    \u003coption>Blue\u003c/option>\n    \u003coption>Green\u003c/option>\n    \u003coption>Orange\u003c/option>\n  \u003c/select>\n\u003c/label>","css":"","js":"","url":"https://www.w3schools.com/html/html_form_select.asp","bootstrap":false,"lang":"HTML"},{"name":"Details that open","description":"HTML \u00b7 Details that open","html":"\u003cdetails>\n  \u003csummary>Show more\u003c/summary>\n  \u003cp>Extra information.\u003c/p>\n\u003c/details>","css":"","js":"","url":"https://www.w3schools.com/html/html5_details.asp","bootstrap":false,"lang":"HTML"},{"name":"Video","description":"HTML \u00b7 Video","html":"\u003cvideo width=\"320\" controls>\n  \u003csource src=\"video.mp4\" type=\"video/mp4\">\n\u003c/video>","css":"","js":"","url":"https://www.w3schools.com/html/html5_video.asp","bootstrap":false,"lang":"HTML"},{"name":"Checkbox","description":"HTML \u00b7 Checkbox","html":"\u003clabel>\u003cinput type=\"checkbox\"> Pick the option\u003c/label>","css":"","js":"","url":"https://www.w3schools.com/html/html_form_input_types.asp","bootstrap":false,"lang":"HTML"},{"name":"Search field","description":"HTML \u00b7 Search field","html":"\u003clabel>Search \u003cinput type=\"search\" placeholder=\"Type here\">\u003c/label>","css":"","js":"","url":"https://www.w3schools.com/html/html_form_input_types.asp","bootstrap":false,"lang":"HTML"},{"name":"Footer","description":"HTML \u00b7 Footer","html":"\u003cfooter>\n  \u003cp>\u00a9 My project\u003c/p>\n\u003c/footer>","css":"","js":"","url":"https://www.w3schools.com/html/html5_semantic_elements.asp","bootstrap":false,"lang":"HTML"},{"name":"HTML menu","description":"HTML \u00b7 HTML menu","html":"\u003cnav>\n  \u003ca href=\"#home\">Home\u003c/a>\n  \u003ca href=\"#kontakt\">Contact\u003c/a>\n\u003c/nav>","css":"","js":"","url":"https://www.w3schools.com/html/html5_semantic_elements.asp","bootstrap":false,"lang":"HTML"},{"name":"Colored background","description":"CSS \u00b7 Colored background","html":"\u003csection class=\"sfond-im\">My background\u003c/section>","css":".sfond-im { background: #dbeafe; padding: 20px; }","js":"","url":"https://www.w3schools.com/css/css_background.asp","bootstrap":false,"lang":"CSS"},{"name":"Text color","description":"CSS \u00b7 Text color","html":"\u003cp class=\"tekst-im\">My text\u003c/p>","css":".tekst-im { color: #2563eb; }","js":"","url":"https://www.w3schools.com/css/css_text.asp","bootstrap":false,"lang":"CSS"},{"name":"Centered text","description":"CSS \u00b7 Centered text","html":"\u003ch2 class=\"mes-im\">Title\u003c/h2>","css":".mes-im { text-align: center; }","js":"","url":"https://www.w3schools.com/css/css_text.asp","bootstrap":false,"lang":"CSS"},{"name":"Rounded corners","description":"CSS \u00b7 Rounded corners","html":"\u003cdiv class=\"kende-im\">Box\u003c/div>","css":".kende-im { border: 1px solid #aaa; border-radius: 16px; padding: 16px; }","js":"","url":"https://www.w3schools.com/css/css3_borders.asp","bootstrap":false,"lang":"CSS"},{"name":"Shadow","description":"CSS \u00b7 Shadow","html":"\u003cdiv class=\"hije-im\">Card\u003c/div>","css":".hije-im { padding: 20px; box-shadow: 0 4px 12px #0003; }","js":"","url":"https://www.w3schools.com/css/css3_shadows_box.asp","bootstrap":false,"lang":"CSS"},{"name":"Flexbox","description":"CSS \u00b7 Flexbox","html":"\u003cdiv class=\"flex-im\">\u003cspan>A\u003c/span>\u003cspan>B\u003c/span>\u003cspan>C\u003c/span>\u003c/div>","css":".flex-im { display: flex; gap: 12px; justify-content: center; }","js":"","url":"https://www.w3schools.com/css/css3_flexbox.asp","bootstrap":false,"lang":"CSS"},{"name":"Two-column grid","description":"CSS \u00b7 Two-column grid","html":"\u003cdiv class=\"grid-im\">\u003cdiv>A\u003c/div>\u003cdiv>B\u003c/div>\u003c/div>","css":".grid-im { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }","js":"","url":"https://www.w3schools.com/css/css_grid.asp","bootstrap":false,"lang":"CSS"},{"name":"Hover button","description":"CSS \u00b7 Hover button","html":"\u003cbutton class=\"hover-im\">Move the mouse over me\u003c/button>","css":".hover-im { background: #2563eb; color: white; padding: 12px; border: 0; }\n.hover-im:hover { background: #1e40af; }","js":"","url":"https://www.w3schools.com/css/css_pseudo_classes.asp","bootstrap":false,"lang":"CSS"},{"name":"Font and size","description":"CSS \u00b7 Font and size","html":"\u003cp class=\"font-im\">My text\u003c/p>","css":".font-im { font-family: Arial, sans-serif; font-size: 20px; }","js":"","url":"https://www.w3schools.com/css/css_font.asp","bootstrap":false,"lang":"CSS"},{"name":"Spacing: margin and padding","description":"CSS \u00b7 Spacing: margin and padding","html":"\u003cdiv class=\"hapesire-im\">Box\u003c/div>","css":".hapesire-im { margin: 20px; padding: 16px; border: 1px solid #aaa; }","js":"","url":"https://www.w3schools.com/css/css_boxmodel.asp","bootstrap":false,"lang":"CSS"},{"name":"Responsive photo","description":"CSS \u00b7 Responsive photo","html":"\u003cimg class=\"foto-im\" src=\"foto.jpg\" alt=\"Photo\">","css":".foto-im { max-width: 100%; height: auto; }","js":"","url":"https://www.w3schools.com/css/css_rwd_images.asp","bootstrap":false,"lang":"CSS"},{"name":"Gradient","description":"CSS \u00b7 Gradient","html":"\u003csection class=\"gradient-im\">Welcome\u003c/section>","css":".gradient-im { background: linear-gradient(90deg, #2563eb, #9333ea); color: white; padding: 24px; }","js":"","url":"https://www.w3schools.com/css/css3_gradients.asp","bootstrap":false,"lang":"CSS"},{"name":"Animation","description":"CSS \u00b7 Animation","html":"\u003cdiv class=\"anim-im\">Hello\u003c/div>","css":"@keyframes shfaqIm { from { opacity: 0; } to { opacity: 1; } }\n.anim-im { animation: shfaqIm 1s ease; }","js":"","url":"https://www.w3schools.com/css/css3_animations.asp","bootstrap":false,"lang":"CSS"},{"name":"Media query","description":"CSS \u00b7 Media query","html":"\u003cdiv class=\"responsive-im\">My page\u003c/div>","css":".responsive-im { padding: 24px; }\n@media (max-width: 600px) { .responsive-im { padding: 8px; } }","js":"","url":"https://www.w3schools.com/css/css3_mediaqueries.asp","bootstrap":false,"lang":"CSS"},{"name":"Container","description":"Bootstrap \u00b7 Container","html":"\u003cdiv class=\"container py-4\">\u003ch2>My page\u003c/h2>\u003c/div>","css":"","js":"","url":"https://getbootstrap.com/docs/5.3/layout/containers/","bootstrap":true,"lang":"Bootstrap"},{"name":"Two columns","description":"Bootstrap \u00b7 Two columns","html":"\u003cdiv class=\"container\">\u003cdiv class=\"row g-3\">\u003cdiv class=\"col-md-6\">A\u003c/div>\u003cdiv class=\"col-md-6\">B\u003c/div>\u003c/div>\u003c/div>","css":"","js":"","url":"https://getbootstrap.com/docs/5.3/layout/grid/","bootstrap":true,"lang":"Bootstrap"},{"name":"Button","description":"Bootstrap \u00b7 Button","html":"\u003cbutton class=\"btn btn-primary\">Click\u003c/button>","css":"","js":"","url":"https://getbootstrap.com/docs/5.3/components/buttons/","bootstrap":true,"lang":"Bootstrap"},{"name":"Card","description":"Bootstrap \u00b7 Card","html":"\u003cdiv class=\"card\">\u003cdiv class=\"card-body\">\u003ch3 class=\"card-title\">Title\u003c/h3>\u003cp class=\"card-text\">Description\u003c/p>\u003c/div>\u003c/div>","css":"","js":"","url":"https://getbootstrap.com/docs/5.3/components/card/","bootstrap":true,"lang":"Bootstrap"},{"name":"Alert","description":"Bootstrap \u00b7 Alert","html":"\u003cdiv class=\"alert alert-success\" role=\"alert\">Well done!\u003c/div>","css":"","js":"","url":"https://getbootstrap.com/docs/5.3/components/alerts/","bootstrap":true,"lang":"Bootstrap"},{"name":"Badge","description":"Bootstrap \u00b7 Badge","html":"\u003cspan class=\"badge bg-primary\">New\u003c/span>","css":"","js":"","url":"https://getbootstrap.com/docs/5.3/components/badge/","bootstrap":true,"lang":"Bootstrap"},{"name":"Progress","description":"Bootstrap \u00b7 Progress","html":"\u003cdiv class=\"progress\" role=\"progressbar\" aria-label=\"Progress\" aria-valuenow=\"60\" aria-valuemin=\"0\" aria-valuemax=\"100\">\u003cdiv class=\"progress-bar\" style=\"width:60%\">60%\u003c/div>\u003c/div>","css":"","js":"","url":"https://getbootstrap.com/docs/5.3/components/progress/","bootstrap":true,"lang":"Bootstrap"},{"name":"Accordion","description":"Bootstrap \u00b7 Accordion","html":"\u003cdiv class=\"accordion\" id=\"akIm\">\u003cdiv class=\"accordion-item\">\u003ch2 class=\"accordion-header\">\u003cbutton class=\"accordion-button collapsed\" type=\"button\" data-bs-toggle=\"collapse\" data-bs-target=\"#akTrup\">Question\u003c/button>\u003c/h2>\u003cdiv id=\"akTrup\" class=\"accordion-collapse collapse\" data-bs-parent=\"#akIm\">\u003cdiv class=\"accordion-body\">Answer\u003c/div>\u003c/div>\u003c/div>\u003c/div>","css":"","js":"","url":"https://getbootstrap.com/docs/5.3/components/accordion/","bootstrap":true,"lang":"Bootstrap"},{"name":"Navbar","description":"Bootstrap \u00b7 Navbar","html":"\u003cnav class=\"navbar navbar-expand-lg bg-body-tertiary\">\u003cdiv class=\"container\">\u003ca class=\"navbar-brand\" href=\"#home\">Project\u003c/a>\u003ca class=\"nav-link\" href=\"#kontakt\">Contact\u003c/a>\u003c/div>\u003c/nav>","css":"","js":"","url":"https://getbootstrap.com/docs/5.3/components/navbar/","bootstrap":true,"lang":"Bootstrap"},{"name":"Dropdown","description":"Bootstrap \u00b7 Dropdown","html":"\u003cdiv class=\"dropdown\">\u003cbutton class=\"btn btn-secondary dropdown-toggle\" data-bs-toggle=\"dropdown\" type=\"button\">Menu\u003c/button>\u003cul class=\"dropdown-menu\">\u003cli>\u003ca class=\"dropdown-item\" href=\"#home\">Home\u003c/a>\u003c/li>\u003cli>\u003ca class=\"dropdown-item\" href=\"#kontakt\">Contact\u003c/a>\u003c/li>\u003c/ul>\u003c/div>","css":"","js":"","url":"https://getbootstrap.com/docs/5.3/components/dropdowns/","bootstrap":true,"lang":"Bootstrap"},{"name":"List group","description":"Bootstrap \u00b7 List group","html":"\u003cul class=\"list-group\">\u003cli class=\"list-group-item\">One\u003c/li>\u003cli class=\"list-group-item\">Two\u003c/li>\u003c/ul>","css":"","js":"","url":"https://getbootstrap.com/docs/5.3/components/list-group/","bootstrap":true,"lang":"Bootstrap"},{"name":"Bootstrap form","description":"Bootstrap \u00b7 Bootstrap form","html":"\u003cform>\u003clabel class=\"form-label\">Name\u003cinput class=\"form-control\" type=\"text\" required>\u003c/label>\u003cbutton class=\"btn btn-primary mt-3\" type=\"submit\">Send\u003c/button>\u003c/form>","css":"","js":"","url":"https://getbootstrap.com/docs/5.3/forms/overview/","bootstrap":true,"lang":"Bootstrap"},{"name":"Spinner","description":"Bootstrap \u00b7 Spinner","html":"\u003cdiv class=\"spinner-border text-primary\" role=\"status\">\u003cspan class=\"visually-hidden\">Loading\u003c/span>\u003c/div>","css":"","js":"","url":"https://getbootstrap.com/docs/5.3/components/spinners/","bootstrap":true,"lang":"Bootstrap"},{"name":"Bootstrap table","description":"Bootstrap \u00b7 Bootstrap table","html":"\u003ctable class=\"table table-striped\">\u003cthead>\u003ctr>\u003cth>Name\u003c/th>\u003cth>Points\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003ctd>Arta\u003c/td>\u003ctd>10\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>","css":"","js":"","url":"https://getbootstrap.com/docs/5.3/content/tables/","bootstrap":true,"lang":"Bootstrap"},{"name":"Tab navigation","description":"Bootstrap \u00b7 Tab navigation","html":"\u003cul class=\"nav nav-tabs\" role=\"tablist\">\u003cli class=\"nav-item\" role=\"presentation\">\u003cbutton class=\"nav-link active\" data-bs-toggle=\"tab\" data-bs-target=\"#tabIm1\" type=\"button\" role=\"tab\">One\u003c/button>\u003c/li>\u003cli class=\"nav-item\" role=\"presentation\">\u003cbutton class=\"nav-link\" data-bs-toggle=\"tab\" data-bs-target=\"#tabIm2\" type=\"button\" role=\"tab\">Two\u003c/button>\u003c/li>\u003c/ul>\u003cdiv class=\"tab-content\">\u003cdiv id=\"tabIm1\" class=\"tab-pane fade show active\">Part 1\u003c/div>\u003cdiv id=\"tabIm2\" class=\"tab-pane fade\">Part 2\u003c/div>\u003c/div>","css":"","js":"","url":"https://getbootstrap.com/docs/5.3/components/navs-tabs/","bootstrap":true,"lang":"Bootstrap"},{"name":"Change the text","description":"JavaScript \u00b7 Change the text","html":"\u003cdiv class=\"js-tekst-box\">\u003cbutton>Click\u003c/button>\u003cp>Hello\u003c/p>\u003c/div>","css":"","js":"// Change the text\n(() => {\n  const root = document.querySelector('.js-tekst-box');\n  if (!root) return;\n  root.querySelector('button').onclick = () => {\n    root.querySelector('p').textContent = 'Well done!';\n  };\n})();","url":"https://www.w3schools.com/js/js_htmldom_html.asp","bootstrap":false,"lang":"JavaScript"},{"name":"Plus and minus counter","description":"JavaScript \u00b7 Plus and minus counter","html":"\u003cdiv class=\"js-num\">\u003cbutton class=\"minus\">\u2212\u003c/button>\u003cspan>0\u003c/span>\u003cbutton class=\"plus\">+\u003c/button>\u003c/div>","css":"","js":"// Plus and minus counter\n(() => {\n  const root = document.querySelector('.js-num');\n  if (!root) return;\n  let n = 0;\n  root.querySelector('.plus').onclick = () => { root.querySelector('span').textContent = ++n; };\n  root.querySelector('.minus').onclick = () => { root.querySelector('span').textContent = --n; };\n})();","url":"https://www.w3schools.com/js/js_variables.asp","bootstrap":false,"lang":"JavaScript"},{"name":"Random color","description":"JavaScript \u00b7 Random color","html":"\u003cbutton class=\"js-color-btn\">Change color\u003c/button>","css":"","js":"// Random color\n(() => {\n  const root = document.querySelector('.js-color-btn');\n  if (!root) return;\n  root.onclick = () => {\n    const ngjyra = ['#dbeafe', '#dcfce7', '#fef3c7', '#fce7f3'];\n    document.body.style.backgroundColor = ngjyra[Math.floor(Math.random() * ngjyra.length)];\n  };\n})();","url":"https://www.w3schools.com/js/js_math_random.asp","bootstrap":false,"lang":"JavaScript"},{"name":"Show and hide","description":"JavaScript \u00b7 Show and hide","html":"\u003cdiv class=\"js-show\">\u003cbutton>Show / hide\u003c/button>\u003cp>My text\u003c/p>\u003c/div>","css":"","js":"// Show and hide\n(() => {\n  const root = document.querySelector('.js-show');\n  if (!root) return;\n  root.querySelector('button').onclick = () => {\n    const p = root.querySelector('p');\n    p.hidden = !p.hidden;\n  };\n})();","url":"https://www.w3schools.com/js/js_htmldom_css.asp","bootstrap":false,"lang":"JavaScript"},{"name":"Greeting with a name","description":"JavaScript \u00b7 Greeting with a name","html":"\u003cdiv class=\"js-name\">\u003cinput placeholder=\"Name\">\u003cbutton>Greet\u003c/button>\u003cp>\u003c/p>\u003c/div>","css":"","js":"// Greeting with a name\n(() => {\n  const root = document.querySelector('.js-name');\n  if (!root) return;\n  root.querySelector('button').onclick = () => {\n    root.querySelector('p').textContent = 'Hello, ' + root.querySelector('input').value;\n  };\n})();","url":"https://www.w3schools.com/js/js_htmldom_html.asp","bootstrap":false,"lang":"JavaScript"},{"name":"Count the letters","description":"JavaScript \u00b7 Count the letters","html":"\u003cdiv class=\"js-length\">\u003cinput placeholder=\"Type some text\">\u003cp>0\u003c/p>\u003c/div>","css":"","js":"// Count the letters\n(() => {\n  const root = document.querySelector('.js-length');\n  if (!root) return;\n  root.querySelector('input').addEventListener('input', e => {\n    root.querySelector('p').textContent = e.target.value.length;\n  });\n})();","url":"https://www.w3schools.com/js/js_string_length.asp","bootstrap":false,"lang":"JavaScript"},{"name":"Live clock","description":"JavaScript \u00b7 Live clock","html":"\u003cdiv class=\"js-clock\">\u003ch2>\u003c/h2>\u003c/div>","css":"","js":"// Live clock\n(() => {\n  const root = document.querySelector('.js-clock');\n  if (!root) return;\n  const tick = () => { root.querySelector('h2').textContent = new Date().toLocaleTimeString(); };\n  tick();\n  setInterval(tick, 1000);\n})();","url":"https://www.w3schools.com/js/js_dates.asp","bootstrap":false,"lang":"JavaScript"},{"name":"Dark switch","description":"JavaScript \u00b7 Dark switch","html":"\u003cbutton class=\"js-dark\">Change theme\u003c/button>","css":"body.dark-im { background: #151515; color: white; }","js":"// Dark switch\n(() => {\n  const root = document.querySelector('.js-dark');\n  if (!root) return;\n  root.onclick = () => { document.body.classList.toggle('dark-im'); };\n})();","url":"https://www.w3schools.com/js/js_htmldom_css.asp","bootstrap":false,"lang":"JavaScript"},{"name":"Find the key","description":"JavaScript \u00b7 Find the key","html":"\u003cdiv class=\"js-key\">\u003cinput placeholder=\"Press a key\">\u003cp>\u003c/p>\u003c/div>","css":"","js":"// Find the key\n(() => {\n  const root = document.querySelector('.js-key');\n  if (!root) return;\n  root.querySelector('input').addEventListener('keydown', e => {\n    root.querySelector('p').textContent = e.key;\n  });\n})();","url":"https://www.w3schools.com/js/js_htmldom_events.asp","bootstrap":false,"lang":"JavaScript"},{"name":"Pick a color","description":"JavaScript \u00b7 Pick a color","html":"\u003cdiv class=\"js-picker\">\u003cinput type=\"color\">\u003cp>Pick a color\u003c/p>\u003c/div>","css":"","js":"// Pick a color\n(() => {\n  const root = document.querySelector('.js-picker');\n  if (!root) return;\n  root.querySelector('input').oninput = e => {\n    root.querySelector('p').style.color = e.target.value;\n  };\n})();","url":"https://www.w3schools.com/js/js_htmldom_events.asp","bootstrap":false,"lang":"JavaScript"},{"name":"Small quiz","description":"JavaScript \u00b7 Small quiz","html":"\u003cdiv class=\"js-quiz\">\u003cp>What is 2 + 2?\u003c/p>\u003cbutton data-a=\"3\">3\u003c/button>\u003cbutton data-a=\"4\">4\u003c/button>\u003cp class=\"result\">\u003c/p>\u003c/div>","css":"","js":"// Small quiz\n(() => {\n  const root = document.querySelector('.js-quiz');\n  if (!root) return;\n  root.querySelectorAll('button').forEach(b => {\n    b.onclick = () => { root.querySelector('.result').textContent = b.dataset.a === '4' ? 'Correct!' : 'Try again'; };\n  });\n})();","url":"https://www.w3schools.com/js/js_if_else.asp","bootstrap":false,"lang":"JavaScript"},{"name":"Add to list","description":"JavaScript \u00b7 Add to list","html":"\u003cdiv class=\"js-list\">\u003cinput placeholder=\"Task\">\u003cbutton>Add\u003c/button>\u003cul>\u003c/ul>\u003c/div>","css":"","js":"// Add to list\n(() => {\n  const root = document.querySelector('.js-list');\n  if (!root) return;\n  root.querySelector('button').onclick = () => {\n    const input = root.querySelector('input');\n    if (!input.value.trim()) return;\n    const li = document.createElement('li');\n    li.textContent = input.value;\n    root.querySelector('ul').appendChild(li);\n    input.value = '';\n  };\n})();","url":"https://www.w3schools.com/js/js_htmldom_nodes.asp","bootstrap":false,"lang":"JavaScript"},{"name":"Filter the list","description":"JavaScript \u00b7 Filter the list","html":"\u003cdiv class=\"js-filter\">\u003cinput placeholder=\"Search\">\u003cul>\u003cli>Football\u003c/li>\u003cli>Music\u003c/li>\u003cli>Film\u003c/li>\u003c/ul>\u003c/div>","css":"","js":"// Filter the list\n(() => {\n  const root = document.querySelector('.js-filter');\n  if (!root) return;\n  root.querySelector('input').oninput = e => {\n    const q = e.target.value.toLowerCase();\n    root.querySelectorAll('li').forEach(li => { li.hidden = !li.textContent.toLowerCase().includes(q); });\n  };\n})();","url":"https://www.w3schools.com/js/js_array_filter.asp","bootstrap":false,"lang":"JavaScript"},{"name":"Next photo","description":"JavaScript \u00b7 Next photo","html":"\u003cdiv class=\"js-gallery\">\u003cimg src=\"foto1.jpg\" alt=\"Gallery\" width=\"240\">\u003cbutton>Next\u003c/button>\u003c/div>","css":"","js":"// Next photo\n(() => {\n  const root = document.querySelector('.js-gallery');\n  if (!root) return;\n  const photos = ['foto1.jpg', 'foto2.jpg', 'foto3.jpg'];\n  let i = 0;\n  root.querySelector('button').onclick = () => {\n    i = (i + 1) % photos.length;\n    root.querySelector('img').src = photos[i];\n  };\n})();","url":"https://www.w3schools.com/js/js_array.asp","bootstrap":false,"lang":"JavaScript"},{"name":"Stopwatch","description":"JavaScript \u00b7 Stopwatch","html":"\u003cdiv class=\"js-watch\">\u003cspan>0\u003c/span>\u003cbutton>Start\u003c/button>\u003cbutton>Stop\u003c/button>\u003c/div>","css":"","js":"// Stopwatch\n(() => {\n  const root = document.querySelector('.js-watch');\n  if (!root) return;\n  let n = 0, timer = null;\n  const buttons = root.querySelectorAll('button');\n  buttons[0].onclick = () => { if (timer === null) timer = setInterval(() => { root.querySelector('span').textContent = ++n; }, 1000); };\n  buttons[1].onclick = () => { clearInterval(timer); timer = null; };\n})();","url":"https://www.w3schools.com/js/js_timing.asp","bootstrap":false,"lang":"JavaScript"},{"name":"Addition calculator","description":"JavaScript \u00b7 Addition calculator","html":"\u003cdiv class=\"js-sum\">\u003cinput type=\"number\" value=\"2\">\u003cinput type=\"number\" value=\"3\">\u003cbutton>Add up\u003c/button>\u003cp>\u003c/p>\u003c/div>","css":"","js":"// Addition calculator\n(() => {\n  const root = document.querySelector('.js-sum');\n  if (!root) return;\n  root.querySelector('button').onclick = () => {\n    const inputs = root.querySelectorAll('input');\n    root.querySelector('p').textContent = Number(inputs[0].value) + Number(inputs[1].value);\n  };\n})();","url":"https://www.w3schools.com/js/js_numbers.asp","bootstrap":false,"lang":"JavaScript"},{"name":"Click to fill the progress","description":"JavaScript \u00b7 Click to fill the progress","html":"\u003cdiv class=\"js-progress\">\u003cprogress max=\"100\" value=\"0\">\u003c/progress>\u003cbutton>+10\u003c/button>\u003c/div>","css":"","js":"// Click to fill the progress\n(() => {\n  const root = document.querySelector('.js-progress');\n  if (!root) return;\n  root.querySelector('button').onclick = () => {\n    const p = root.querySelector('progress');\n    p.value = Math.min(100, p.value + 10);\n  };\n})();","url":"https://www.w3schools.com/js/js_htmldom_elements.asp","bootstrap":false,"lang":"JavaScript"},{"name":"Show the date","description":"JavaScript \u00b7 Show the date","html":"\u003cdiv class=\"js-date\">\u003cbutton>Date today\u003c/button>\u003cp>\u003c/p>\u003c/div>","css":"","js":"// Show the date\n(() => {\n  const root = document.querySelector('.js-date');\n  if (!root) return;\n  root.querySelector('button').onclick = () => {\n    root.querySelector('p').textContent = new Date().toLocaleDateString();\n  };\n})();","url":"https://www.w3schools.com/js/js_dates.asp","bootstrap":false,"lang":"JavaScript"}];
+let extraSelected=null;
+function fillExtra(){
+ const lang=$('extraLang').value,q=$('extraSearch').value.toLowerCase(),sel=$('extraPiece');
+ sel.replaceChildren();
+ extraCatalog.forEach((x,i)=>{if((lang==='All'||x.lang===lang)&&(x.name+' '+x.description).toLowerCase().includes(q)){const o=document.createElement('option');o.value=i;o.textContent=x.name+' · '+x.lang;sel.append(o)}});
+ pickExtra();
+}
+function pickExtra(){
+ extraSelected=$('extraPiece').value===''?null:extraCatalog[Number($('extraPiece').value)];
+ $('extraAdd').disabled=!extraSelected;
+ $('extraHelp').textContent=extraSelected?(extraSelected.description||extraSelected.name):'No matches. Try another search.';
+ $('extraCode').textContent=extraSelected?combined(extraSelected):'';
+ $('extraLink').hidden=!extraSelected||!/^https:\/\//.test(extraSelected.url);
+ if(extraSelected&&/^https:\/\//.test(extraSelected.url))$('extraLink').href=extraSelected.url;
+}
+$('extraLang').onchange=fillExtra;$('extraSearch').oninput=fillExtra;$('extraPiece').onchange=pickExtra;
+$('extraAdd').onclick=()=>{
+ if(!extraSelected)return;
+ remember();
+ for(const t of ['html','css','js'])if(extraSelected[t])state[t]+=(state[t]?'\n\n':'')+extraSelected[t];
+ state.bootstrap=state.bootstrap||extraSelected.bootstrap;
+ setTab(extraSelected.html?'html':extraSelected.css?'css':'js');render();status(extraSelected.name+' added.');
+};
+fillExtra();
+
+
+// The practice guide adds each part to the same editable project.
+const lessons=[
+ {title:'Bootstrap navbar',instruction:'Write your website name and link labels. Pick a color and layout, then add the navbar.',fields:[['Website name','My Animal Club'],['First link','Home'],['Second link','About'],['Last link','Credits'],['Navbar color','Dark','select',['Dark','Light','Blue','Green','Custom']],['Custom color','#563d7c','color'],['Layout','Collapse below 576px','select',['Collapse below 576px','Collapse below 992px','Always open']]],help:'navbar creates the navigation bar. The navbar-expand class controls when the links open. Bootstrap handles the small-screen toggle.',url:'https://getbootstrap.com/docs/5.3/components/navbar/'},
+ {title:'Main title',instruction:'Write a title for your website, then add it.',fields:[['Your title','My Favorite Cat']],help:'h1 creates the main heading. Its ID is the target of the first navbar link.',url:'https://www.w3schools.com/html/html_headings.asp'},
+ {title:'Short text',instruction:'Write one or two sentences about your topic. Then add the text.',fields:[['Your description','Cats are playful and curious.']],help:'p creates a paragraph. Its ID is the target of the second navbar link.',url:'https://www.w3schools.com/html/html_paragraphs.asp'},
+ {title:'Image',instruction:'Use the sample picture or choose one from your computer. Add a short description.',fields:[['Picture description','A cat illustration']],image:true,help:'img displays a picture. Alt text describes it for people who use screen readers.',url:'https://www.w3schools.com/html/html_images.asp'},
+ {title:'Bootstrap card',instruction:'Write a card title and a fact. Choose a color and whether to add a shadow.',fields:[['Card title','Fun fact'],['Card text','Cats have very sensitive whiskers.'],['Card color','Light','select',['Light','Dark','Blue','Green','Custom']],['Custom color','#dbeafe','color'],['Card style','Simple','select',['Simple','Shadow']]],help:'card groups the content. card-body adds space inside. The background and shadow classes change its look.',url:'https://getbootstrap.com/docs/5.3/components/card/'},
+ {title:'JavaScript function',instruction:'Choose what the button should do. Add it, then click it in the preview to test your function.',fields:[['Button label','Show a message'],['Message','You made your first website!'],['Action','Show message','select',['Show message','Count clicks','Show or hide text']],['Button color','Dark','select',['Dark','Blue','Green','Light']]],help:'A named JavaScript function runs when the button is clicked. The click listener connects the button to that function.',url:'https://www.w3schools.com/js/js_functions.asp'},
+ {title:'Footer',instruction:'Write a credit or your name for the bottom of the page. Then add it.',fields:[['Footer text','']],help:'footer contains closing information. Its ID is the target of the last navbar link.',url:'https://www.w3schools.com/html/html5_semantic_elements.asp'},
+ {title:'Page style',instruction:'Choose a background color and add the CSS. Run your page to test it.',fields:[['Background color','#ffffff','color']],help:'CSS uses body to select the page and background to set its color.',url:'https://www.w3schools.com/css/css_background.asp'}
+];
+const themes={
+ animals:['My Animal Club','My Favorite Cat','Cats are playful and curious.','A cat illustration','Cats have very sensitive whiskers.'],
+ sports:['Sports Club','My Favorite Sport','Football is a team sport.','A sports picture','A football team has eleven players.'],
+ games:['Game Zone','My Favorite Game','I enjoy playing games with my friends.','A game picture','Every game has rules and goals.'],
+ school:['Our School','Welcome to Our School','We learn and work together.','A school picture','Our school has many clubs.'],
+ free:['My Website','My Main Title','Write about your topic here.','A picture about my topic','Write a fun fact here.']
+};
+const catSvg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240"><rect width="400" height="240" fill="#eee"/><path d="M125 100 L120 42 L167 76 Q200 65 233 76 L280 42 L275 100 Q300 160 254 189 Q200 216 146 189 Q100 160 125 100Z" fill="#bbb" stroke="#333" stroke-width="4"/><circle cx="166" cy="122" r="8" fill="#333"/><circle cx="234" cy="122" r="8" fill="#333"/><path d="M190 145 L210 145 L200 154 Z M200 154 Q185 172 175 158 M200 154 Q215 172 225 158 M153 150 L95 140 M153 160 L95 165 M247 150 L305 140 M247 160 L305 165" fill="none" stroke="#333" stroke-width="3"/></svg>';
+const defaultPicture='data:image/svg+xml,'+encodeURIComponent(catSvg);
+const picturePlaceholder='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240"><rect width="400" height="240" fill="#eee"/><rect x="45" y="28" width="310" height="148" rx="8" fill="none" stroke="#777" stroke-width="3"/><path d="M60 160 L145 72 L220 145 L260 103 L340 160" fill="none" stroke="#777" stroke-width="4"/><text x="200" y="210" text-anchor="middle" font-family="Arial" font-size="19" fill="#444">Choose your picture</text></svg>');
+let guideOpen=false,stepIndex=0,guideTab='html',draft=[],picture=defaultPicture,pendingDrafts={},pendingPictures={};
+function stepValues(i){
+ const t=themes[state.guideTheme]||themes.animals;
+ const v=lessons[i].fields.map(f=>f[1]);
+ if(i===0)v[0]=t[0];
+ if(i===1)v[0]=t[1];
+ if(i===2)v[0]=t[2];
+ if(i===3)v[0]=t[3];
+ if(i===4)v[1]=t[4];
+ if(i===6)v[0]='Made by '+state.name;
+ const saved=state.guideValues?.[i];
+ if(Array.isArray(saved))saved.forEach((value,j)=>{if(j<v.length)v[j]=value});
+ return v;
+}
+function closeGuide(){
+ guideOpen=false;
+ $('practicePanel').hidden=true;
+ document.querySelector('.layout').hidden=false;
+ $('guideToggle').textContent='Practice guide';
+ if(state.name)render();
+}
+function openGuide(){
+ if(labOpen)closeLab();
+ guideOpen=true;$('practicePanel').hidden=false;
+ document.querySelector('.layout').hidden=true;
+ $('guideToggle').textContent='Free builder';
+ $('guideTheme').value=state.guideTheme||'animals';
+ stepIndex=0;drawStep();render();
+}
+function themeClasses(theme,custom){
+ const map={Dark:['dark','light'],Light:['light','dark'],Blue:['primary','light'],Green:['success','light']};
+ if(theme==='Custom'){
+  const hex=/^#[0-9a-f]{6}$/i.test(custom)?custom:'#563d7c';
+  const rgb=[1,3,5].map(n=>parseInt(hex.slice(n,n+2),16)/255).map(v=>v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4));
+  const lum=.2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];
+  return {bg:'',mode:lum>.179?'light':'dark',style:' style="background-color: '+hex+';"',text:lum>.179?'text-dark':'text-white'};
+ }
+ const [bg,mode]=map[theme]||map.Dark;
+ return {bg:'bg-'+bg,mode,style:'',text:mode==='light'?'text-dark':'text-white'};
+}
+function partsFor(i,v,img){
+ const a=esc(v[0]||''),b=esc(v[1]||'');
+ const jsText=JSON.stringify(v[1]||'').replace(/</g,'\\u003c');
+ const nav=themeClasses(v[4],v[5]),card=themeClasses(v[2],v[3]);
+ const collapse=v[6]!=='Always open';
+ const expand=v[6]==='Collapse below 992px'?'navbar-expand-lg':'navbar-expand-sm';
+ const links=[['sl-home',v[1]],['sl-about',v[2]],['sl-contact',v[3]]].map(([id,label],n)=>'      <li class="nav-item"><a class="nav-link'+(n===0?' active':'')+'" href="#'+id+'">'+esc(label||'Link')+'</a></li>').join('\n');
+ const navHtml='<nav class="navbar '+(collapse?expand:'navbar-expand')+' '+nav.bg+'" data-bs-theme="'+nav.mode+'"'+nav.style+'>\n  <div class="container">\n    <a class="navbar-brand" href="#sl-home">'+a+'</a>\n'+
+ (collapse?'    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#sl-nav-links" aria-controls="sl-nav-links" aria-expanded="false" aria-label="Toggle navigation">\n      <span class="navbar-toggler-icon"></span>\n    </button>\n':'')+
+ '    <div class="navbar-collapse'+(collapse?' collapse':'')+'" id="sl-nav-links">\n    <ul class="navbar-nav">\n'+links+'\n    </ul>\n    </div>\n  </div>\n</nav>';
+ const buttonThemes={Dark:'dark',Blue:'primary',Green:'success',Light:'light'};
+ const action=v[2]||'Show message';
+ const body=action==='Count clicks'?'clickCount += 1;\n  output.textContent = String(clickCount);':action==='Show or hide text'?'output.hidden = !output.hidden;':'output.textContent = '+jsText+';';
+ const js=(action==='Count clicks'?'let clickCount = 0;\n\n':'')+
+ 'function updateMessage() {\n  const output = document.getElementById("sl-guide-message");\n  '+body+'\n}\n\n'+
+ 'document.getElementById("sl-guide-button").addEventListener("click", updateMessage);';
+ const parts=[
+ {html:navHtml,bootstrap:true},
+ {html:'<h1 id="sl-home">'+a+'</h1>'},
+ {html:'<p id="sl-about">'+a+'</p>'},
+ {html:'<img src="'+esc(img||defaultPicture)+'" alt="'+a+'" style="max-width:100%; height:auto; width:400px;">'},
+ {html:'<div class="card '+card.bg+' '+card.text+(v[4]==='Shadow'?' shadow':'')+'" style="max-width:22rem;'+(v[2]==='Custom'?' background-color: '+(/^#[0-9a-f]{6}$/i.test(v[3])?v[3]:'#dbeafe')+';':'')+'">\n  <div class="card-body">\n    <h2 class="card-title">'+a+'</h2>\n    <p class="card-text">'+b+'</p>\n  </div>\n</div>',bootstrap:true},
+ {html:'<button type="button" class="btn btn-'+(buttonThemes[v[3]]||'dark')+'" id="sl-guide-button">'+a+'</button>\n<p id="sl-guide-message" aria-live="polite"'+(action==='Show or hide text'?' hidden':'')+'>'+(action==='Show or hide text'?b:action==='Count clicks'?'0':'')+'</p>',js,bootstrap:true},
+ {html:'<footer id="sl-contact"><p>'+a+'</p></footer>'},
+ {css:'body {\n  background: '+(/^#[0-9a-f]{6}$/i.test(v[0])?v[0]:'#ffffff')+';\n  padding: 16px;\n}'}
+ ];
+ return parts[i];
+}
+function guidePreviewHTML(){
+ if(!guideOpen||!draft.length)return documentHTML(state);
+ const p=partsFor(stepIndex,draft,picture),s={...state};
+ for(const k of ['html','css','js'])s[k]=markedPart(s[k],stepIndex,p[k]||'',k);
+ s.bootstrap=s.bootstrap||!!p.bootstrap;
+ return documentHTML(s).replace('<head>','<head><base href="about:srcdoc">');
+}
+function queueGuidePreview(){
+ if(!guideOpen)return;
+ clearTimeout(timer);
+ timer=setTimeout(()=>{if(guideOpen)$('guidePreview').srcdoc=guidePreviewHTML()},180);
+}
+function drawCode(){
+ const p=partsFor(stepIndex,draft,picture),available=['html','css','js'].filter(k=>p[k]);
+ if(!available.includes(guideTab))guideTab=available[0];
+ document.querySelectorAll('[data-guide-tab]').forEach(b=>{b.hidden=!available.includes(b.dataset.guideTab);b.setAttribute('aria-pressed',String(b.dataset.guideTab===guideTab))});
+ $('guideCode').textContent=stepIndex===3?(p[guideTab]||'').replace(/src="data:[^"]*"/,'src="my-picture.jpg"'):(p[guideTab]||'');
+ $('typeArea').value=(typed[stepIndex]||{})[guideTab]||'';
+ $('typeArea').placeholder='Type the '+guideTab.toUpperCase()+' code here'+(available.length>1?' (then switch tabs and type the other part too)':'');
+ queueGuidePreview();
+}
+function updateFieldVisibility(){
+ const fields=$('stepFields').querySelectorAll('[data-field]');
+ fields.forEach(label=>{
+  const j=Number(label.dataset.field);
+  label.hidden=(stepIndex===0&&j===5&&draft[4]!=='Custom')||
+   (stepIndex===4&&j===3&&draft[2]!=='Custom')||
+   (stepIndex===5&&j===1&&draft[2]==='Count clicks');
+ });
+}
+function drawStep(){
+ const l=lessons[stepIndex];draft=pendingDrafts[stepIndex]?[...pendingDrafts[stepIndex]]:stepValues(stepIndex);
+ picture=pendingPictures[stepIndex]||state.guidePictures?.[stepIndex]||((state.guideTheme||'animals')==='animals'?defaultPicture:picturePlaceholder);
+ $('stepCount').textContent='Step '+(stepIndex+1)+' of '+lessons.length;
+ $('stepTitle').textContent=l.title;$('stepInstruction').textContent=l.instruction;
+ $('guideExplain').textContent=l.help;$('guideLesson').href=l.url;
+ $('stepFields').replaceChildren();
+ $('pictureSample').hidden=!l.image;
+ if(l.image)$('pictureSample').src=picture;
+ let advanced=null,optionalFields=[];
+ l.fields.forEach((f,j)=>{
+  const label=document.createElement('label');label.textContent=f[0];label.dataset.field=String(j);
+  let input;
+  if(f[2]==='select'){
+   input=document.createElement('select');
+   f[3].forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;input.append(o)});
+  }else{
+   input=document.createElement('input');input.type=f[2]==='color'?'color':'text';input.maxLength=500;
+  }
+  input.value=draft[j];
+  input.oninput=()=>{draft[j]=input.value;pendingDrafts[stepIndex]=[...draft];updateFieldVisibility();drawCode()};
+  input.onchange=input.oninput;
+  label.append(input);
+  const optional=(stepIndex===0&&[1,2,3,6].includes(j))||(stepIndex===4&&j===5)||(stepIndex===5&&j===3);
+  if(optional)optionalFields.push({label,changed:draft[j]!==f[1]});
+  else $('stepFields').append(label);
+ });
+ if(optionalFields.length){
+  advanced=document.createElement('details');
+  const summary=document.createElement('summary');
+  summary.textContent=stepIndex===0?'Links and layout':'More options';
+  advanced.append(summary);advanced.open=optionalFields.some(f=>f.changed);
+  optionalFields.forEach(f=>advanced.append(f.label));$('stepFields').append(advanced);
+ }
+ updateFieldVisibility();
+ if(l.image){
+  const label=document.createElement('label');label.textContent='Choose a picture (optional)';
+  const input=document.createElement('input');input.type='file';input.accept='image/png,image/jpeg,image/webp,image/gif';
+  input.onchange=()=>{const f=input.files[0];if(!f)return;if(!['image/png','image/jpeg','image/webp','image/gif'].includes(f.type)||f.size>2000000){$('guideStatus').textContent='Choose a PNG, JPG, WebP or GIF under 2 MB.';return}const r=new FileReader();r.onload=()=>{picture=String(r.result);pendingPictures[3]=picture;$('pictureSample').src=picture;drawCode();$('guideStatus').textContent='Picture selected. Click Add to project.'};r.readAsDataURL(f)};
+  label.append(input);$('stepFields').append(label);
+ }
+ $('guideStatus').textContent=state.guideValues?.[stepIndex]?'Already added. Change the options and update the project.':'';
+ $('applyStep').textContent=state.guideValues?.[stepIndex]?'Update project':'Add to project';
+ $('guideBack').disabled=stepIndex===0;$('guideNext').disabled=stepIndex===lessons.length-1;
+ $('guideEnd').hidden=stepIndex!==lessons.length-1;
+ document.querySelectorAll('[data-step]').forEach(b=>{b.setAttribute('aria-current',Number(b.dataset.step)===stepIndex?'step':'false');b.classList.toggle('done',!!state.guideValues?.[b.dataset.step])});
+ drawCode();
+}
+function markedPart(source,key,content,kind){
+ const start=kind==='html'?'<!-- stemlab-guide-'+key+' -->':'/* stemlab-guide-'+key+' */';
+ const end=kind==='html'?'<!-- /stemlab-guide-'+key+' -->':'/* /stemlab-guide-'+key+' */';
+ const a=source.indexOf(start),z=source.indexOf(end,a+start.length);
+ const block=content?start+'\n'+content+'\n'+end:'';
+ if(a>=0&&z>=0)return source.slice(0,a)+block+source.slice(z+end.length);
+ if(!block)return source;
+ if(kind==='html'){
+  for(let i=stepIndex+1;i<lessons.length;i++){
+   const pos=source.indexOf('<!-- stemlab-guide-'+i+' -->');
+   if(pos>=0)return source.slice(0,pos)+block+'\n\n'+source.slice(pos);
+  }
+ }
+ return source+(source?'\n\n':'')+block;
+}
+$('guideTheme').onchange=()=>{
+ state.guideTheme=$('guideTheme').value;persist();drawStep();
+ $('guideStatus').textContent='Topic suggestions updated. Your existing parts are unchanged.';
+};
+
+$('editSavedCode').onclick=()=>{const t=guideTab;closeGuide();setTab(t);$('editor').focus();status('Editing your saved project code.')};
+$('guideToggle').onclick=()=>guideOpen?closeGuide():openGuide();
+$('freeBuild').onclick=closeGuide;
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{stepIndex=Number(b.dataset.step);drawStep()});
+$('guideBack').onclick=()=>{if(stepIndex>0){stepIndex--;drawStep()}};
+$('guideNext').onclick=()=>{if(stepIndex<lessons.length-1){stepIndex++;drawStep()}};
+document.querySelectorAll('[data-guide-tab]').forEach(b=>b.onclick=()=>{guideTab=b.dataset.guideTab;drawCode()});
+$('guideCopy')&&($('guideCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('guideCode').textContent);$('guideStatus').textContent='Code copied.'}catch(e){$('guideStatus').textContent='Select the code and copy it manually.'}});
+// Typing practice: compare the student's code with the code from their choices
+let typed={};
+function normHTML(s){
+ const d=new DOMParser().parseFromString('<body>'+s+'</body>','text/html'),out=[];
+ const walk=n=>{for(const c of n.childNodes){
+  if(c.nodeType===3){const t=c.textContent.replace(/\s+/g,' ').trim();if(t)out.push('text “'+t+'”')}
+  else if(c.nodeType===1){
+   const attrs=[...c.attributes].map(a=>{let v=a.value;if(a.name==='class')v=v.split(/\s+/).filter(Boolean).sort().join(' ');if(a.name==='style')v=v.replace(/\s+/g,'').replace(/;$/,'');if(c.localName==='img'&&a.name==='src')return 'src';return a.name+'="'+v+'"'}).sort();
+   out.push('<'+c.localName+(attrs.length?' '+attrs.join(' '):'')+'>');walk(c);if(!/^(img|input|br|hr|meta|link)$/.test(c.localName))out.push('</'+c.localName+'>');
+  }}};
+ walk(d.body);return out;
+}
+const normCode=s=>s.replace(/'/g,'"').replace(/\s+/g,'');
+function checkTyped(){
+ const p=partsFor(stepIndex,draft,picture),parts=['html','css','js'].filter(k=>p[k]),t=typed[stepIndex]||{};
+ for(const k of parts){
+  const mine=t[k]||'';
+  if(!mine.trim()){guideTab=k;drawCode();$('typeStatus').textContent='Type the '+k.toUpperCase()+' part too.';return false}
+  if(k==='html'){
+   const a=normHTML(mine),b=normHTML(p.html),n=Math.max(a.length,b.length);
+   for(let i=0;i<n;i++)if(a[i]!==b[i]){guideTab='html';drawCode();$('typeStatus').textContent=b[i]?'Almost! Look again at: '+b[i]+(a[i]?'  You wrote: '+a[i]:''):'Remove the extra code at the end: '+a[i];return false}
+  }else if(normCode(mine)!==normCode(p[k])){guideTab=k;drawCode();$('typeStatus').textContent='The '+k.toUpperCase()+' code is not the same yet. Compare it with the code above, line by line.';return false}
+ }
+ $('typeStatus').textContent='Well done! Your code is correct. Now click “Add to project”.';return true;
+}
+$('typeArea').addEventListener('input',()=>{typed[stepIndex]={...typed[stepIndex],[guideTab]:$('typeArea').value};$('typeStatus').textContent=''});
+for(const ev of ['paste','drop'])$('typeArea').addEventListener(ev,e=>{if($('typeMode').checked){e.preventDefault();$('typeStatus').textContent='Type it yourself. That is how you learn!'}});
+smartEditor($('typeArea'),()=>checkTyped());
+$('typeCheck').onclick=checkTyped;
+$('typeMode').onchange=()=>{$('typeBox').hidden=!$('typeMode').checked};
+$('applyStep').onclick=()=>{
+ if($('typeMode').checked&&!checkTyped()){$('guideStatus').textContent='First type the code yourself and check it.';return}
+ remember();const p=partsFor(stepIndex,draft,picture);
+ if($('typeMode').checked&&stepIndex!==3){const t=typed[stepIndex]||{};for(const k of ['html','css','js'])if(p[k]&&t[k])p[k]=t[k].trim()}
+ for(const k of ['html','css','js'])state[k]=markedPart(state[k],stepIndex,p[k]||'',k);
+ state.bootstrap=state.bootstrap||!!p.bootstrap;
+ state.guideValues={...state.guideValues,[stepIndex]:[...draft]};
+ delete pendingDrafts[stepIndex];delete pendingPictures[stepIndex];
+ if(stepIndex===3)state.guidePictures={...state.guidePictures,3:picture};
+ setTab(p.html?'html':p.css?'css':'js');render();drawStep();
+ $('guideStatus').textContent='Saved to your website. '+(stepIndex<lessons.length-1?'Click Next to continue.':'Click Run to try your website.');
+ if(stepIndex<lessons.length-1)$('guideNext').focus();else $('guideRun').focus();
+};
+$('guideRun').onclick=()=>$('run').click();
+$('guideUndo').onclick=()=>{$('undo').click();if(guideOpen)drawStep()};
+
+
+// Guided practice. Students type their own code. No lesson inserts code.
+let labOpen=false,labTab='html',labTimer,checkedIndex=-1;
+const hasText=(el)=>!!el&&!!el.textContent.trim();
+const q=(selector)=>c=>!!c.doc.querySelector(selector);
+const textAt=(selector)=>c=>hasText(c.doc.querySelector(selector));
+const match=(re)=>c=>re.test(c.js);
+const nonempty=el=>!!el&&!!el.textContent.trim();
+const at=sel=>c=>!!c.doc.querySelector(sel);
+const txt=sel=>c=>nonempty(c.doc.querySelector(sel));
+const image=sel=>c=>{const n=c.doc.querySelector(sel);return !!n&&!!n.getAttribute('src')?.trim()&&!!n.getAttribute('alt')?.trim()};
+const lesson=(section,title,task,hint,code,check,extra={})=>({section,title,task,hint,code,check,...extra});
+const cardLesson=i=>lesson('Bootstrap','Build card '+(i+1),
+ 'Choose the content and write its title in the panel. Then type a column with a card, card-body and card-title inside #featureGrid. Add your selected content.',
+ 'Use a col around a card. Add p.card-text, img.card-img-top or a.btn when selected.',
+ '<div class="col"><div class="card" id="card-'+(i+1)+'"><div class="card-body"><h2 class="card-title">Title</h2></div></div></div>',
+ c=>{
+  const root='#featureGrid .col .card#card-'+(i+1),v=c.settings.cards[i],parts=v.parts;
+  const title=c.doc.querySelector(root+' .card-body .card-title');
+  if(!v.title.trim()||!title||title.textContent.trim()!==v.title.trim())return false;
+  if(parts.includes('Text')){const p=c.doc.querySelector(root+' .card-text');if(!v.text.trim()||!p||p.textContent.trim()!==v.text.trim())return false}
+  if(parts.includes('Photo')&&!image(root+' img')(c))return false;
+  if(parts.includes('Button')&&!c.doc.querySelector(root+' .btn'))return false;
+  return true;
+ },{card:i});
+const courseSteps=[
+ lesson('Bootstrap','Create the navbar','Type a nav with classes navbar and navbar-expand. Close the nav tag. Bootstrap is linked automatically.','The navbar class styles the navigation.','<nav class="navbar navbar-expand"></nav>',at('nav.navbar.navbar-expand')),
+ lesson('Bootstrap','Choose a navbar color','Add bg-dark and data-bs-theme="dark" to nav. You may use bg-light and data-bs-theme="light" instead.','The background class belongs in the class attribute.','class="navbar navbar-expand bg-dark"',c=>{const n=c.doc.querySelector('nav.navbar');return !!n&&((n.classList.contains('bg-dark')&&n.dataset.bsTheme==='dark')||(n.classList.contains('bg-light')&&n.dataset.bsTheme==='light'))}),
+ lesson('Bootstrap','Add the brand','Inside nav, add a container with a navbar-brand link to #home. Write your website name.','A container aligns the navbar content.','<div class="container"><a class="navbar-brand" href="#home">My Club</a></div>',txt('nav .container a.navbar-brand[href="#home"]')),
+ lesson('Bootstrap','Write the menu links','Inside the container, add ul.navbar-nav. Add three li.nav-item elements with a.nav-link links to #home, #about and #contact.','Each link belongs in its own list item.','<li class="nav-item"><a class="nav-link" href="#home">Home</a></li>',c=>['home','about','contact'].every(x=>nonempty(c.doc.querySelector('nav .container ul.navbar-nav > li.nav-item a.nav-link[href="#'+x+'"]')))),
+ lesson('Bootstrap','Start the carousel','After nav, add a div with id="showcase" and classes carousel and slide. Inside it add div.carousel-inner.','The inner container holds the slides.','<div id="showcase" class="carousel slide"><div class="carousel-inner"></div></div>',at('#showcase.carousel .carousel-inner')),
+ lesson('Bootstrap','Add the first slide','Inside carousel-inner, add a div.carousel-item.active. Put an img inside with classes d-block w-100, a src and descriptive alt text.','The active class makes the first slide visible.','<div class="carousel-item active"><img class="d-block w-100" src="photo.jpg" alt="Describe the photo"></div>',image('#showcase .carousel-item.active img.d-block.w-100'),{asset:true}),
+ lesson('Bootstrap','Add the second slide','Add a second div.carousel-item inside carousel-inner. Add a different img with d-block w-100, src and alt. Leave active off this slide.','Use the photo picker to insert an image address into your code.','<div class="carousel-item"><img class="d-block w-100" src="second.jpg" alt="Second photo"></div>',image('#showcase .carousel-item:not(.active) img.d-block.w-100'),{asset:true}),
+ lesson('Bootstrap','Add carousel controls','Inside the carousel, add previous and next buttons. Use carousel-control-prev / carousel-control-next, data-bs-target="#showcase" and data-bs-slide="prev" / "next". Add aria-labels.','Both controls must target the carousel ID.','<button type="button" class="carousel-control-prev" data-bs-target="#showcase" data-bs-slide="prev" aria-label="Previous"></button>',c=>['prev','next'].every(x=>!!c.doc.querySelector('#showcase button.carousel-control-'+x+'[data-bs-target="#showcase"][data-bs-slide="'+x+'"]'))),
+ lesson('Bootstrap','Write the introduction title','After the carousel, add a header with id="home" and classes container and py-4. Put your h1 title inside.','The Home link points to this header.','<header id="home" class="container py-4"><h1>My Website</h1></header>',txt('header#home.container h1')),
+ lesson('Bootstrap','Add introduction text','Inside the header, add a paragraph with class lead. Write one or two sentences about your topic.','The lead class emphasizes the paragraph.','<p class="lead">Welcome to our club.</p>',txt('header#home p.lead')),
+ lesson('Bootstrap','Add a styled link','Inside the header, add a link to #about with classes btn and btn-primary. Write a label.','Bootstrap button classes can style a link.','<a class="btn btn-primary" href="#about">Explore</a>',txt('header#home a.btn.btn-primary[href="#about"]')),
+ lesson('Bootstrap','Choose the card grid','Choose 2, 3 or 4 cards below. Add section#featureGrid.container with a div.row inside. Give the row the matching row-cols class.','Use row-cols-2, row-cols-3 or row-cols-4 on the row. Put each card in a col.','<section id="featureGrid" class="container"><div class="row row-cols-3 g-3"></div></section>',c=>!!c.doc.querySelector('#featureGrid.container .row.row-cols-'+c.settings.count),{choice:'count'}),
+ cardLesson(0),cardLesson(1),cardLesson(2),cardLesson(3),
+ lesson('Bootstrap','Choose a form or button','Choose Yes or No. Type a form#contactForm.container if Yes. If No, type a button#siteAction.btn.btn-primary.','Your choice changes the next steps.','<form id="contactForm" class="container py-4"></form>',c=>c.settings.form?!!c.doc.querySelector('form#contactForm.container'):!!c.doc.querySelector('button#siteAction.btn.btn-primary'),{choice:'form'}),
+ lesson('Bootstrap','Add a field or output','For a form, add label.form-label for="visitorName" and input#visitorName.form-control with required. Without a form, add p#siteResult with aria-live="polite".','The label for attribute matches the input ID.','<label class="form-label" for="visitorName">Your name</label>',c=>c.settings.form?(nonempty(c.doc.querySelector('form#contactForm label.form-label[for="visitorName"]'))&&!!c.doc.querySelector('form#contactForm input#visitorName.form-control[required]')):!!c.doc.querySelector('p#siteResult[aria-live="polite"]')),
+ lesson('Bootstrap','Add the submit button','Inside the form, add a button with type="submit", classes btn btn-primary and a label. Then add p#formResult with aria-live="polite".','JavaScript will show the greeting in this paragraph.','<button type="submit" class="btn btn-primary">Send</button>',c=>!!c.doc.querySelector('form#contactForm button[type="submit"].btn.btn-primary')&&!!c.doc.querySelector('form#contactForm p#formResult[aria-live="polite"]'),{when:c=>c.form}),
+ lesson('Bootstrap','Write the footer','After the other sections, add a footer with id="contact" and classes container, py-3 and border-top. Write a credit.','The Contact link points to the footer.','<footer id="contact" class="container py-3 border-top">Made by …</footer>',txt('footer#contact.container.border-top')),
+ lesson('CSS','Set the page background','In CSS, add a body rule with background-color. Choose your own color.','Use a CSS color such as a hex value.','body { background-color: #ffffff; }',c=>/body\s*\{[^}]*background(?:-color)?\s*:/i.test(c.css)),
+ lesson('CSS','Set the text color','Add color to your body rule. Choose a readable contrast.','You can edit the same body rule.','color: #212529;',c=>/body\s*\{[^}]*\bcolor\s*:/i.test(c.css)),
+ lesson('CSS','Round the cards','Add a .card rule with border-radius. Change the value and watch the corners.','A larger radius makes rounder corners.','.card { border-radius: 12px; }',c=>/\.card\s*\{[^}]*border-radius\s*:/i.test(c.css)),
+ lesson('CSS','Size the carousel images','Add a CSS rule for .carousel-item img. Set a height and object-fit: cover. Try a height that fits your page.','Object-fit keeps the image proportions while filling the box.','.carousel-item img { height: 320px; object-fit: cover; }',c=>/\.carousel-item\s+img\s*\{[^}]*height\s*:/i.test(c.css)&&/\.carousel-item\s+img\s*\{[^}]*object-fit\s*:\s*cover/i.test(c.css)),
+ lesson('JavaScript','Find the form or button','In JS, declare form with document.getElementById("contactForm"). Without a form, declare button with the ID siteAction.','Match the variable and element ID.','const form = document.getElementById("contactForm");',c=>c.settings.form?/\b(?:const|let|var)\s+form\s*=\s*document\.getElementById\(\s*["']contactForm["']\s*\)/.test(c.js):/\b(?:const|let|var)\s+button\s*=\s*document\.getElementById\(\s*["']siteAction["']\s*\)/.test(c.js)),
+ lesson('JavaScript','Read the input or write a message','For a form, declare nameInput using visitorName. Without a form, declare a string named message.','Use getElementById for an input. A message can be a string.','const nameInput = document.getElementById("visitorName");',c=>c.settings.form?/\b(?:const|let|var)\s+nameInput\s*=\s*document\.getElementById\(\s*["']visitorName["']\s*\)/.test(c.js):/\b(?:const|let)\s+message\s*=\s*["'\x60]/.test(c.js)),
+ lesson('JavaScript','Find the result area','Declare result using getElementById. Use formResult for a form or siteResult for a button.','The result variable points to the paragraph.','const result = document.getElementById("formResult");',c=>new RegExp('\\b(?:const|let|var)\\s+result\\s*=\\s*document\\.getElementById\\(\\s*["\']'+(c.settings.form?'formResult':'siteResult')+'["\']\\s*\\)').test(c.js)),
+ lesson('JavaScript','Write the function','For a form, write function handleSubmit(event) and call event.preventDefault() inside. Without a form, write function handleAction().','Use the same parameter name before preventDefault.','function handleSubmit(event) {\n  event.preventDefault();\n}',c=>c.settings.form?/function\s+handleSubmit\s*\(\s*(event|e)\s*\)\s*\{[\s\S]*?\b\1\.preventDefault\s*\(\s*\)/.test(c.js):/function\s+handleAction\s*\(\s*\)\s*\{/.test(c.js)),
+ lesson('JavaScript','Show the result','Inside your function, set result.textContent to a greeting plus nameInput.value. Without a form, set it to message.','Use + to join a greeting and the input value.','result.textContent = "Hello, " + nameInput.value;',c=>c.settings.form?/result\.textContent\s*=[\s\S]*?nameInput\.value/.test(c.js):/result\.textContent\s*=\s*message\b/.test(c.js)),
+ lesson('JavaScript','Connect the event','After the function, add form.addEventListener("submit", handleSubmit). Without a form use button.addEventListener("click", handleAction).','Pass the function name without parentheses.','form.addEventListener("submit", handleSubmit);',c=>c.settings.form?/form\.addEventListener\(\s*["']submit["']\s*,\s*handleSubmit\s*\)/.test(c.js):/button\.addEventListener\(\s*["']click["']\s*,\s*handleAction\s*\)/.test(c.js)),
+ lesson('Test','Test the website','In Live preview, use both carousel controls, try the links and submit the form or click the button. Confirm below after testing.','Run opens the page in a larger tab. Bootstrap needs an internet connection.','',c=>{try{new Function(c.js);return c.tested&&c.doc.querySelectorAll('#featureGrid .card').length===c.settings.count}catch(e){return false}})
+];
+
+// Each step can ask the student to choose options or write their own text.
+// The example and the check both follow those choices; the student still types the code.
+const SAME=(a,b)=>String(a||'').replace(/\s+/g,' ').trim().toLowerCase()===String(b||'').replace(/\s+/g,' ').trim().toLowerCase();
+const HAS=(a,b)=>String(a||'').replace(/\s+/g,' ').toLowerCase().includes(String(b||'').replace(/\s+/g,' ').trim().toLowerCase());
+const NAVC={Dark:['bg-dark','dark'],Light:['bg-light','light'],Blue:['bg-primary','dark'],Green:['bg-success','dark'],Red:['bg-danger','dark'],Yellow:['bg-warning','light'],Cyan:['bg-info','light']};
+const EXP={'Always open':'navbar-expand','Folds below 768px':'navbar-expand-md'};
+const BTNS=['primary','success','danger','dark','outline-primary'];
+const O=c=>c.settings.o;
+const ext=(i,x)=>Object.assign(courseSteps[i],x);
+ext(0,{opts:[['expand','Navbar layout','choice',Object.keys(EXP)]],
+ task:o=>'Type a nav with the classes navbar and '+EXP[o.expand]+'. Close the nav tag. Bootstrap is linked automatically.',
+ code:o=>'<nav class="navbar '+EXP[o.expand]+'"></nav>',
+ check:c=>at('nav.navbar.'+EXP[O(c).expand])(c)});
+ext(1,{opts:[['navColor','Navbar color','choice',Object.keys(NAVC)]],
+ task:o=>'Add '+NAVC[o.navColor][0]+' to the class of nav. Also add data-bs-theme="'+NAVC[o.navColor][1]+'" so the text has the right color.',
+ code:o=>'<nav class="navbar '+EXP[o.expand]+' '+NAVC[o.navColor][0]+'" data-bs-theme="'+NAVC[o.navColor][1]+'">',
+ check:c=>{const n=c.doc.querySelector('nav.navbar'),v=NAVC[O(c).navColor];return !!n&&n.classList.contains(v[0])&&n.dataset.bsTheme===v[1]}});
+ext(2,{opts:[['brand','Your website name','text']],
+ task:o=>'Inside nav, add a div with class container. Inside it, add a link with class navbar-brand and href="#home". Write your website name: '+o.brand,
+ code:o=>'<div class="container">\n  <a class="navbar-brand" href="#home">'+esc(o.brand)+'</a>\n</div>',
+ check:c=>{const a=c.doc.querySelector('nav .container a.navbar-brand[href="#home"]');return !!a&&SAME(a.textContent,O(c).brand)}});
+ext(3,{opts:[['l1','First link','text'],['l2','Second link','text'],['l3','Third link','text']],
+ task:o=>'Inside the container, add ul with class navbar-nav. Add three li.nav-item with a.nav-link links: “'+o.l1+'” to #home, “'+o.l2+'” to #about and “'+o.l3+'” to #contact.',
+ code:o=>'<ul class="navbar-nav">\n  <li class="nav-item"><a class="nav-link" href="#home">'+esc(o.l1)+'</a></li>\n  <li class="nav-item"><a class="nav-link" href="#about">'+esc(o.l2)+'</a></li>\n  <li class="nav-item"><a class="nav-link" href="#contact">'+esc(o.l3)+'</a></li>\n</ul>',
+ check:c=>[['home','l1'],['about','l2'],['contact','l3']].every(([x,k])=>{const a=c.doc.querySelector('nav .container ul.navbar-nav > li.nav-item a.nav-link[href="#'+x+'"]');return !!a&&SAME(a.textContent,O(c)[k])})});
+ext(4,{opts:[['ride','Slides change by themselves?','choice',['Yes','No']]],
+ task:o=>'After nav, add a div with id="showcase" and classes carousel and slide'+(o.ride==='Yes'?'. Add data-bs-ride="carousel" so the slides change by themselves':'')+'. Inside it add a div with class carousel-inner.',
+ code:o=>'<div id="showcase" class="carousel slide"'+(o.ride==='Yes'?' data-bs-ride="carousel"':'')+'>\n  <div class="carousel-inner"></div>\n</div>',
+ check:c=>{const d=c.doc.querySelector('#showcase.carousel.slide');return !!d&&!!d.querySelector('.carousel-inner')&&(O(c).ride!=='Yes'||d.dataset.bsRide==='carousel')}});
+ext(5,{opts:[['alt1','Describe photo 1 (alt text)','text']],
+ code:o=>'<div class="carousel-item active">\n  <img class="d-block w-100" src="photo1.jpg" alt="'+esc(o.alt1)+'">\n</div>',
+ check:c=>{const s='#showcase .carousel-item.active img.d-block.w-100',n=c.doc.querySelector(s);return image(s)(c)&&SAME(n.getAttribute('alt'),O(c).alt1)}});
+ext(6,{opts:[['alt2','Describe photo 2 (alt text)','text']],
+ code:o=>'<div class="carousel-item">\n  <img class="d-block w-100" src="photo2.jpg" alt="'+esc(o.alt2)+'">\n</div>',
+ check:c=>{const s='#showcase .carousel-item:not(.active) img.d-block.w-100',n=c.doc.querySelector(s);return image(s)(c)&&SAME(n.getAttribute('alt'),O(c).alt2)}});
+ext(7,{code:'<button type="button" class="carousel-control-prev" data-bs-target="#showcase" data-bs-slide="prev" aria-label="Previous">\n  <span class="carousel-control-prev-icon"></span>\n</button>\n<button type="button" class="carousel-control-next" data-bs-target="#showcase" data-bs-slide="next" aria-label="Next">\n  <span class="carousel-control-next-icon"></span>\n</button>',hint:'Write the buttons inside the carousel, after carousel-inner.'});
+ext(8,{opts:[['title','Your title','text']],
+ task:o=>'After the carousel, add a header with id="home" and classes container and py-4. Inside, write your title in an h1: '+o.title,
+ code:o=>'<header id="home" class="container py-4">\n  <h1>'+esc(o.title)+'</h1>\n</header>',
+ check:c=>{const n=c.doc.querySelector('header#home.container h1');return !!n&&SAME(n.textContent,O(c).title)}});
+ext(9,{opts:[['lead','Your introduction text','text']],
+ task:o=>'Inside the header, after the h1, add a paragraph with class lead and your text: '+o.lead,
+ code:o=>'<p class="lead">'+esc(o.lead)+'</p>',
+ check:c=>{const n=c.doc.querySelector('header#home p.lead');return !!n&&SAME(n.textContent,O(c).lead)}});
+ext(10,{opts:[['btnText','Button text','text'],['btnColor','Button color','choice',BTNS]],
+ task:o=>'Inside the header, add a link to #about with the classes btn and btn-'+o.btnColor+'. Write: '+o.btnText,
+ code:o=>'<a class="btn btn-'+o.btnColor+'" href="#about">'+esc(o.btnText)+'</a>',
+ check:c=>{const n=c.doc.querySelector('header#home a.btn.btn-'+O(c).btnColor+'[href="#about"]');return !!n&&SAME(n.textContent,O(c).btnText)}});
+ext(17,{opts:s=>s.form?[['labelText','Label text','text']]:[],
+ task:o=>'Inside the form, add a label with class form-label and for="visitorName". Write: '+o.labelText+'. Then add an input with id="visitorName", class form-control and required.',
+ code:o=>'<label class="form-label" for="visitorName">'+esc(o.labelText)+'</label>\n<input id="visitorName" class="form-control" required>',
+ check:c=>c.settings.form?(SAME((c.doc.querySelector('form#contactForm label.form-label[for="visitorName"]')||{}).textContent,O(c).labelText)&&!!c.doc.querySelector('form#contactForm input#visitorName.form-control[required]')):!!c.doc.querySelector('p#siteResult[aria-live="polite"]')});
+ext(18,{opts:[['sendText','Button text','text'],['sendColor','Button color','choice',BTNS]],
+ task:o=>'Inside the form, add a button with type="submit" and the classes btn btn-'+o.sendColor+'. Write: '+o.sendText+'. Then add a paragraph with id="formResult" and aria-live="polite".',
+ code:o=>'<button type="submit" class="btn btn-'+o.sendColor+'">'+esc(o.sendText)+'</button>\n<p id="formResult" aria-live="polite"></p>',
+ check:c=>{const b=c.doc.querySelector('form#contactForm button[type="submit"].btn.btn-'+O(c).sendColor);return !!b&&SAME(b.textContent,O(c).sendText)&&!!c.doc.querySelector('form#contactForm p#formResult[aria-live="polite"]')}});
+ext(19,{opts:[['footer','Footer text','text']],
+ task:o=>'After the other sections, add a footer with id="contact" and the classes container, py-3 and border-top. Write: '+o.footer,
+ code:o=>'<footer id="contact" class="container py-3 border-top">'+esc(o.footer)+'</footer>',
+ check:c=>{const n=c.doc.querySelector('footer#contact.container.border-top');return !!n&&HAS(n.textContent,O(c).footer)}});
+ext(20,{opts:[['bg','Page background color','color']],
+ task:o=>'In CSS, add a body rule with background-color: '+o.bg+';',
+ code:o=>'body {\n  background-color: '+o.bg+';\n}',
+ check:c=>new RegExp('body\\s*\\{[^}]*background(?:-color)?\\s*:\\s*'+O(c).bg+'\\b','i').test(c.css)});
+ext(21,{opts:[['fg','Text color','color']],
+ task:o=>'Inside the same body rule, add color: '+o.fg+'; Pick a color that is easy to read on your background.',
+ code:o=>'color: '+o.fg+';',
+ check:c=>new RegExp('body\\s*\\{[^}]*(^|[;{\\s])color\\s*:\\s*'+O(c).fg+'\\b','i').test(c.css)});
+ext(22,{opts:[['radius','Card corners','choice',['4px','12px','24px']]],
+ task:o=>'Add a .card rule with border-radius: '+o.radius+';',
+ code:o=>'.card {\n  border-radius: '+o.radius+';\n}',
+ check:c=>new RegExp('\\.card\\s*\\{[^}]*border-radius\\s*:\\s*'+O(c).radius,'i').test(c.css)});
+ext(23,{opts:[['imgH','Photo height','choice',['240px','320px','400px']]],
+ task:o=>'Add a rule for .carousel-item img with height: '+o.imgH+'; and object-fit: cover;',
+ code:o=>'.carousel-item img {\n  height: '+o.imgH+';\n  object-fit: cover;\n}',
+ check:c=>new RegExp('\\.carousel-item\\s+img\\s*\\{[^}]*height\\s*:\\s*'+O(c).imgH,'i').test(c.css)&&/\.carousel-item\s+img\s*\{[^}]*object-fit\s*:\s*cover/i.test(c.css)});
+ext(28,{opts:s=>s.form?[['greet','Greeting word','text']]:[],
+ task:o=>'Inside your function, set result.textContent to "'+o.greet+', " + nameInput.value',
+ code:o=>'result.textContent = "'+o.greet+', " + nameInput.value;',
+ check:c=>c.settings.form?/result\.textContent\s*=[\s\S]*?nameInput\.value/.test(c.js)&&c.js.includes(O(c).greet):/result\.textContent\s*=\s*message\b/.test(c.js)});
+// More choices to make every website different
+const brandText=o=>o.brand;
+ext(2,{opts:[['brand','Your website name','text']],
+ task:o=>'Inside nav, add a div with class container. Inside it, add a link with class navbar-brand and href="#home". Write: '+brandText(o),
+ code:o=>'<div class="container">\n  <a class="navbar-brand" href="#home">'+esc(brandText(o))+'</a>\n</div>',
+ check:c=>{const a=c.doc.querySelector('nav .container a.navbar-brand[href="#home"]');return !!a&&SAME(a.textContent,brandText(O(c)))}});
+const TCLS=o=>[o.tSize!=='normal'?o.tSize:'',o.tAlign==='center'?'text-center':'',o.tColor!=='default'?'text-'+o.tColor:''].filter(Boolean);
+ext(8,{opts:[['title','Your title','text'],['tSize','Title size','choice',['normal','display-5','display-4','display-3']],['tAlign','Title position','choice',['left','center']],['tColor','Title color','choice',['default','primary','success','danger','warning']]],
+ task:o=>'After the carousel, add a header with id="home" and classes container and py-4. Inside, write your title in an h1'+(TCLS(o).length?' with the classes '+TCLS(o).join(' '):'')+'.',
+ code:o=>'<header id="home" class="container py-4">\n  <h1'+(TCLS(o).length?' class="'+TCLS(o).join(' ')+'"':'')+'>'+esc(o.title)+'</h1>\n</header>',
+ check:c=>{const n=c.doc.querySelector('header#home.container h1');return !!n&&SAME(n.textContent,O(c).title)&&TCLS(O(c)).every(x=>n.classList.contains(x))}});
+const BCLS=o=>['btn','btn-'+o.btnColor,o.btnSize==='big'?'btn-lg':o.btnSize==='small'?'btn-sm':'',o.btnShape==='round'?'rounded-pill':''].filter(Boolean);
+ext(10,{opts:[['btnText','Button text','text'],['btnColor','Button color','choice',BTNS],['btnSize','Button size','choice',['small','normal','big']],['btnShape','Button shape','choice',['normal','round']]],
+ task:o=>'Inside the header, add a link to #about with the classes '+BCLS(o).join(' ')+'. Write: '+o.btnText,
+ code:o=>'<a class="'+BCLS(o).join(' ')+'" href="#about">'+esc(o.btnText)+'</a>',
+ check:c=>{const n=c.doc.querySelector('header#home a[href="#about"]');return !!n&&BCLS(O(c)).every(x=>n.classList.contains(x))&&SAME(n.textContent,O(c).btnText)}});
+const CARDC={white:'',blue:'text-bg-primary',green:'text-bg-success',yellow:'text-bg-warning',dark:'text-bg-dark'};
+const CCLS=o=>[CARDC[o.cardColor],o.cardShadow==='yes'?'shadow':''].filter(Boolean);
+ext(11,{opts:[['cardColor','Card color (all cards)','choice',Object.keys(CARDC)],['cardShadow','Card shadow','choice',['no','yes']]]});
+for(let n=0;n<4;n++){const old=courseSteps[12+n].check;courseSteps[12+n].check=c=>{const k=c.doc.querySelector('#featureGrid .col .card#card-'+(n+1));return old(c)&&!!k&&CCLS(O(c)).every(x=>k.classList.contains(x))};}
+const FCLS=o=>['container','py-3','border-top',o.fStyle==='dark'?'bg-dark':o.fStyle==='light'?'bg-light':'',o.fStyle==='dark'?'text-white':'',o.fAlign==='center'?'text-center':''].filter(Boolean);
+ext(19,{opts:[['footer','Footer text','text'],['fStyle','Footer style','choice',['simple','dark','light']],['fAlign','Text position','choice',['left','center']]],
+ task:o=>'After the other sections, add a footer with id="contact" and the classes '+FCLS(o).join(' ')+'. Write: '+o.footer,
+ code:o=>'<footer id="contact" class="'+FCLS(o).join(' ')+'">'+esc(o.footer)+'</footer>',
+ check:c=>{const n=c.doc.querySelector('footer#contact');return !!n&&FCLS(O(c)).every(x=>n.classList.contains(x))&&HAS(n.textContent,O(c).footer)}});
+const FONTS={'Arial':'Arial, sans-serif','Verdana':'Verdana, sans-serif','Georgia':'Georgia, serif','Comic Sans MS':'"Comic Sans MS", cursive','Courier New':'"Courier New", monospace'};
+ext(21,{opts:[['fg','Text color','color'],['font','Font','choice',Object.keys(FONTS)]],
+ task:o=>'Inside the same body rule, add color: '+o.fg+'; and font-family: '+FONTS[o.font]+';',
+ code:o=>'color: '+o.fg+';\nfont-family: '+FONTS[o.font]+';',
+ check:c=>new RegExp('body\\s*\\{[^}]*(^|[;{\\s])color\\s*:\\s*'+O(c).fg+'\\b','i').test(c.css)&&new RegExp('body\\s*\\{[^}]*font-family\\s*:[^;}]*'+O(c).font,'i').test(c.css)});
+const GROUPS=[['Navbar',0,3],['Carousel',4,7],['Title & text',8,9],['Button',10,10],['Cards',11,15],['Form',16,18],['Footer',19,19],['CSS',20,23],['JavaScript',24,29],['Test',30,30]];
+// Short course for 90 minutes: Bootstrap + JavaScript, no CSS steps.
+courseSteps.forEach((l,i)=>{l.key=i;l.group=(GROUPS.find(g=>i>=g[1]&&i<=g[2])||['Test'])[0]});
+const K=k=>courseSteps.find(l=>l.key===k);
+const WHERE={0:'Start in the empty HTML box.',1:'Change the nav line you already wrote.',2:'Write it inside the nav.',3:'Write it inside the container, after the brand link.',4:'Write it after the nav, below </nav>.',5:'Write it inside carousel-inner.',6:'Write it inside carousel-inner, after the first slide.',7:'Write it inside showcase, after carousel-inner.',8:'Write it after the carousel.',9:'Write it inside the header, after the h1.',10:'Write it inside the header, after the text.',11:'Write it after the header.',16:'Write it after the cards section.',17:'Write it inside the form.',18:'Write it inside the form, after the input.',19:'Write it at the very end, after everything.',24:'Start in the empty JS box.',27:'Write it below.',28:'Write it inside the function, after preventDefault.',29:'Write it at the end, after the function.'};
+for(const k in WHERE)K(+k).hint=WHERE[k];
+// JavaScript: the three "find" lines become one step
+{const a=K(24),b=K(25),d=K(26),ca=a.check,cb=b.check,cd=d.check;
+ Object.assign(a,{title:'Find the parts',code:'const form = document.getElementById("contactForm");\nconst nameInput = document.getElementById("visitorName");\nconst result = document.getElementById("formResult");',check:c=>ca(c)&&cb(c)&&cd(c)});
+ courseSteps.splice(courseSteps.indexOf(b),1);courseSteps.splice(courseSteps.indexOf(d),1);}
+// No CSS steps
+for(const k of [20,21,22,23])courseSteps.splice(courseSteps.indexOf(K(k)),1);
+const GROUPS2=GROUPS.filter(g=>g[0]!=='CSS');
+// Says exactly what is missing in the student's code.
+function whatMissing(c,i){
+ const [,hint,code]=stepTexts(c,i),l=courseSteps[i];if(!code)return '';
+ if(l.section==='Bootstrap'){
+  const exp=new DOMParser().parseFromString('<body>'+code+'</body>','text/html').body,doc=new DOMParser().parseFromString(c.html,'text/html');
+  const own=n=>[...n.childNodes].filter(x=>x.nodeType===3).map(x=>x.textContent).join('').trim();
+  for(const e of exp.querySelectorAll('*')){
+   const tag=e.localName,cands=[...doc.body.querySelectorAll(tag)];
+   if(!cands.length)return 'The <'+tag+'> tag is missing.';
+   const problems=k=>{const out=[];
+    for(const a of e.attributes){
+     if(tag==='img'&&a.name==='src'){if(!(k.getAttribute('src')||'').trim())out.push('src="..."');continue}
+     if(a.name==='class'){for(const t of a.value.split(/\s+/).filter(Boolean))if(!k.classList.contains(t))out.push('class '+t)}
+     else if(k.getAttribute(a.name)!==a.value)out.push(a.name+(a.value?'="'+a.value+'"':''));
+    }
+    const t=own(e);if(t&&!SAME(own(k),t))out.push('the text "'+t+'"');return out};
+   let best=null;for(const k of cands){const p=problems(k);if(!best||p.length<best.length)best=p}
+   if(best.length)return 'The <'+tag+'> tag needs: '+best.slice(0,3).join(', ')+'.';
+  }
+  return 'All the code is there. Check the place: '+(hint||'');
+ }
+ const norm=s=>s.replace(/'/g,'"').replace(/\s+/g,''),src=norm(l.section==='CSS'?c.css:c.js);
+ for(const line of code.split('\n')){const t=line.trim();if(t&&t!=='}'&&!src.includes(norm(t)))return 'Check this line: '+t}
+ return 'Check the place: '+(hint||'');
+}
+function stepTexts(c,i){
+ const l=courseSteps[i],o=c.settings.o,f=x=>typeof x==='function'?x(o):x,key=l.key;
+ let task=f(l.task),hint=l.hint,code=f(l.code);
+ if(!c.settings.form&&key>=24&&key<=29){
+  const alternatives=[
+   ['Declare button using document.getElementById("siteAction").','Start in the empty JS box.','const button = document.getElementById("siteAction");'],
+   ['Declare a string named message with your own text.','A string is text inside quotes.','const message = "Hello!";'],
+   ['Declare result using document.getElementById("siteResult").','Find the output paragraph.','const result = document.getElementById("siteResult");'],
+   ['Write a function named handleAction. Open and close its braces.','Write it below.','function handleAction() {\n}'],
+   ['Inside handleAction, set result.textContent to message.','Write it inside the function, between { and }.','result.textContent = message;'],
+   ['After the function, connect button to the click event using handleAction.','Write it at the end, after the function.','button.addEventListener("click", handleAction);']
+  ];
+  [task,hint,code]=alternatives[key-24];if(key===24)code=alternatives.slice(0,3).map(a=>a[2]).join('\n');
+ }
+ if(l.card!==undefined){
+  const k=c.settings.cards[l.card],n=l.card+1,P=k.parts;
+  code='<div class="col">\n  <div class="'+['card',...CCLS(o)].join(' ')+'" id="card-'+n+'">\n'+(P.includes('Photo')?'    <img class="card-img-top" src="photo'+n+'.jpg" alt="'+esc(k.title||'Photo')+'">\n':'')+'    <div class="card-body">\n      <h2 class="card-title">'+esc(k.title||'Write your title on the right')+'</h2>\n'+(P.includes('Text')?'      <p class="card-text">'+esc(k.text||'Write your text on the right')+'</p>\n':'')+(P.includes('Button')?'      <a class="btn btn-primary" href="#">Read more</a>\n':'')+'    </div>\n  </div>\n</div>';
+  hint='Write this inside the row of #featureGrid, below the cards you already have.';
+ }
+ if(key===11){code=String(code).replace('row-cols-3','row-cols-'+c.settings.count);if(CCLS(o).length)hint='Remember: every card gets the classes card '+CCLS(o).join(' ')+'.'}
+ if(key===16&&!c.settings.form)code='<button id="siteAction" class="btn btn-primary">Click me</button>';
+ if(!c.settings.form&&key===17){task='After the button, type a paragraph with id="siteResult" and aria-live="polite".';hint='Write it after the button.';code='<p id="siteResult" aria-live="polite"></p>'}
+ return [task,hint,code];
+}
+function setOpt(k,v,live){
+ const cur=getCourse().settings;changeSettings({...cur,o:{...cur.o,[k]:v}});
+ if(live){const c=getCourse(),t=stepTexts(c,c.index);$('labInstruction').textContent=t[0];$('labHintCode').textContent=t[2];}
+}
+function optInput(label,value,type,change){
+ const l=document.createElement('label');l.textContent=label;const input=document.createElement('input');
+ input.type=type==='color'?'color':'text';input.value=value;if(type!=='color')input.maxLength=200;
+ input.oninput=()=>change(input.value);l.append(input);$('labChoices').append(l);
+}
+function defaultOptions(){return {expand:'Always open',navColor:'Dark',brand:'My Club',l1:'Home',l2:'About',l3:'Contact',ride:'Yes',alt1:'First photo',alt2:'Second photo',title:'My Website',lead:'Welcome to our club.',btnText:'Explore',btnColor:'primary',labelText:'Your name',sendText:'Send',sendColor:'primary',footer:'Made by '+(state.name||'me'),emoji:'none',tSize:'display-4',tAlign:'center',tColor:'default',btnSize:'big',btnShape:'round',cardColor:'white',cardShadow:'yes',fStyle:'dark',fAlign:'center',font:'Arial',bg:'#ffffff',fg:'#212529',radius:'12px',imgH:'320px',greet:'Hello'}}
+function drawMap(c,active,i){
+ const pos=active.indexOf(i);
+ $('labMap').replaceChildren(...GROUPS2.map(([name])=>{
+  const steps=active.filter(x=>courseSteps[x].group===name),b=document.createElement('button');b.type='button';
+  const label=name==='Form'&&!c.settings.form?'Button action':name;
+  const done=steps.filter(x=>active.indexOf(x)<pos).length,first=steps.length?active.indexOf(steps[0]):-1;
+  b.textContent=label+(steps.length>1?' '+done+'/'+steps.length:'');
+  b.className=courseSteps[i].group===name?'now':done===steps.length&&steps.length?'done':'todo';
+  b.onclick=()=>{if(first<0)return;if(first>pos){$('labStatus').className='bad';$('labStatus').textContent='Finish the steps before “'+label+'” first.';return}storeCourse({...getCourse(),index:steps[0]});checkedIndex=-1;showCourse(true)};
+  return b;}));
+}
+function defaults(){return {count:3,form:true,o:defaultOptions(),cards:Array.from({length:4},()=>({title:'',text:'',parts:['Text']}))}}
+function emptyCourse(){return {version:4,html:'',css:'',js:'',index:0,complete:false,tested:false,settings:defaults()}}
+function getCourse(){
+ const c=state.course;if(!c)return emptyCourse();
+ if(c.version!==4)return {...emptyCourse(),html:c.html||'',css:c.css||'',js:c.js||''};
+ c.settings.o={...defaultOptions(),...(c.settings.o||{})};
+ return c;
+}
+function storeCourse(c){state.course={...c};persist()}
+function activeSteps(c){return courseSteps.map((l,i)=>i).filter(i=>{const l=courseSteps[i];return (l.card===undefined||l.card<c.settings.count)&&(!l.when||l.when(c.settings))})}
+function coursePage(){const c=getCourse();return {title:state.title,html:c.html,css:c.css,js:c.js,bootstrap:true}}
+function previewCourse(){
+ clearTimeout(labTimer);labTimer=setTimeout(()=>{
+  if(!labOpen)return;
+  const page=documentHTML(coursePage());
+  $('labPreview').srcdoc=page.replace('<head>','<head><base href="about:srcdoc">');
+  $('labFullCode').textContent=page;
+ },200);
+}
+function openLab(){if(guideOpen)closeGuide();labOpen=true;checkedIndex=-1;$('codeLab').hidden=false;document.querySelector('.layout').hidden=true;showCourse(true)}
+function closeLab(){labOpen=false;$('codeLab').hidden=true;document.querySelector('.layout').hidden=false;$('labPreview').srcdoc='';if(state.name)render()}
+function changeSettings(settings){const c=getCourse();storeCourse({...c,settings,complete:false,tested:false});try{const t=stepTexts(getCourse(),getCourse().index);$('labInstruction').textContent=t[0];$('labHintCode').textContent=t[2];$('writeBox').hidden=!t[2]}catch(e){}checkedIndex=-1;$('labApply').disabled=true;$('labStatus').textContent='Choice updated. Type the code with your choice, then check it.'}
+function choiceButtons(label,values,selected,change){
+ const title=document.createElement('p');title.textContent=label;title.style.fontWeight='600';$('labChoices').append(title);
+ const row=document.createElement('div');row.className='choiceGroup';
+ values.forEach(v=>{const b=document.createElement('button');b.type='button';b.textContent=String(v);b.setAttribute('aria-pressed',String(selected(v)));b.onclick=()=>{change(v);showCourse(false)};row.append(b)});
+ $('labChoices').append(row);
+}
+function cardInput(label,value,change){
+ const l=document.createElement('label');l.textContent=label;const input=document.createElement('input');input.value=value;input.maxLength=300;
+ input.oninput=()=>change(input.value);l.append(input);$('labChoices').append(l);
+}
+function drawChoices(){
+ $('labChoices').replaceChildren();
+ const c=getCourse(),l=courseSteps[c.index],s=c.settings;
+ if(l.choice==='count')choiceButtons('Number of cards',[2,3,4],v=>v===s.count,v=>changeSettings({...s,count:v}));
+ if(l.choice==='form')choiceButtons('Include a form?',['Yes','No'],v=>(v==='Yes')===s.form,v=>changeSettings({...s,form:v==='Yes'}));
+ const opts=typeof l.opts==='function'?l.opts(s):(l.opts||[]);
+ if(opts.length){const t=document.createElement('p');t.className='sub optIntro';t.textContent='Choose and write your own options. Then type the code yourself.';$('labChoices').append(t);}
+ for(const [k,label,type,values] of opts){
+  if(type==='choice')choiceButtons(label,values,v=>s.o[k]===v,v=>setOpt(k,v));
+  else optInput(label,s.o[k],type,v=>setOpt(k,v,true));
+ }
+ if(l.card!==undefined){
+  const i=l.card,card=s.cards[i];
+  const update=patch=>{const cards=s.cards.map((x,j)=>j===i?{...x,...patch}:x);changeSettings({...s,cards})};
+  choiceButtons('Card content',['Text','Photo','Button'],v=>card.parts.includes(v),v=>{
+   const current=getCourse().settings,old=current.cards[i].parts;
+   const parts=old.includes(v)?old.filter(x=>x!==v):[...old,v];
+   changeSettings({...current,cards:current.cards.map((x,j)=>j===i?{...x,parts}:x)});
+  });
+  cardInput('Your card title',card.title,title=>{const current=getCourse().settings;changeSettings({...current,cards:current.cards.map((x,j)=>j===i?{...x,title}:x)})});
+  if(card.parts.includes('Text'))cardInput('Your card text',card.text,text=>{const current=getCourse().settings;changeSettings({...current,cards:current.cards.map((x,j)=>j===i?{...x,text}:x)})});
+ }
+}
+function showCourse(switchTab){
+ const c=getCourse(),active=activeSteps(c),i=active.includes(c.index)?c.index:active[0],l=courseSteps[i],position=active.indexOf(i);
+ if(switchTab)labTab=l.section==='JavaScript'?'js':l.section==='CSS'?'css':'html';
+ $('labSection').textContent=l.section;$('labSection').dataset.s=l.section;drawMap(c,active,i);$('labParty').hidden=!c.complete;$('labStatus').className='';
+ $('labCount').textContent='Step '+(position+1)+' of '+active.length;
+ $('labProgress').style.width=((position+1)/active.length*100)+'%';
+ $('labTitle').textContent=l.title;$('writeTitle').textContent='Step '+(position+1)+' of '+active.length+' · Write this code:';$('labInstruction').hidden=l.section!=='Test';
+ let [task,hint,code]=stepTexts(c,i);
+ $('labInstruction').textContent=task;
+ $('labTask').textContent=l.section==='Test'?'Test the preview before finishing.':'Type the yellow code yourself in the black box on the left ('+(labTab==='js'?'JS':labTab.toUpperCase())+' tab). Change the options below and the code changes too.';
+ $('labHintText').textContent=hint?'Where: '+hint:'';$('labHintCode').textContent=code;$('writeBox').hidden=!code;
+ $('labTestLabel').hidden=l.section!=='Test';$('labTested').checked=!!c.tested;
+ $('labAsset').hidden=!(l.asset||(l.card!==undefined&&c.settings.cards[l.card].parts.includes('Photo')));
+ $('labAction').textContent=l.section==='Test'?'Finish':'Check';
+ $('labBack').disabled=position===0;$('labNext').disabled=position===active.length-1;
+ $('labApply').disabled=!c.complete;$('labEditor').value=c[labTab];
+ $('labEditor').placeholder={html:'Type your HTML here.\nWrite each new part below the code you already have.',css:'Type your CSS here.',js:'Type your JavaScript here.'}[labTab];
+ if(switchTab)try{$('labEditor').focus({preventScroll:true})}catch(e){}
+ document.querySelectorAll('[data-lab-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.labTab===labTab)));
+ $('labRepair').hidden=true;drawChoices();
+ $('labStatus').textContent=c.complete?'Course complete. Add your work to the website.':'';
+ previewCourse();
+}
+function flash(kind){
+ const p=$('labPreview'),e=$('labEditor');p.classList.remove('flashOk');e.classList.remove('flashBad');void p.offsetWidth;
+ (kind==='ok'?p:e).classList.add(kind==='ok'?'flashOk':'flashBad');
+ clearTimeout(flash.t);flash.t=setTimeout(()=>{p.classList.remove('flashOk');e.classList.remove('flashBad')},1600);
+}
+function checkCourse(){
+ const c=getCourse(),active=activeSteps(c),i=c.index,doc=new DOMParser().parseFromString(c.html,'text/html');
+ $('labRepair').hidden=true;
+ const need=courseSteps[i].section==='CSS'?'css':courseSteps[i].section==='JavaScript'?'js':'html';
+ if(courseSteps[i].section!=='Test'&&!c[need].trim()){
+  flash('bad');$('labStatus').className='bad';$('labStatus').textContent=(labTab===need?'The black code box is empty.':'Click the '+need.toUpperCase()+' tab above the code box.')+' Type your code there, then click Check my code.';
+  if(labTab===need)$('labEditor').focus();return;
+ }
+ if(courseSteps[i].section==='Test'){try{new Function(c.js)}catch(e){$('labStatus').textContent='JavaScript syntax: '+e.message;return}}
+ const ctx={doc,js:c.js,css:c.css,settings:c.settings,tested:$('labTested').checked};
+ for(const j of active.filter(x=>x<=i)){
+  if(!courseSteps[j].check(ctx)){
+   checkedIndex=-1;
+   flash('bad');$('labStatus').className='bad';$('labStatus').textContent=j===i?'Not yet. '+(()=>{try{return whatMissing(c,i)||'Compare your code with the yellow code.'}catch(e){return 'Compare your code with the yellow code.'}})():'An earlier part of your code changed and needs fixing.';
+   if(j<i){$('labRepair').hidden=false;$('labRepair').textContent='Go to step '+(active.indexOf(j)+1);$('labRepair').onclick=()=>{storeCourse({...getCourse(),index:j,complete:false,tested:false});checkedIndex=-1;showCourse(true)}}
+   return;
+  }
+ }
+ checkedIndex=i;
+ if(courseSteps[i].section==='Test'){storeCourse({...c,complete:true,tested:true});$('labApply').disabled=false;$('labParty').hidden=false;$('labStatus').className='ok';$('labStatus').textContent='Finished. Add your website to the project.'}
+ else {$('labNext').disabled=false;$('labStatus').className='ok';$('labStatus').textContent='Correct! It works. See it in the preview, then click Next.';flash('ok')}
+}
+$('labAction').onclick=checkCourse;
+$('labBack').onclick=()=>{const c=getCourse(),a=activeSteps(c),p=a.indexOf(c.index);if(p>0){storeCourse({...c,index:a[p-1]});checkedIndex=-1;showCourse(true)}};
+$('labNext').onclick=()=>{
+ const c=getCourse(),a=activeSteps(c),p=a.indexOf(c.index);if(p>=a.length-1)return;
+ if(checkedIndex!==c.index){checkCourse();if(checkedIndex!==c.index)return;}
+ storeCourse({...getCourse(),index:a[p+1]});checkedIndex=-1;showCourse(true);
+ $('labStatus').textContent='Great! Next step. Look under the yellow code to see where to write.';
+};
+document.querySelectorAll('[data-lab-tab]').forEach(b=>b.onclick=()=>{labTab=b.dataset.labTab;showCourse(false)});
+$('labEditor').oninput=()=>{
+ const c={...getCourse(),[labTab]:$('labEditor').value,complete:false,tested:false};
+ storeCourse(c);checkedIndex=-1;$('labApply').disabled=true;$('labRepair').hidden=true;
+ $('labTested').checked=false;$('labStatus').className='';$('labStatus').textContent='Code changed. Check it again when you are ready.';previewCourse();
+};
+for(const ev of ['paste','drop'])$('labEditor').addEventListener(ev,e=>{e.preventDefault();$('labStatus').className='bad';$('labStatus').textContent='Copy and paste is off. Type the code yourself, letter by letter. That is how you learn!'});
+document.addEventListener('copy',e=>{const s=getSelection();if(s&&s.anchorNode&&s.anchorNode.parentElement&&s.anchorNode.parentElement.closest('#labHintCode,#guideCode')){e.preventDefault()}});
+document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('#labHintCode,#guideCode'))e.preventDefault()});
+smartEditor($('labEditor'),()=>checkCourse());
+smartEditor($('editor'));
+$('labTested').onchange=()=>{const c=getCourse();storeCourse({...c,tested:$('labTested').checked,complete:false});checkedIndex=-1;$('labApply').disabled=true};
+$('labReset').onclick=()=>{if(confirm('Reset the course editor? Your saved website will stay unchanged.')){storeCourse(emptyCourse());checkedIndex=-1;showCourse(true)}};
+let assetData='';
+$('labImageFile').onchange=()=>{
+ const f=$('labImageFile').files[0];assetData='';$('labInsertAsset').disabled=true;if(!f)return;
+ if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>700000){$('assetStatus').textContent='Choose a PNG, JPG or WebP under 700 KB.';return}
+ const reader=new FileReader();reader.onload=()=>{assetData=String(reader.result);$('labInsertAsset').disabled=false;$('assetStatus').textContent='Photo ready. Place the cursor inside src="" in the HTML editor.'};reader.readAsDataURL(f);
+};
+$('labInsertAsset').onclick=()=>{
+ if(!assetData)return;
+ if(labTab!=='html'){$('assetStatus').textContent='Select the HTML tab first.';return}
+ const ed=$('labEditor'),a=ed.selectionStart,b=ed.selectionEnd;
+ ed.setRangeText(assetData,a,b,'end');ed.focus();ed.dispatchEvent(new Event('input'));
+ $('assetStatus').textContent='Image address inserted.';
+};
+$('labApply').onclick=()=>{
+ const c=getCourse();if(!c.complete)return;remember();
+ for(const k of ['html','css','js']){
+  const a=k==='html'?'<!-- course-start -->':'/* course-start */',z=k==='html'?'<!-- course-end -->':'/* course-end */';
+  const pos=state[k].indexOf(a),end=state[k].indexOf(z,pos+a.length),block=c[k]?a+'\n'+c[k]+'\n'+z:'';
+  if(pos>=0&&end>=0)state[k]=state[k].slice(0,pos)+block+state[k].slice(end+z.length);
+  else if(block)state[k]+=(state[k]?'\n\n':'')+block;
+ }
+ state.bootstrap=true;setTab('html');render();$('labStatus').textContent='Added to your website.';
+};
+
+async function copyCourse(value){
+ try{await navigator.clipboard.writeText(value);$('labStatus').textContent='Copied.'}
+ catch(e){$('labStatus').textContent='Select the code and copy it manually.'}
+}
+$('labCopy').onclick=()=>copyCourse(getCourse()[labTab]);
+$('labCopyPage').onclick=()=>copyCourse(documentHTML(coursePage()));
+$('labRun').onclick=()=>runPage(documentHTML(coursePage()));
+$('startLab').onclick=e=>{
+ e.preventDefault();const name=$('student').value.trim();
+ if(!name){$('student').focus();$('startStatus').textContent='Write your name first.';return}
+ enter({name,title:$('title').value.trim()||'My Website',html:'',css:'',js:'',bootstrap:false});
+ chooseCat('HTML');openLab();
+};
+$('codeLabBtn').onclick=$('openCodeLab').onclick=openLab;
+$('labClose').onclick=closeLab;
+
+</script>
+</body>
+</html>
