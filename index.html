@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>StemLab Studio · Code workspace</title>
-<meta name="claude:search" content="StemLab Studio: a coding course for students where they build a Bootstrap website step by step in about 24 steps: navbar, photo carousel, title and text, button, 2 to 4 cards with text, photo or button, an optional form, footer and JavaScript. Students choose options and write their own text, then type the code themselves and each step is checked. Also a website builder with typing practice, a free editor, live preview, Run and download.">
+<meta name="claude:search" content="StemLab Studio, with 12 step-by-step Bootstrap and JavaScript projects (Dice Roller, Fact Machine, Color Changer, Quiz, Coin Clicker, Stopwatch, Snack Shop, Story Maker, Calculator, Day and Night, Rocket Countdown, Pizza Builder). Also a coding course for students where they build a Bootstrap website step by step in about 24 steps: navbar, photo carousel, title and text, button, 2 to 4 cards with text, photo or button, an optional form, footer and JavaScript. Students choose options and write their own text, then type the code themselves and each step is checked. Also a website builder with typing practice, a free editor, live preview, Run and download.">
 <style>
 *{box-sizing:border-box} :root{font-family:system-ui,Arial,sans-serif;color:#202124;background:#f4f5f7;font-size:16px} body{margin:0} button,input,select,textarea{font:inherit} button,a,select{cursor:pointer} button{border:1px solid #c9cdd3;background:white;color:#202124;border-radius:9px;padding:10px 14px;font-weight:600} button:hover{background:#edf0f4} button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #5583e8;outline-offset:2px} button.primary{background:#ed5600;color:white;border-color:#ed5600} button.primary:hover{background:#c84900} button:disabled{opacity:.5;cursor:default} a{color:#234eaa} h1,h2,h3,p{margin:0} h1{font-size:24px} h2{font-size:21px} h3{font-size:17px} .muted,small{color:#505762} .shell{max-width:1480px;margin:auto;padding:16px} .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0 18px} .brand{font-weight:800} .brand span{color:#d84c00} .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center} .top .actions{margin-left:auto} .card{background:white;border:1px solid #d7dbe1;border-radius:14px;padding:18px;min-width:0} .start{max-width:620px;margin:4vh auto} .start h2{margin-bottom:8px} label{display:grid;gap:5px;font-weight:600} input:not([type=color]),select,textarea{border:1px solid #c9cdd3;border-radius:8px;background:white;color:#202124;padding:10px;min-width:0;width:100%} .fields{display:grid;gap:14px;margin:15px 0} .layout{display:grid;grid-template-columns:minmax(260px,340px) minmax(300px,1fr) minmax(240px,.85fr);gap:14px;align-items:start} .step{display:flex;gap:9px;align-items:center;margin:16px 0 9px;font-weight:700} .num{display:grid;place-items:center;border-radius:50%;width:26px;height:26px;background:#24272c;color:white;font-size:14px;flex-shrink:0} .categories{display:grid;grid-template-columns:1fr 1fr;gap:7px} .categories button[aria-pressed=true],.tabs button[aria-pressed=true]{background:#24272c;color:white;border-color:#24272c} .guide{display:grid;gap:9px} .hint{background:#f2f4f7;border-radius:9px;padding:10px 12px;font-size:14px;line-height:1.5} .mini{width:100%;height:140px;border:1px solid #d7dbe1;border-radius:8px;background:white} details{margin:12px 0} summary{cursor:pointer;font-weight:650} pre,textarea.code{font:13px/1.55 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere} pre{background:#f1f3f6;padding:12px;border-radius:8px;max-height:280px;overflow:auto} textarea.code{resize:vertical;min-height:360px;background:#191b20;color:#f4f5f7;white-space:pre;overflow:auto;tab-size:2} .tabs{display:flex;gap:6px;margin:12px 0} .tabs button{flex:1;padding:8px}.tabs button[aria-pressed=true]{background:#24272c;color:white;border-color:#24272c} .preview{width:100%;height:440px;border:1px solid #d7dbe1;border-radius:8px;background:white;margin-top:12px} .status{min-height:24px;margin-top:10px;font-size:14px;color:#374151} .smallrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px} .smallrow>*{flex:1} [hidden]{display:none!important} .sub{margin-top:6px;line-height:1.45;font-size:14px;color:#505762} .colorrow{display:flex;gap:10px;align-items:center} input[type=color]{height:36px;width:54px;border:1px solid #c9cdd3;border-radius:6px;background:white} @media(max-width:1050px){.layout{grid-template-columns:minmax(260px,330px) minmax(0,1fr)}.previewcard{grid-column:2}.preview{height:300px}} @media(max-width:660px){.layout{grid-template-columns:1fr}.previewcard{grid-column:auto}.shell{padding:10px}.top .actions{margin-left:0}.card{padding:13px}}
 
@@ -85,6 +85,53 @@
 #runBox{position:fixed;inset:0;z-index:50;background:#fff;display:flex;flex-direction:column}
 #runBox .runbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;background:#24272c;color:#fff}
 #runBox iframe{flex:1;border:0;width:100%}
+/* 12 projects */
+.pjOpenBtn{width:100%;margin-top:12px;background:#24272c;color:#fff;border-color:#24272c;font-size:16px;padding:13px}
+.pjOpenBtn:hover{background:#000}
+.pjTop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.pjTopR{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.pjNameRow{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.pjNameRow label{flex:1;min-width:220px}
+.pjGreen{background:#1e8e3e;border-color:#1e8e3e;color:#fff}.pjMsg{color:#b3261e;font-weight:600;min-height:20px}
+.pjGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.pjCard{display:flex;flex-direction:column;text-align:left;padding:0;overflow:hidden;border-radius:14px}
+.pjMini{height:70px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800}
+.text-bg-primary{background:#0d6efd;color:#fff}.text-bg-success{background:#198754;color:#fff}.text-bg-danger{background:#dc3545;color:#fff}.text-bg-warning{background:#ffc107;color:#000}.text-bg-info{background:#0dcaf0;color:#000}.text-bg-dark{background:#212529;color:#fff}
+.pjTxt{padding:12px 14px;display:grid;gap:6px}.pjTxt p{font-weight:400;font-size:14px;color:#505762;line-height:1.4}.pjTxt span{font-size:12.5px;font-weight:700;color:#b06000}
+.pjLayout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) 380px;gap:12px;align-items:start}
+.pjEdWrap{display:flex;background:#1b1d23;border-radius:12px;overflow:hidden;height:calc(100vh - 150px);min-height:420px}
+#pjGut{margin:0;padding:12px 8px 12px 10px;color:#6b7280;text-align:right;user-select:none;overflow:hidden;min-width:40px;background:#16181d;font:14px/1.6 ui-monospace,Consolas,monospace;max-height:none}
+.pjEdBox{position:relative;flex:1;min-width:0}
+#pjHl,#pjEd{position:absolute;inset:0;margin:0;padding:12px 14px;border:0;font:14px/1.6 ui-monospace,Consolas,"Courier New",monospace;white-space:pre;tab-size:2;overflow:auto;max-height:none;border-radius:0}
+#pjHl{color:#e8eaed;overflow:hidden;pointer-events:none;background:transparent}
+#pjEd{background:transparent;color:transparent;caret-color:#fff;resize:none;outline:none;width:100%}
+#pjEd::selection{background:#3d5a8a;color:transparent}
+.pjEdBox.flashBad{box-shadow:inset 0 0 0 4px #d93025}
+#pjHl .k,.pjCode .k,.pjFail .k{color:#ff8fb1}#pjHl .s,.pjCode .s,.pjFail .s{color:#a5e075}#pjHl .c,.pjCode .c{color:#7f8a99;font-style:italic}#pjHl .n,.pjCode .n,.pjFail .n{color:#ffc66d}#pjHl .t,.pjCode .t,.pjFail .t{color:#7cc7ff}#pjHl .a,.pjCode .a,.pjFail .a{color:#d7b8ff}
+#pjPv{width:100%;height:calc(100vh - 170px);min-height:400px;border:1px solid #d7dbe1;border-radius:12px;background:#fff}
+#pjPv.flashOk{outline:5px solid #1e8e3e;outline-offset:-5px}
+.pjErr{color:#b3261e;font-size:12.5px;min-height:16px;margin-top:4px}
+.pjPanel{position:sticky;top:10px;display:grid;gap:12px;padding:14px}
+.pjMap{display:flex;flex-wrap:wrap;gap:5px}.pjMap button{width:34px;height:30px;padding:0;font-size:13px;border-radius:8px}
+.pjMap button.done{background:#e6f4ea;border-color:#1e8e3e;color:#137333}.pjMap button.now{background:#24272c;border-color:#24272c;color:#fff}.pjMap button.todo{color:#9aa0a6}
+.pjStatus{font-weight:700;font-size:14.5px;line-height:1.45}
+.pjStatus.ok{background:#e6f4ea;color:#137333;border:2px solid #1e8e3e;border-radius:10px;padding:10px 12px}
+.pjStatus.bad{background:#fce8e6;color:#b3261e;border:2px solid #d93025;border-radius:10px;padding:10px 12px}
+.pjFail{background:#1b1d23;color:#e8eaed;border-radius:8px;padding:8px 10px;margin:8px 0 0;font:13.5px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;user-select:none;max-height:none}
+.pjGot{font-weight:500;margin-top:6px;color:#5f2120;overflow-wrap:anywhere}
+.pjStep{background:#1b1d23;color:#fff;border-radius:12px;padding:14px}.pjStep h3{font-size:15px;margin-bottom:8px}
+.pjBadge{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-right:6px}
+.pjBadge.copy{background:#d2e3fc;color:#174ea6}.pjBadge.type{background:#ffe2c6;color:#8a3b00}
+.pjCopyBtn{padding:4px 10px;font-size:12.5px}
+.pjCode{background:none;color:#e8eaed;margin:10px 0 0;padding:0;font:13.5px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:46vh;overflow:auto;user-select:none;-webkit-user-select:none}
+.pjCode.canCopy{user-select:text;-webkit-user-select:text}
+.pjCode .ln{padding-left:2ch;text-indent:-2ch;min-height:1.5em}.pjCode .dot{color:#5d6470}
+.pjWhere{color:#9fd3ff;font-size:13.5px;margin-top:10px}.pjClock{color:#c8ccd2;font-size:12.5px;margin-top:8px}
+.pjRun{display:grid;gap:8px;font-size:14.5px}.pjRun label{display:flex;gap:8px;align-items:center;font-weight:700}.pjRun input{width:auto}
+.pjOptL{font-weight:700;font-size:14px;margin:8px 0 6px}.pjChoices{display:flex;flex-wrap:wrap;gap:6px}.pjChoices button{padding:7px 11px;font-size:13.5px}
+.pjChoices button[aria-pressed=true]{outline:3px solid #24272c;outline-offset:1px}
+.pjChoices button:not(.pjSw)[aria-pressed=true]{background:#24272c;color:#fff}
+.pjOptT{display:grid;gap:4px;font-weight:600;font-size:14px;margin-top:8px}
+@media(max-width:1300px){.pjLayout{grid-template-columns:minmax(0,1fr) 360px}.pjPvCol{grid-column:1}#pjPv{height:420px}.pjEdWrap{height:60vh}.pjPanel{grid-row:1/3;grid-column:2}}
+@media(max-width:800px){.pjLayout{grid-template-columns:1fr}.pjPanel{grid-row:auto;grid-column:auto;position:static}}
 </style>
 </head>
 <body>
@@ -108,7 +155,50 @@
 </form>
 <div class="smallrow"><button id="resume" hidden>Continue saved work</button><button id="importStart">Import saved work</button></div>
 <p class="status" id="startStatus" role="status"></p>
+<button id="pjOpen" class="pjOpenBtn">12 Projects: Bootstrap + JavaScript →</button>
 </section>
+<section id="pjApp" hidden>
+ <div class="pjTop"><button id="pjHome">← Back</button><b>12 Projects · Bootstrap + JavaScript</b><span id="pjWho" class="muted"></span>
+  <span class="pjTopR"><button id="pjImport">Import</button><button id="pjDl" class="primary">Download .html</button><button id="pjList">All projects</button></span></div>
+ <div id="pjStart">
+  <div class="card" style="display:grid;gap:10px;margin-bottom:14px">
+   <h2>Choose a project</h2>
+   <p class="sub">Every project is built step by step. You type the code yourself. Only 2 or 3 parts may be copied. All projects are the same level.</p>
+   <div class="pjNameRow"><label>Your name<input id="pjName" maxlength="60" placeholder="Your first and last name"></label><button id="pjImportStart">Import my project file</button><button id="pjResume" class="pjGreen" hidden></button></div>
+   <p id="pjMsg" class="pjMsg" role="status"></p>
+  </div>
+  <div id="pjGrid" class="pjGrid"></div>
+ </div>
+ <div id="pjWork" hidden>
+  <div class="pjLayout">
+   <section class="pjEdCol">
+    <div class="pjEdWrap"><pre id="pjGut" aria-hidden="true"></pre><div class="pjEdBox" id="pjEdBox"><pre id="pjHl" aria-hidden="true"></pre><textarea id="pjEd" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Your code"></textarea></div></div>
+    <p class="keys">Tags close by themselves · Tab adds 2 spaces · Ctrl + Enter checks · Spaces at the start do not matter</p>
+   </section>
+   <section class="pjPvCol">
+    <iframe id="pjPv" title="Your page" sandbox="allow-scripts allow-modals allow-forms"></iframe>
+    <p id="pjErr" class="pjErr"></p>
+   </section>
+   <aside class="card pjPanel">
+    <div class="pjMap" id="pjMap"></div>
+    <div class="guideprogress"><div id="pjBar" style="height:100%;background:#ed5600"></div></div>
+    <div class="topActions"><button id="pjBack">←</button><button id="pjCheck" class="primary">Check</button><button id="pjNext" class="nextBtn">Next →</button></div>
+    <div id="pjStatus" class="pjStatus" role="status" aria-live="polite"></div>
+    <div class="pjStep">
+     <h3 id="pjHead"></h3>
+     <div id="pjCodeBox"><span id="pjBadge" class="pjBadge"></span><button id="pjCopy" type="button" class="pjCopyBtn">Copy</button>
+      <pre id="pjCode" class="pjCode" aria-label="Code for this step"></pre><p id="pjWhere" class="pjWhere"></p></div>
+     <div id="pjRunBox" class="pjRun"><p>Try every button in your page on the left. Does everything work?</p><label><input type="checkbox" id="pjTested"> Everything works!</label><p>Then click <b>Download .html</b> at the top.</p></div>
+     <p id="pjClock" class="pjClock"></p>
+    </div>
+    <div id="pjParty" class="party" hidden><b>Well done!</b>You built a real web page with Bootstrap and JavaScript.</div>
+    <div id="pjOpts"></div>
+   </aside>
+  </div>
+ </div>
+ <input type="file" id="pjFile" accept=".html,.htm,text/html" hidden>
+</section>
+
 <main id="studio" hidden>
 <section class="card guidepanel" id="practicePanel" hidden aria-label="Practice project">
 <div class="guidebar">
@@ -1130,6 +1220,705 @@ $('startLab').onclick=e=>{
 };
 $('codeLabBtn').onclick=$('openCodeLab').onclick=openLab;
 $('labClose').onclick=closeLab;
+
+// ===== 12 projects: Bootstrap design + JavaScript, step by step =====
+// Each block: [title, mode, part, code, extra]. mode: 'copy' (may paste) or 'type'. part: 'html' or 'js'.
+const PJE=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const PJQ=s=>String(s==null?'':s).replace(/\\/g,'\\\\').replace(/"/g,'\\"');
+const PJ_COLORS=['primary','success','danger','warning','info','dark'];
+const pjTitle={t:'Title and text',m:'type',at:'html',c:o=>`<h1 class="display-5 fw-bold text-${o.color}">${PJE(o.title)}</h1>
+<p class="lead">${PJE(o.sub)}</p>`,opts:['title','sub','color']};
+const pjB=(t,m,at,c,x={})=>({t,m,at,c,...x});
+const R6='Math.floor(Math.random() * ';
+const PJ_PROJECTS=[
+// 1 -----------------------------------------------------------------
+{id:'dice',name:'Dice Roller',desc:'Roll a dice, count your rolls and keep a history. A six gets a special message!',d:{title:'Dice Roller',sub:'Roll the dice and try to get a six!',color:'primary',six:'WOW, a six!'},
+ opts:{six:['Message for a six','text']},
+ blocks:[pjTitle,
+ pjB('The dice card','type','html',`<div class="card shadow my-4">
+  <div class="card-body">
+    <div id="dice" class="display-1 fw-bold">?</div>
+    <p id="message" class="text-muted">Click the button to roll</p>
+  </div>
+</div>`),
+ pjB('Button and counter','type','html',o=>`<button class="btn btn-${o.color} btn-lg" onclick="rollDice()">Roll the dice</button>
+<p class="mt-3">Rolls: <span id="count" class="badge bg-${o.color}">0</span></p>
+<div id="history" class="mt-2"></div>`),
+ pjB('A variable for the rolls','type','js',`let count = 0;`),
+ pjB('The roll function','type','js',`function rollDice() {
+  let number = ${R6}6) + 1;
+  document.getElementById("dice").textContent = number;
+  count = count + 1;
+  document.getElementById("count").textContent = count;`),
+ pjB('Message for a six','type','js',o=>`  if (number == 6) {
+    document.getElementById("message").textContent = "${PJQ(o.six)}";
+  } else {
+    document.getElementById("message").textContent = "You rolled " + number;
+  }`,{opts:['six']}),
+ pjB('History of rolls','copy','js',`  document.getElementById("history").innerHTML += '<span class="badge bg-secondary m-1">' + number + '</span>';
+}`)]},
+// 2 -----------------------------------------------------------------
+{id:'facts',name:'Fact Machine',desc:'A button shows a random fun fact. Choose the topic: space, animals or football.',d:{title:'Fact Machine',sub:'Click and learn something new!',color:'success',topic:'Space'},
+ opts:{topic:['Topic of the facts','choice',['Space','Animals','Football']]},
+ blocks:[pjTitle,
+ pjB('The fact card','type','html',o=>`<div class="card border-${o.color} my-4">
+  <div class="card-body">
+    <h5 class="card-title">Did you know?</h5>
+    <p id="fact" class="card-text fs-4">Click the button for a fact!</p>
+  </div>
+</div>`),
+ pjB('Button and counter','type','html',o=>`<button class="btn btn-${o.color} btn-lg" onclick="newFact()">New fact</button>
+<p class="mt-3 text-muted">Facts seen: <span id="seen">0</span></p>`),
+ pjB('The list of facts','copy','js',o=>'let facts = [\n'+({Space:['The Sun is a star.','A day on Venus is longer than a year on Venus.','Mars has the tallest volcano in the solar system.','Jupiter has more than 90 moons.','Light from the Sun needs about 8 minutes to reach Earth.'],Animals:['Octopuses have three hearts.','Sea otters hold hands while they sleep.','Elephants cannot jump.','A group of flamingos is called a flamboyance.','Koalas sleep up to 20 hours a day.'],Football:['A match has two halves of 45 minutes.','Each team has 11 players on the field.','The first World Cup was in 1930 in Uruguay.','Brazil has won the World Cup 5 times.','In the USA football is called soccer.']}[o.topic]||[]).map(f=>'  "'+f+'"').join(',\n')+'\n];',{opts:['topic']}),
+ pjB('A counter','type','js',`let seen = 0;`),
+ pjB('The fact function','type','js',`function newFact() {
+  let i = ${R6}facts.length);
+  document.getElementById("fact").textContent = facts[i];`),
+ pjB('Count the facts','type','js',`  seen = seen + 1;
+  document.getElementById("seen").textContent = seen;
+  if (seen == 10) {
+    alert("You are a fact master!");
+  }
+}`)]},
+// 3 -----------------------------------------------------------------
+{id:'color',name:'Color Changer',desc:'Click to get a random color for the box. Save the colors you like.',d:{title:'Color Changer',sub:'Which color will you get?',color:'dark'},opts:{},
+ blocks:[pjTitle,
+ pjB('The color box','type','html',`<div id="box" class="rounded-4 shadow my-4" style="height: 200px; background: white;"></div>
+<h2 id="name" class="fw-bold">white</h2>`),
+ pjB('Two buttons','type','html',o=>`<button class="btn btn-${o.color} btn-lg" onclick="newColor()">New color</button>
+<button class="btn btn-outline-${o.color} btn-lg" onclick="saveColor()">Save</button>
+<p class="mt-3">Colors seen: <span id="count" class="badge bg-${o.color}">0</span></p>
+<div id="saved" class="mt-3"></div>`),
+ pjB('A list of colors','type','js',`let colors = ["red", "orange", "gold", "green", "blue", "purple", "pink", "brown"];
+let current = "white";
+let count = 0;`),
+ pjB('New color','type','js',`function newColor() {
+  current = colors[${R6}colors.length)];
+  document.getElementById("box").style.background = current;
+  document.getElementById("name").textContent = current;
+  count = count + 1;
+  document.getElementById("count").textContent = count;
+}`),
+ pjB('Save the color','copy','js',`function saveColor() {
+  document.getElementById("saved").innerHTML += '<span class="badge m-1 p-2" style="background: ' + current + ';">' + current + '</span>';
+}`)]},
+// 4 -----------------------------------------------------------------
+{id:'todo',name:'To-Do List',desc:'Write tasks, add them to a list and click a task when it is done.',d:{title:'My To-Do List',sub:'What do you need to do today?',color:'primary'},opts:{},
+ blocks:[pjTitle,
+ pjB('Box and Add button','type','html',o=>`<div class="input-group my-4">
+  <input id="task" class="form-control" placeholder="New task">
+  <button class="btn btn-${o.color}" onclick="addTask()">Add</button>
+</div>`),
+ pjB('The list','type','html',o=>`<ul id="list" class="list-group text-start"></ul>
+<p class="mt-3">Tasks: <span id="total" class="badge bg-${o.color}">0</span></p>`),
+ pjB('A counter','type','js',`let total = 0;`),
+ pjB('Read the task','type','js',`function addTask() {
+  let text = document.getElementById("task").value;
+  if (text == "") {
+    alert("Write a task first!");
+    return;
+  }`),
+ pjB('Make a list item','type','js',`  let item = document.createElement("li");
+  item.className = "list-group-item";
+  item.textContent = text;`),
+ pjB('Click to cross it out','copy','js',`  item.onclick = function () {
+    item.classList.toggle("text-decoration-line-through");
+  };`),
+ pjB('Add it to the list','type','js',`  document.getElementById("list").appendChild(item);
+  total = total + 1;
+  document.getElementById("total").textContent = total;
+  document.getElementById("task").value = "";
+}`)]},
+// 5 -----------------------------------------------------------------
+{id:'quiz',name:'Quiz',desc:'Write 2 questions. The player clicks the answers and sees the score at the end.',d:{title:'My Quiz',sub:'How much do you know?',color:'info',q1:'What is 5 + 7?',q1a:'10',q1b:'12',q1k:'2',q2:'What is the capital of Albania?',q2a:'Tirana',q2b:'Durres',q2k:'1',},
+ opts:Object.fromEntries([1,2].flatMap(n=>[['q'+n,['Question '+n,'text']],['q'+n+'a',['Answer 1','text']],['q'+n+'b',['Answer 2','text']],['q'+n+'k',['Which answer is correct?','choice',['1','2']]]])),
+ blocks:[pjTitle,
+ pjB('The question','type','html',`<h3 id="question" class="my-4">Question</h3>`),
+ pjB('Answer buttons','copy','html',o=>`<div class="d-grid gap-2">
+  <button id="a0" class="btn btn-outline-${o.color}" onclick="answer(0)">A</button>
+  <button id="a1" class="btn btn-outline-${o.color}" onclick="answer(1)">B</button>
+</div>
+<h4 id="result" class="mt-4"></h4>`),
+ pjB('Your questions','type','js',o=>'let questions = [\n'+[1,2].map(n=>'  ["'+PJQ(o['q'+n])+'", "'+PJQ(o['q'+n+'a'])+'", "'+PJQ(o['q'+n+'b'])+'", '+((+o['q'+n+'k']||1)-1)+']').join(',\n')+'\n];',{opts:['q1','q1a','q1b','q1k','q2','q2a','q2b','q2k']}),
+ pjB('Number and score','type','js',`let number = 0;
+let score = 0;`),
+ pjB('Show a question','type','js',`function show() {
+  let q = questions[number];
+  document.getElementById("question").textContent = q[0];
+  document.getElementById("a0").textContent = q[1];
+  document.getElementById("a1").textContent = q[2];
+}`),
+ pjB('Check the answer','type','js',`function answer(choice) {
+  if (choice == questions[number][3]) {
+    score = score + 1;
+  }
+  number = number + 1;`),
+ pjB('Next question or the end','copy','js',`  if (number < questions.length) {
+    show();
+  } else {
+    document.getElementById("a0").disabled = true;
+    document.getElementById("a1").disabled = true;
+    document.getElementById("result").textContent = "Score: " + score + " / " + questions.length;
+  }
+}`),
+ pjB('Start the quiz','type','js',`show();`)]},
+// 6 -----------------------------------------------------------------
+{id:'clicker',name:'Coin Clicker',desc:'Click the big coin to earn coins. Buy upgrades to earn more with every click!',d:{title:'Coin Clicker',sub:'Get rich, one click at a time!',color:'success',coin:'$'},
+ opts:{coin:['Sign on the coin','choice',['$','€','C','*']]},
+ blocks:[pjTitle,
+ pjB('Coins and power','type','html',o=>`<h2 class="my-3">Coins: <span id="coins">0</span></h2>
+<p>Per click: <span id="power" class="badge bg-${o.color}">1</span></p>`),
+ pjB('The big coin','copy','html',o=>`<button class="btn btn-warning rounded-circle shadow" style="width: 170px; height: 170px; font-size: 48px;" onclick="tap()">${PJE(o.coin)}</button>`,{opts:['coin']}),
+ pjB('The shop','type','html',o=>`<div class="mt-4">
+  <button id="shop" class="btn btn-${o.color}" onclick="upgrade()">Upgrade (cost 10)</button>
+</div>
+<p id="info" class="mt-3 text-muted"></p>`),
+ pjB('Variables','type','js',`let coins = 0;
+let power = 1;
+let cost = 10;`),
+ pjB('Click the coin','type','js',`function tap() {
+  coins = coins + power;
+  update();
+}`),
+ pjB('Buy an upgrade','type','js',`function upgrade() {
+  if (coins >= cost) {
+    coins = coins - cost;
+    power = power + 1;
+    cost = cost * 2;`),
+ pjB('Not enough coins','type','js',`    document.getElementById("info").textContent = "Upgrade bought!";
+  } else {
+    document.getElementById("info").textContent = "You need " + cost + " coins.";
+  }
+  update();
+}`),
+ pjB('Update the screen','copy','js',`function update() {
+  document.getElementById("coins").textContent = coins;
+  document.getElementById("power").textContent = power;
+  document.getElementById("shop").textContent = "Upgrade (cost " + cost + ")";
+}`)]},
+// 7 -----------------------------------------------------------------
+{id:'watch',name:'Stopwatch',desc:'A stopwatch that counts seconds, with Start, Stop and Reset.',d:{title:'Stopwatch',sub:'How long can you wait?',color:'dark'},opts:{},
+ blocks:[pjTitle,
+ pjB('The time card','type','html',o=>`<div class="card bg-${o.color} text-white my-4">
+  <div class="card-body">
+    <div id="time" class="display-1">0</div>
+    <p>seconds</p>
+  </div>
+</div>
+<p id="msg" class="fs-4"></p>`),
+ pjB('The buttons','copy','html',`<button class="btn btn-success btn-lg" onclick="start()">Start</button>
+<button class="btn btn-danger btn-lg" onclick="stop()">Stop</button>
+<button class="btn btn-secondary btn-lg" onclick="reset()">Reset</button>`),
+ pjB('Variables','type','js',`let seconds = 0;
+let timer = null;`),
+ pjB('Start','type','js',`function start() {
+  if (timer == null) {
+    timer = setInterval(tick, 1000);
+  }
+}`),
+ pjB('Every second','type','js',`function tick() {
+  seconds = seconds + 1;
+  document.getElementById("time").textContent = seconds;
+  if (seconds == 10) {
+    document.getElementById("msg").textContent = "10 seconds! Can you wait for 20?";
+  }
+}`),
+ pjB('Stop','type','js',`function stop() {
+  clearInterval(timer);
+  timer = null;
+}`),
+ pjB('Reset','type','js',`function reset() {
+  stop();
+  seconds = 0;
+  document.getElementById("time").textContent = 0;
+  document.getElementById("msg").textContent = "";
+}`)]},
+// 8 -----------------------------------------------------------------
+{id:'guess',name:'Guess the Number',desc:'The computer thinks of a number. Hints tell you higher or lower.',d:{title:'Guess the Number',sub:'Can you find the secret number?',color:'primary',max:'100'},
+ opts:{max:['Biggest number','choice',['20','50','100']]},
+ blocks:[pjTitle,
+ pjB('The hint box','type','html',o=>`<div id="hint" class="alert alert-${o.color} my-4">I am thinking of a number from 1 to ${o.max}</div>`,{opts:['max']}),
+ pjB('Box and Guess button','type','html',o=>`<div class="input-group mb-3">
+  <input id="guess" type="number" class="form-control" placeholder="Your guess">
+  <button class="btn btn-${o.color}" onclick="check()">Guess</button>
+</div>`),
+ pjB('Tries and New game','copy','html',`<p>Tries: <span id="tries" class="badge bg-secondary">0</span></p>
+<button class="btn btn-outline-secondary" onclick="newGame()">New game</button>`),
+ pjB('The secret number','type','js',o=>`let max = ${o.max};
+let secret = ${R6}max) + 1;
+let tries = 0;`),
+ pjB('Read the guess','type','js',`function check() {
+  let guess = Number(document.getElementById("guess").value);
+  tries = tries + 1;
+  document.getElementById("tries").textContent = tries;
+  let hint = document.getElementById("hint");`),
+ pjB('Too small','type','js',`  if (guess < secret) {
+    hint.textContent = guess + " is too small. Go higher!";
+    hint.className = "alert alert-warning my-4";`),
+ pjB('Too big','type','js',`  } else if (guess > secret) {
+    hint.textContent = guess + " is too big. Go lower!";
+    hint.className = "alert alert-warning my-4";`),
+ pjB('Correct','type','js',`  } else {
+    hint.textContent = "Correct! You needed " + tries + " tries.";
+    hint.className = "alert alert-success my-4";
+  }
+}`),
+ pjB('New game','copy','js',`function newGame() {
+  secret = ${R6}max) + 1;
+  tries = 0;
+  document.getElementById("tries").textContent = 0;
+  document.getElementById("hint").textContent = "New number! From 1 to " + max;
+}`)]},
+// 9 -----------------------------------------------------------------
+{id:'rps',name:'Rock Paper Scissors',desc:'Play against the computer and keep the score.',d:{title:'Rock Paper Scissors',sub:'Beat the computer!',color:'danger'},opts:{},
+ blocks:[pjTitle,
+ pjB('You and the computer','type','html',`<div class="row my-4">
+  <div class="col"><h5>You</h5><div id="you" class="display-6">?</div></div>
+  <div class="col"><h5>Computer</h5><div id="cpu" class="display-6">?</div></div>
+</div>`),
+ pjB('Three buttons','copy','html',o=>`<button class="btn btn-${o.color} btn-lg m-1" onclick="play('Rock')">Rock</button>
+<button class="btn btn-${o.color} btn-lg m-1" onclick="play('Paper')">Paper</button>
+<button class="btn btn-${o.color} btn-lg m-1" onclick="play('Scissors')">Scissors</button>`),
+ pjB('Result and score','type','html',`<h3 id="result" class="mt-4"></h3>
+<p class="fs-5">You <span id="ps" class="badge bg-success">0</span> : <span id="cs" class="badge bg-danger">0</span> Computer</p>`),
+ pjB('Variables','type','js',`let choices = ["Rock", "Paper", "Scissors"];
+let ps = 0;
+let cs = 0;`),
+ pjB('The computer chooses','type','js',`function play(you) {
+  let cpu = choices[${R6}3)];
+  document.getElementById("you").textContent = you;
+  document.getElementById("cpu").textContent = cpu;
+  let result = "";`),
+ pjB('Draw','type','js',`  if (you == cpu) {
+    result = "Draw!";`),
+ pjB('Who wins','copy','js',`  } else if ((you == "Rock" && cpu == "Scissors") || (you == "Paper" && cpu == "Rock") || (you == "Scissors" && cpu == "Paper")) {
+    result = "You win!";
+    ps = ps + 1;
+  } else {
+    result = "Computer wins!";
+    cs = cs + 1;
+  }`),
+ pjB('Show the result','type','js',`  document.getElementById("result").textContent = result;
+  document.getElementById("ps").textContent = ps;
+  document.getElementById("cs").textContent = cs;
+}`)]},
+// 10 ----------------------------------------------------------------
+{id:'shop',name:'Snack Shop',desc:'Three snacks with prices. Add them to the cart and see the total.',d:{title:'Snack Shop',sub:'What do you want to buy?',color:'warning',p1:'Pizza',v1:'3.5',p2:'Juice',v2:'1.2',p3:'Ice cream',v3:'2'},
+ opts:{p1:['Snack 1','text'],v1:['Price 1','choice',['1','1.5','2','2.5','3.5']],p2:['Snack 2','text'],v2:['Price 2','choice',['0.8','1.2','1.5','2']],p3:['Snack 3','text'],v3:['Price 3','choice',['1','2','2.5','3']]},
+ blocks:[pjTitle,
+ pjB('Row for the snacks','type','html',`<div class="row g-3 my-3">`),
+ pjB('Snack 1','type','html',o=>`  <div class="col-4"><div class="card p-2"><h5>${PJE(o.p1)}</h5><p>${o.v1} €</p>
+    <button class="btn btn-${o.color} btn-sm" onclick="add(${o.v1})">Add</button></div></div>`,{opts:['p1','v1']}),
+ pjB('Snack 2 and 3','copy','html',o=>`  <div class="col-4"><div class="card p-2"><h5>${PJE(o.p2)}</h5><p>${o.v2} €</p>
+    <button class="btn btn-${o.color} btn-sm" onclick="add(${o.v2})">Add</button></div></div>
+  <div class="col-4"><div class="card p-2"><h5>${PJE(o.p3)}</h5><p>${o.v3} €</p>
+    <button class="btn btn-${o.color} btn-sm" onclick="add(${o.v3})">Add</button></div></div>
+</div>`,{opts:['p2','v2','p3','v3']}),
+ pjB('Total and cart','type','html',o=>`<h3>Total: <span id="total">0.00</span> €</h3>
+<p>Items: <span id="items" class="badge bg-${o.color}">0</span></p>
+<button class="btn btn-outline-danger" onclick="clearCart()">Empty cart</button>`),
+ pjB('Variables','type','js',`let total = 0;
+let items = 0;`),
+ pjB('Add to cart','type','js',`function add(price) {
+  total = total + price;
+  items = items + 1;
+  show();
+}`),
+ pjB('Empty the cart','type','js',`function clearCart() {
+  total = 0;
+  items = 0;
+  show();
+}`),
+ pjB('Show the total','type','js',`function show() {
+  document.getElementById("total").textContent = total.toFixed(2);
+  document.getElementById("items").textContent = items;
+}`)]},
+// 11 ----------------------------------------------------------------
+{id:'pass',name:'Password Generator',desc:'Choose a length, use numbers or not, and make a random password.',d:{title:'Password Generator',sub:'Make a password nobody can guess!',color:'success'},opts:{},
+ blocks:[pjTitle,
+ pjB('The password card','type','html',`<div class="card my-4">
+  <div class="card-body">
+    <h3 id="password" class="font-monospace">--------</h3>
+  </div>
+</div>`),
+ pjB('Length slider','copy','html',`<label class="form-label">Length: <span id="lenText">8</span></label>
+<input id="len" type="range" class="form-range" min="4" max="20" value="8" oninput="showLength()">`),
+ pjB('Numbers on or off','type','html',`<div class="form-check text-start my-2">
+  <input id="numbers" class="form-check-input" type="checkbox" checked>
+  <label class="form-check-label" for="numbers">Use numbers</label>
+</div>`),
+ pjB('Button and strength','type','html',o=>`<button class="btn btn-${o.color} btn-lg" onclick="makePassword()">Make password</button>
+<p id="strength" class="mt-3"></p>`),
+ pjB('Show the length','type','js',`function showLength() {
+  document.getElementById("lenText").textContent = document.getElementById("len").value;
+}`),
+ pjB('Letters and numbers','copy','js',`function makePassword() {
+  let chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  if (document.getElementById("numbers").checked) {
+    chars = chars + "0123456789";
+  }`),
+ pjB('Make the password','type','js',`  let length = Number(document.getElementById("len").value);
+  let password = "";
+  for (let i = 0; i < length; i++) {
+    password = password + chars[${R6}chars.length)];
+  }`),
+ pjB('Show it and its strength','type','js',`  document.getElementById("password").textContent = password;
+  if (length >= 12) {
+    document.getElementById("strength").textContent = "Strong password!";
+  } else {
+    document.getElementById("strength").textContent = "Try a longer password.";
+  }
+}`)]},
+// 12 ----------------------------------------------------------------
+{id:'story',name:'Story Maker',desc:'Write a name, an animal and a place. The page makes a funny story with a surprise ending.',d:{title:'Story Maker',sub:'Write 3 words and get a funny story!',color:'info'},opts:{},
+ blocks:[pjTitle,
+ pjB('Three boxes','type','html',`<div class="row g-2 my-3">
+  <div class="col-4"><input id="hero" class="form-control" placeholder="A name"></div>
+  <div class="col-4"><input id="animal" class="form-control" placeholder="An animal"></div>
+  <div class="col-4"><input id="place" class="form-control" placeholder="A place"></div>
+</div>`),
+ pjB('Button and story card','type','html',o=>`<button class="btn btn-${o.color} btn-lg" onclick="makeStory()">Make my story</button>
+<div class="card mt-4">
+  <div class="card-body">
+    <p id="story" class="fs-5">Your story will appear here.</p>
+  </div>
+</div>`),
+ pjB('Surprise endings','copy','js',`let endings = [
+  "And they became best friends forever!",
+  "Then they both fell asleep for 100 years.",
+  "And they opened a pizza shop together."
+];`),
+ pjB('Read the words','copy','js',`function makeStory() {
+  let hero = document.getElementById("hero").value;
+  let animal = document.getElementById("animal").value;
+  let place = document.getElementById("place").value;`),
+ pjB('Build the story','type','js',`  let story = "One day " + hero + " went to " + place + ". ";
+  story = story + "There was a big " + animal + " that wanted to play. ";
+  story = story + endings[${R6}endings.length)];
+  document.getElementById("story").textContent = story;
+}`)]},
+// 13 ----------------------------------------------------------------
+{id:'calc',name:'Calculator',desc:'Write two numbers and click +, -, x or : to see the result.',d:{title:'Calculator',sub:'Let the computer do the math!',color:'primary'},opts:{},
+ blocks:[pjTitle,
+ pjB('Two number boxes','type','html',`<div class="card shadow p-3 my-4">
+  <input id="a" type="number" class="form-control mb-2" placeholder="First number">
+  <input id="b" type="number" class="form-control mb-3" placeholder="Second number">`),
+ pjB('Four buttons','copy','html',o=>`  <div>
+    <button class="btn btn-${o.color} m-1" onclick="calc('+')">+</button>
+    <button class="btn btn-${o.color} m-1" onclick="calc('-')">-</button>
+    <button class="btn btn-${o.color} m-1" onclick="calc('*')">x</button>
+    <button class="btn btn-${o.color} m-1" onclick="calc('/')">:</button>
+  </div>
+</div>`),
+ pjB('The result','type','html',o=>`<h2>Result: <span id="result" class="text-${o.color}">?</span></h2>`),
+ pjB('Read the numbers','type','js',`function calc(sign) {
+  let a = Number(document.getElementById("a").value);
+  let b = Number(document.getElementById("b").value);
+  let result = 0;`),
+ pjB('Plus and minus','type','js',`  if (sign == "+") {
+    result = a + b;
+  } else if (sign == "-") {
+    result = a - b;`),
+ pjB('Times and divide','type','js',`  } else if (sign == "*") {
+    result = a * b;
+  } else {
+    result = a / b;
+  }`),
+ pjB('Show the result','type','js',`  document.getElementById("result").textContent = result;
+}`)]},
+// 14 ----------------------------------------------------------------
+{id:'theme',name:'Day and Night',desc:'Three buttons change the colors of the whole page: day, night and forest.',d:{title:'Day and Night',sub:'Change the look of the page with one click!',color:'success'},opts:{},
+ blocks:[pjTitle,
+ pjB('Three theme buttons','copy','html',`<div class="my-4">
+  <p class="fs-4">Choose a theme:</p>
+  <button class="btn btn-light border m-1" onclick="setTheme('day')">Day</button>
+  <button class="btn btn-dark m-1" onclick="setTheme('night')">Night</button>
+  <button class="btn btn-success m-1" onclick="setTheme('forest')">Forest</button>
+</div>`),
+ pjB('Counter and message','type','html',o=>`<p>Changes: <span id="changes" class="badge bg-${o.color}">0</span></p>
+<p id="message" class="fs-5"></p>`),
+ pjB('A counter','type','js',`let changes = 0;`),
+ pjB('Day theme','type','js',`function setTheme(theme) {
+  if (theme == "day") {
+    document.body.style.background = "white";
+    document.body.style.color = "black";`),
+ pjB('Night theme','type','js',`  } else if (theme == "night") {
+    document.body.style.background = "#121212";
+    document.body.style.color = "white";`),
+ pjB('Forest theme','type','js',`  } else {
+    document.body.style.background = "#d8f3dc";
+    document.body.style.color = "#1b4332";
+  }`),
+ pjB('Count the changes','type','js',`  changes = changes + 1;
+  document.getElementById("changes").textContent = changes;
+  document.getElementById("message").textContent = "Theme: " + theme;
+}`)]},
+// 15 ----------------------------------------------------------------
+{id:'rocket',name:'Rocket Countdown',desc:'Start the countdown from 10. The fuel bar goes down and at 0 the rocket lifts off!',d:{title:'Rocket Countdown',sub:'Get ready for launch!',color:'danger'},opts:{},
+ blocks:[pjTitle,
+ pjB('The big number','type','html',`<div id="count" class="display-1 fw-bold my-4">10</div>
+<p id="status" class="fs-4">Ready for launch?</p>`),
+ pjB('Button and fuel bar','type','html',o=>`<button class="btn btn-${o.color} btn-lg" onclick="launch()">Start countdown</button>
+<button class="btn btn-outline-secondary btn-lg" onclick="resetRocket()">Reset</button>
+<div class="progress mt-4">
+  <div id="fuel" class="progress-bar bg-${o.color}" style="width: 100%;"></div>
+</div>`),
+ pjB('Variables','type','js',`let count = 10;
+let timer = null;`),
+ pjB('Start the countdown','type','js',`function launch() {
+  if (timer == null) {
+    timer = setInterval(down, 1000);
+    document.getElementById("status").textContent = "Counting down...";
+  }
+}`),
+ pjB('Count down','type','js',`function down() {
+  count = count - 1;
+  document.getElementById("count").textContent = count;
+  document.getElementById("fuel").style.width = (count * 10) + "%";`),
+ pjB('Lift off!','copy','js',`  if (count == 0) {
+    clearInterval(timer);
+    timer = null;
+    document.getElementById("count").textContent = "LIFT OFF!";
+    document.getElementById("status").textContent = "The rocket is flying!";
+  }
+}`),
+ pjB('Reset the rocket','type','js',`function resetRocket() {
+  count = 10;
+  document.getElementById("count").textContent = 10;
+  document.getElementById("fuel").style.width = "100%";
+}`)]},
+// 16 ----------------------------------------------------------------
+{id:'pizza',name:'Pizza Builder',desc:'Choose toppings with checkboxes and see the price of your pizza.',d:{title:'Pizza Builder',sub:'Make your own pizza!',color:'warning',t1:'Extra cheese',t2:'Ham',t3:'Olives'},
+ opts:{t1:['Topping 1 (1 €)','text'],t2:['Topping 2 (2 €)','text'],t3:['Topping 3 (1 €)','text']},
+ blocks:[pjTitle,
+ pjB('The menu card','type','html',`<div class="card my-4 text-start">
+  <div class="card-body">
+    <p class="fw-bold">Pizza: 4 €</p>`),
+ pjB('Topping 1','type','html',o=>`    <div class="form-check">
+      <input id="t1" class="form-check-input" type="checkbox">
+      <label class="form-check-label" for="t1">${PJE(o.t1)} (1 €)</label>
+    </div>`,{opts:['t1']}),
+ pjB('Topping 2 and 3','copy','html',o=>`    <div class="form-check">
+      <input id="t2" class="form-check-input" type="checkbox">
+      <label class="form-check-label" for="t2">${PJE(o.t2)} (2 €)</label>
+    </div>
+    <div class="form-check">
+      <input id="t3" class="form-check-input" type="checkbox">
+      <label class="form-check-label" for="t3">${PJE(o.t3)} (1 €)</label>
+    </div>
+  </div>
+</div>`,{opts:['t2','t3']}),
+ pjB('Order button','type','html',o=>`<button class="btn btn-${o.color} btn-lg" onclick="order()">Order</button>
+<h3 id="price" class="mt-3"></h3>`),
+ pjB('Start price and topping 1','type','js',`function order() {
+  let price = 4;
+  if (document.getElementById("t1").checked) {
+    price = price + 1;
+  }`),
+ pjB('Toppings 2 and 3','type','js',`  if (document.getElementById("t2").checked) {
+    price = price + 2;
+  }
+  if (document.getElementById("t3").checked) {
+    price = price + 1;
+  }`),
+ pjB('Show the price','type','js',`  document.getElementById("price").textContent = "Your pizza costs " + price + " €";
+}`)]}
+];
+// Projects the class has already done are not shown.
+for(const id of ['guess','rps','todo','pass'])PJ_PROJECTS.splice(PJ_PROJECTS.findIndex(p=>p.id===id),1);
+// The first step of every project: the frame of the page (may be copied).
+const PJ_FRAME={t:'The frame of the page',m:'copy',parts:{top:'<div class="container py-4 text-center" style="max-width: 640px;">\n<!-- PAGE: write the page here -->',mid:'</div>\n\n<script>\n// JAVASCRIPT: write the code here',end:'<\/script>'}};
+// Split long typed parts into small steps (up to 3 lines).
+for(const p of PJ_PROJECTS){
+ const steps=[PJ_FRAME];
+ const o0={title:p.d.title,sub:p.d.sub,color:p.d.color,...p.d};
+ for(const b of p.blocks){
+  const get=o=>typeof b.c==='function'?b.c(o):b.c;
+  const lines=get(o0).split('\n');
+  if(b.m==='copy'||lines.length<=4){steps.push(b);continue}
+  const cuts=[];let start=0,size=0;
+  lines.forEach((l,i)=>{size+=l.trim().length;const n=i-start+1,last=i===lines.length-1;
+   if(!last&&lines.length-i-1>=2&&(n>=3||(n>=2&&size>110))){cuts.push([start,i+1]);start=i+1;size=0}
+   if(last)cuts.push([start,i+1])});
+  cuts.forEach(([x,y],k)=>steps.push({t:b.t+(cuts.length>1?' ('+(k+1)+'/'+cuts.length+')':''),m:'type',at:b.at,c:o=>get(o).split('\n').slice(x,y).join('\n'),opts:k===0?b.opts:undefined}));
+ }
+ steps.push({t:'Test your page',m:'run'});
+ p.steps=steps;
+}
+
+// ===== Projects screen: step by step, checked line by line, with live preview =====
+(()=>{
+const g=id=>document.getElementById(id);
+const PJ_KEY='stemlab-projects-v1',PJ_MARK='stemlab-project: ';
+const SEC=['top','html','mid','js','end'];
+let ps=null,pjChecked=-1;
+// ----- building the expected code -----
+function partsOf(s,o){if(s.parts)return s.parts;if(!s.at)return {};return {[s.at]:typeof s.c==='function'?s.c(o):s.c}}
+function assemble(p,o,upto){
+ const sec=Object.fromEntries(SEC.map(k=>[k,'']));
+ p.steps.slice(0,upto+1).forEach(s=>{const pr=partsOf(s,o);for(const k in pr){if(!pr[k])continue;const gap=k==='js'&&sec[k]&&(/^function /.test(pr[k])||/^\}/m.test(sec[k].split('\n').pop()))?'\n\n':'\n';sec[k]=sec[k]?sec[k]+gap+pr[k]:pr[k]}});
+ return [sec.top,sec.html,sec.mid,sec.js,sec.end].filter(x=>x!=='').join('\n')+'\n';
+}
+function stepCode(p,o,i){const s=p.steps[i];if(s.m==='run')return '';if(i===0)return assemble(p,o,0).trimEnd();const pr=partsOf(s,o);return Object.values(pr).join('\n')}
+function where(p,i){const s=p.steps[i];if(s.m==='run')return '';if(i===0)return 'Your code box is empty. Copy this whole frame into it.';
+ return s.at==='js'?'In the JAVASCRIPT part: right below the last line you wrote there (above <\/script>).':'In the PAGE part: right below the last line you wrote there (above the </div> that comes before <script>).'}
+// ----- line by line check (spaces and indentation do not matter) -----
+function norm(line){
+ const t=line.trim();let out='',q=null;
+ for(let k=0;k<t.length;k++){const ch=t[k];
+  if(q){if(ch==='\\'){out+=ch+(t[k+1]||'');k++;continue}if(ch===q){out+='"';q=null;continue}out+=ch;continue}
+  if(ch==='"'||ch==="'"){q=ch;out+='"';continue}
+  if(/\s/.test(ch))continue;out+=ch}
+ return out.replace(/;+$/,'');
+}
+const skip=l=>{const t=l.trim();return !t||t.startsWith('//')||(t.startsWith('<!--')&&t.endsWith('-->'))};
+function lines(code){return code.split('\n').map((l,n)=>({raw:l.trim(),txt:norm(l),n:n+1})).filter(x=>!skip(x.raw))}
+function compare(mine,want){
+ const a=lines(mine),b=lines(want);
+ for(let k=0;k<b.length;k++){const x=a[k],y=b[k];
+  if(!x)return {msg:'Write this line next:',code:y.raw,line:a.length?a[a.length-1].n+1:1};
+  if(x.txt!==y.txt)return {msg:'Line '+x.n+' should be:',code:y.raw,got:x.raw,line:x.n}}
+ if(a.length>b.length){const x=a[b.length];return {msg:'Line '+x.n+' is extra. Remove it or check the order:',code:x.raw,line:x.n}}
+ return null;
+}
+// ----- colors in the editor -----
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function hl(code){
+ const re=/(<!--[^\n]*?-->|\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*"?|'(?:[^'\\\n]|\\.)*'?)|(<\/?[a-zA-Z][\w-]*|\/?>)|\b(function|let|const|if|else|return|for|true|false|null|new)\b|\b(\d+(?:\.\d+)?)\b|([a-zA-Z-]+)(?==)/g;
+ let out='',last=0,m;
+ while((m=re.exec(code))){out+=esc(code.slice(last,m.index));last=re.lastIndex;
+  out+=m[1]?'<span class="c">'+esc(m[1])+'</span>':m[2]?'<span class="s">'+esc(m[2])+'</span>':m[3]?'<span class="t">'+esc(m[3])+'</span>':m[4]?'<span class="k">'+m[4]+'</span>':m[5]?'<span class="n">'+m[5]+'</span>':'<span class="a">'+m[6]+'</span>'}
+ return out+esc(code.slice(last));
+}
+// ----- state -----
+const proj=()=>PJ_PROJECTS.find(p=>p.id===ps.id);
+function defaults(p){return {title:p.d.title,sub:p.d.sub,color:p.d.color,...p.d}}
+function save(){try{localStorage.setItem(PJ_KEY,JSON.stringify(ps))}catch(e){}}
+function plan(p,o){let t=10;const r=p.steps.map((s,i)=>t+=s.m==='run'?8:0.8+stepCode(p,o,i).replace(/\s+/g,' ').length/20);const sc=Math.min(1,115/r[r.length-1]);return r.map(x=>Math.round(10+(x-10)*sc))}
+// ----- editor -----
+const ed=g('pjEd');
+function paint(){g('pjHl').innerHTML=hl(ed.value)+'\n ';g('pjGut').textContent=Array.from({length:ed.value.split('\n').length},(_,i)=>i+1).join('\n');sync()}
+function sync(){g('pjHl').scrollTop=ed.scrollTop;g('pjHl').scrollLeft=ed.scrollLeft;g('pjGut').scrollTop=ed.scrollTop}
+ed.addEventListener('scroll',sync);
+ed.addEventListener('input',()=>{ps.code=ed.value;save();paint();pjChecked=-1;status('','Code changed. Click Check when you are ready.');preview()});
+const VOID=/^(area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr)$/i;
+function put(text,after=''){const s=ed.selectionStart;ed.setRangeText(text+after,s,ed.selectionEnd,'end');ed.setSelectionRange(s+text.length,s+text.length);ed.dispatchEvent(new Event('input'))}
+ed.addEventListener('keydown',e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();check();return}
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ const v=ed.value,s=ed.selectionStart,z=ed.selectionEnd,ls=v.lastIndexOf('\n',s-1)+1,before=v.slice(ls,s);
+ if(e.key==='Tab'){e.preventDefault();put('  ');return}
+ if(e.key==='Enter'){e.preventDefault();let ind=before.match(/^ */)[0];if(/[{\[(]\s*$/.test(before)||/<[a-zA-Z][^<>\/]*>\s*$/.test(before)&&!/<(input|img|br|hr)\b/i.test(before))ind+='  ';put('\n'+ind);return}
+ if(s!==z||e.key.length!==1)return;
+ const next=v[s];
+ if((e.key===')'||e.key===']'||e.key==='}'||e.key==='"')&&next===e.key){e.preventDefault();ed.setSelectionRange(s+1,s+1);return}
+ if(e.key==='>'){const m=v.slice(0,s).match(/<([a-zA-Z][\w-]*)([^<>]*)$/);if(m&&!VOID.test(m[1])&&((m[2].match(/"/g)||[]).length%2===0)&&!v.slice(s).startsWith('</'+m[1])){e.preventDefault();put('>','</'+m[1]+'>');return}}
+ const pair={'(':')','[':']','{':'}','"':'"'}[e.key];
+ if(pair&&(!next||/[\s)\]},;>]/.test(next))){if(e.key==='"'&&/[\w"]$/.test(before))return;e.preventDefault();put(e.key,pair)}
+});
+for(const ev of ['paste','drop'])ed.addEventListener(ev,e=>{const s=proj()?.steps[ps.index];if(s&&s.m==='copy')return;e.preventDefault();status('bad','Pasting is off in this step. Type this part yourself!');flash('bad')});
+// ----- preview -----
+let pvTimer;
+const BSL='https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/';
+function pageHTML(code,title){return '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>'+esc(title||'My project')+'</title>\n<link rel="stylesheet" href="'+BSL+'css/bootstrap.min.css">\n</head>\n<body>\n<!-- student-code-start -->\n'+code+'\n<!-- student-code-end -->\n<script src="'+BSL+'js/bootstrap.bundle.min.js"></scr'+'ipt>\n</body>\n</html>\n'}
+function preview(){clearTimeout(pvTimer);pvTimer=setTimeout(()=>{g('pjErr').textContent='';g('pjPv').srcdoc=pageHTML('<script>window.onerror=function(m){parent.postMessage({pjErr:String(m)},"*")}</scr'+'ipt>\n'+ed.value,ps.o.title)},350)}
+addEventListener('message',e=>{if(e.source===g('pjPv').contentWindow&&e.data&&e.data.pjErr)g('pjErr').textContent='JavaScript says: '+e.data.pjErr+' (normal while a function is not finished yet)'});
+// ----- status -----
+function status(kind,text){const b=g('pjStatus');b.className='pjStatus '+kind;b.textContent=text}
+function flash(kind){const el=kind==='ok'?g('pjPv'):g('pjEdBox');el.classList.remove('flashOk','flashBad');void el.offsetWidth;el.classList.add(kind==='ok'?'flashOk':'flashBad');setTimeout(()=>el.classList.remove('flashOk','flashBad'),1500)}
+function check(){
+ const p=proj(),s=p.steps[ps.index];
+ if(!ed.value.trim()){status('bad','The code box is empty. Write the code from the right side in it.');flash('bad');return false}
+ const r=compare(ed.value,assemble(p,ps.o,ps.index));
+ if(r){flash('bad');const b=g('pjStatus');b.className='pjStatus bad';b.replaceChildren();const a=document.createElement('div');a.textContent='Not yet. '+r.msg;const pre=document.createElement('pre');pre.className='pjFail';pre.innerHTML=hl(r.code);b.append(a,pre);if(r.got!==undefined){const x=document.createElement('div');x.className='pjGot';x.textContent='You wrote: '+r.got;b.append(x)}goLine(r.line);return false}
+ if(s.m==='run'){if(!g('pjTested').checked){status('bad','Try every button in the preview, then tick the box.');flash('bad');return false}ps.done=true;save();g('pjParty').hidden=false;status('ok','Finished! Your project works.');flash('ok');pjChecked=ps.index;return true}
+ pjChecked=ps.index;status('ok','Correct! Look at the preview, then click Next.');flash('ok');return true;
+}
+function goLine(n){const ls=ed.value.split('\n');let p=0;for(let k=0;k<Math.min(n-1,ls.length);k++)p+=ls[k].length+1;ed.focus();ed.setSelectionRange(p,p);ed.scrollTop=Math.max(0,(n-4)*24)}
+// ----- step panel -----
+function codeHTML(code){return code.split('\n').map(l=>{const ind=l.match(/^ */)[0].length;return '<div class="ln">'+(ind?'<span class="dot">'+'·'.repeat(ind)+'</span>':'')+(l.slice(ind)?hl(l.slice(ind)):'&nbsp;')+'</div>'}).join('')}
+function show(){
+ const p=proj(),i=ps.index,s=p.steps[i],n=p.steps.length,code=stepCode(p,ps.o,i);
+ g('pjHead').textContent='Step '+(i+1)+' of '+n+' · '+s.t;g('pjBar').style.width=((i+1)/n*100)+'%';
+ g('pjCodeBox').hidden=!code;g('pjRunBox').hidden=s.m!=='run';
+ g('pjBadge').className='pjBadge '+(s.m==='copy'?'copy':'type');g('pjBadge').textContent=s.m==='copy'?'You may copy this part':'Type this part yourself';
+ g('pjCopy').hidden=s.m!=='copy';g('pjCode').className='pjCode'+(s.m==='copy'?' canCopy':'');g('pjCode').innerHTML=codeHTML(code);
+ g('pjWhere').textContent=code?'Where: '+where(p,i):'';
+ const pl=plan(p,ps.o);g('pjClock').textContent='Time plan: finish this step by minute '+pl[i]+' (the project ends at minute '+pl[pl.length-1]+').';
+ g('pjTested').checked=!!ps.done;g('pjParty').hidden=!(ps.done&&s.m==='run');
+ g('pjBack').disabled=i===0;g('pjNext').disabled=i===n-1;
+ g('pjMap').replaceChildren(...p.steps.map((st,k)=>{const b=document.createElement('button');b.type='button';b.textContent=String(k+1);b.title=st.t;b.className=k===i?'now':k<ps.max?'done':k<=ps.max?'':'todo';
+  b.onclick=()=>{if(k>ps.max){status('bad','Finish step '+(ps.max+1)+' first.');return}ps.index=k;pjChecked=-1;save();show();status('','')};return b}));
+ drawOpts();
+}
+function setOpt(patch){ps.o={...ps.o,...patch};save();pjChecked=-1;g('pjCode').innerHTML=codeHTML(stepCode(proj(),ps.o,ps.index));status('','Choice saved. The code on the right changed: write it with your choice.')}
+function drawOpts(){
+ const box=g('pjOpts');box.replaceChildren();const p=proj(),s=p.steps[ps.index];
+ const base={title:['Title','text'],sub:['Text under the title','text'],color:['Main color','bs']};
+ for(const k of s.opts||[]){
+  const [label,type,values]=base[k]||p.opts[k];
+  if(type==='bs'||type==='choice'){
+   const h=document.createElement('p');h.className='pjOptL';h.textContent=label;box.append(h);const row=document.createElement('div');row.className='pjChoices';
+   for(const v of type==='bs'?PJ_COLORS:values){const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',String(ps.o[k]===v));
+    if(type==='bs'){b.className='pjSw text-bg-'+v;b.textContent=v}else b.textContent=v;
+    b.onclick=()=>{setOpt({[k]:v});drawOpts()};row.append(b)}
+   box.append(row);
+  }else{const l=document.createElement('label');l.className='pjOptT';l.textContent=label;const inp=document.createElement('input');inp.maxLength=60;inp.value=ps.o[k]||'';inp.oninput=()=>setOpt({[k]:inp.value});l.append(inp);box.append(l)}
+ }
+}
+g('pjBack').onclick=()=>{if(ps.index>0){ps.index--;pjChecked=-1;save();show();status('','')}};
+g('pjNext').onclick=()=>{const p=proj();if(ps.index>=p.steps.length-1)return;if(pjChecked!==ps.index&&!check())return;ps.index++;ps.max=Math.max(ps.max,ps.index);pjChecked=-1;save();show();status('','Great! Next step. Read “Where” to see where the new code goes.');ed.focus()};
+g('pjCheck').onclick=check;
+g('pjTested').onchange=()=>{ps.done=false;save();g('pjParty').hidden=true};
+g('pjCopy').onclick=async()=>{try{await navigator.clipboard.writeText(stepCode(proj(),ps.o,ps.index));status('','Copied. Click in your code box at the right place and paste (Ctrl + V).')}catch(e){status('','Select the code with the mouse and copy it (Ctrl + C).')}};
+document.addEventListener('copy',e=>{const sel=getSelection();const el=sel&&sel.anchorNode&&sel.anchorNode.parentElement;if(!el)return;
+ if(el.closest('#pjCode.canCopy')){e.preventDefault();e.clipboardData.setData('text/plain',stepCode(proj(),ps.o,ps.index));return}
+ if(el.closest('#pjCode,.pjFail')){e.preventDefault();status('bad','Copying is off in this step. Type it yourself!')}});
+document.addEventListener('contextmenu',e=>{if(e.target.closest?.('#pjCode:not(.canCopy)'))e.preventDefault()});
+// ----- files -----
+let dl=null;(async()=>{try{dl=await window.claude?.use?.('downloads')}catch(e){dl=null}})();
+function fname(){return (ps.o.title||'my_project').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,40)||'my_project'}
+g('pjDl').onclick=async()=>{
+ const info=btoa(unescape(encodeURIComponent(JSON.stringify({v:1,name:ps.name,id:ps.id,o:ps.o,index:ps.index,max:ps.max,done:ps.done}))));
+ const data=pageHTML(ed.value,ps.o.title)+'<!-- '+PJ_MARK+info+' -->\n',name=fname()+'.html',blob=new Blob([data],{type:'text/html'});
+ if(dl){try{await dl.save({filename:name,data:blob});status('ok','Downloaded '+name+'. Open it in a browser. Next time click Import to continue.');return}catch(e){}}
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();status('ok','Downloaded '+name+'.')}catch(e){}
+};
+g('pjImport').onclick=g('pjImportStart').onclick=()=>g('pjFile').click();
+g('pjFile').onchange=async()=>{
+ const f=g('pjFile').files[0];if(!f)return;
+ try{const raw=(await f.text()).replace(/\r\n/g,'\n'),at=raw.lastIndexOf(PJ_MARK);if(at<0)throw 0;
+  const info=JSON.parse(decodeURIComponent(escape(atob(raw.slice(at+PJ_MARK.length).split('-->')[0].trim()))));
+  const a=raw.indexOf('<!-- student-code-start -->\n'),z=raw.indexOf('\n<!-- student-code-end -->');
+  const p=PJ_PROJECTS.find(x=>x.id===info.id);if(!p||a<0||z<0)throw 0;
+  ps={v:1,name:info.name||'Student',id:p.id,o:{...defaults(p),...info.o},code:raw.slice(a+28,z),index:Math.min(info.index|0,p.steps.length-1),max:Math.min(info.max|0,p.steps.length-1),done:!!info.done};
+  save();openWork();status('ok','Your work is back. Continue where you stopped.');
+ }catch(e){g('pjMsg').textContent='This file could not be opened. Choose a project file you downloaded here.'}
+ finally{g('pjFile').value=''}
+};
+// ----- screens -----
+function openWork(){g('pjStart').hidden=true;g('pjWork').hidden=false;g('pjWho').textContent=ps.name+' · '+proj().name;ed.value=ps.code||'';paint();pjChecked=-1;show();preview();status('',ps.code?'':'Start with step 1: copy the frame on the right into the black box.')}
+function openList(){
+ g('pjStart').hidden=false;g('pjWork').hidden=true;g('pjWho').textContent='';
+ let saved=null;try{saved=JSON.parse(localStorage.getItem(PJ_KEY))}catch(e){}
+ const sp=saved&&PJ_PROJECTS.find(x=>x.id===saved.id);g('pjResume').hidden=!sp;
+ if(sp){g('pjResume').textContent='Continue: '+saved.name+' · '+sp.name+' · step '+(saved.index+1);g('pjResume').onclick=()=>{ps=saved;openWork()}}
+ const grid=g('pjGrid');grid.replaceChildren();
+ PJ_PROJECTS.forEach((p,k)=>{const pl=plan(p,defaults(p)),b=document.createElement('button');b.type='button';b.className='pjCard';
+  b.innerHTML='<div class="pjMini"></div><div class="pjTxt"><h3></h3><p></p><span></span></div>';
+  b.querySelector('.pjMini').classList.add('text-bg-'+p.d.color);b.querySelector('.pjMini').textContent=p.name;
+  b.querySelector('h3').textContent=(k+1)+'. '+p.name;b.querySelector('p').textContent=p.desc;
+  b.querySelector('span').textContent='Medium · '+p.steps.length+' steps · about '+pl[pl.length-1]+' min';
+  b.onclick=()=>{const name=g('pjName').value.trim()||g('student').value.trim();if(!name){g('pjMsg').textContent='Write your name first.';g('pjName').focus();return}
+   ps={v:1,name,id:p.id,o:defaults(p),code:'',index:0,max:0,done:false};save();openWork()};
+  grid.append(b)});
+}
+g('pjOpen').onclick=()=>{g('start').hidden=true;g('pjApp').hidden=false;g('pjName').value=g('student').value;openList()};
+g('pjHome').onclick=()=>{if(!g('pjWork').hidden){save();openList();return}g('pjApp').hidden=true;g('start').hidden=false};
+g('pjList').onclick=()=>{save();openList()};
+// for tests
+window.PJ_TEST={assemble,stepCode,compare,plan,defaults};
+})();
 
 </script>
 </body>
