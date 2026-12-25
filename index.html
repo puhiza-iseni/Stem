@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>StemLab Studio · Code workspace</title>
-<meta name="claude:search" content="StemLab Studio, with 12 step-by-step Bootstrap and JavaScript projects (Dice Roller, Fact Machine, Color Changer, Quiz, Coin Clicker, Stopwatch, Snack Shop, Story Maker, Calculator, Day and Night, Rocket Countdown, Pizza Builder). Also a coding course for students where they build a Bootstrap website step by step in about 24 steps: navbar, photo carousel, title and text, button, 2 to 4 cards with text, photo or button, an optional form, footer and JavaScript. Students choose options and write their own text, then type the code themselves and each step is checked. Also a website builder with typing practice, a free editor, live preview, Run and download.">
+<meta name="claude:search" content="StemLab Studio, with 12 step-by-step Bootstrap and JavaScript projects (Dice Roller, Fact Machine, Color Changer, Quiz, Coin Clicker, Stopwatch, Snack Shop, Story Maker, Calculator, Day and Night, Rocket Countdown, Pizza Builder). Also a coding course for students where they build a simple Bootstrap website step by step in 18 short steps: navbar, photo carousel, title and text, button, 3 cards, a button with a small function and a footer. Students choose options and write their own text, then type the code themselves and each step is checked. Also a website builder with typing practice, a free editor, live preview, Run and download.">
 <style>
 *{box-sizing:border-box} :root{font-family:system-ui,Arial,sans-serif;color:#202124;background:#f4f5f7;font-size:16px} body{margin:0} button,input,select,textarea{font:inherit} button,a,select{cursor:pointer} button{border:1px solid #c9cdd3;background:white;color:#202124;border-radius:9px;padding:10px 14px;font-weight:600} button:hover{background:#edf0f4} button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #5583e8;outline-offset:2px} button.primary{background:#ed5600;color:white;border-color:#ed5600} button.primary:hover{background:#c84900} button:disabled{opacity:.5;cursor:default} a{color:#234eaa} h1,h2,h3,p{margin:0} h1{font-size:24px} h2{font-size:21px} h3{font-size:17px} .muted,small{color:#505762} .shell{max-width:1480px;margin:auto;padding:16px} .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0 18px} .brand{font-weight:800} .brand span{color:#d84c00} .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center} .top .actions{margin-left:auto} .card{background:white;border:1px solid #d7dbe1;border-radius:14px;padding:18px;min-width:0} .start{max-width:620px;margin:4vh auto} .start h2{margin-bottom:8px} label{display:grid;gap:5px;font-weight:600} input:not([type=color]),select,textarea{border:1px solid #c9cdd3;border-radius:8px;background:white;color:#202124;padding:10px;min-width:0;width:100%} .fields{display:grid;gap:14px;margin:15px 0} .layout{display:grid;grid-template-columns:minmax(260px,340px) minmax(300px,1fr) minmax(240px,.85fr);gap:14px;align-items:start} .step{display:flex;gap:9px;align-items:center;margin:16px 0 9px;font-weight:700} .num{display:grid;place-items:center;border-radius:50%;width:26px;height:26px;background:#24272c;color:white;font-size:14px;flex-shrink:0} .categories{display:grid;grid-template-columns:1fr 1fr;gap:7px} .categories button[aria-pressed=true],.tabs button[aria-pressed=true]{background:#24272c;color:white;border-color:#24272c} .guide{display:grid;gap:9px} .hint{background:#f2f4f7;border-radius:9px;padding:10px 12px;font-size:14px;line-height:1.5} .mini{width:100%;height:140px;border:1px solid #d7dbe1;border-radius:8px;background:white} details{margin:12px 0} summary{cursor:pointer;font-weight:650} pre,textarea.code{font:13px/1.55 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere} pre{background:#f1f3f6;padding:12px;border-radius:8px;max-height:280px;overflow:auto} textarea.code{resize:vertical;min-height:360px;background:#191b20;color:#f4f5f7;white-space:pre;overflow:auto;tab-size:2} .tabs{display:flex;gap:6px;margin:12px 0} .tabs button{flex:1;padding:8px}.tabs button[aria-pressed=true]{background:#24272c;color:white;border-color:#24272c} .preview{width:100%;height:440px;border:1px solid #d7dbe1;border-radius:8px;background:white;margin-top:12px} .status{min-height:24px;margin-top:10px;font-size:14px;color:#374151} .smallrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px} .smallrow>*{flex:1} [hidden]{display:none!important} .sub{margin-top:6px;line-height:1.45;font-size:14px;color:#505762} .colorrow{display:flex;gap:10px;align-items:center} input[type=color]{height:36px;width:54px;border:1px solid #c9cdd3;border-radius:6px;background:white} @media(max-width:1050px){.layout{grid-template-columns:minmax(260px,330px) minmax(0,1fr)}.previewcard{grid-column:2}.preview{height:300px}} @media(max-width:660px){.layout{grid-template-columns:1fr}.previewcard{grid-column:auto}.shell{padding:10px}.top .actions{margin-left:0}.card{padding:13px}}
 
@@ -1220,6 +1220,74 @@ $('startLab').onclick=e=>{
 };
 $('codeLabBtn').onclick=$('openCodeLab').onclick=openLab;
 $('labClose').onclick=closeLab;
+
+// ===== Simpler Code Lab: shorter steps, no carousel buttons, no form, a small onclick function =====
+(()=>{
+ const off=k=>{const l=K(k);if(l)l.when=()=>false};
+ const set=(k,x)=>{const l=K(k);if(l)Object.assign(l,{simple:true},x)};
+ const el=(c,s)=>c.doc.querySelector(s);
+ // Navbar: color in the first step
+ set(0,{title:'Create the navbar',opts:[['navColor','Navbar color','choice',Object.keys(NAVC)]],hint:'Start in the empty HTML box.',
+  code:o=>'<nav class="navbar navbar-expand '+NAVC[o.navColor][0]+'" data-bs-theme="'+NAVC[o.navColor][1]+'"></nav>',
+  check:c=>{const n=el(c,'nav.navbar.navbar-expand'),v=NAVC[O(c).navColor];return !!n&&n.classList.contains(v[0])&&n.dataset.bsTheme===v[1]}});
+ off(1);
+ set(2,{title:'Add the brand',opts:[['brand','Your website name','text']],hint:'Write it inside the nav.',
+  code:o=>'<div class="container">\n  <a class="navbar-brand" href="#home">'+esc(o.brand)+'</a>\n</div>',
+  check:c=>{const a=el(c,'nav .container a.navbar-brand');return !!a&&SAME(a.textContent,O(c).brand)}});
+ set(3,{title:'Write the menu links',opts:[['l1','First link','text'],['l2','Second link','text'],['l3','Third link','text']],hint:'Write it inside the container, after the brand link.',
+  code:o=>'<div class="navbar-nav">\n  <a class="nav-link" href="#home">'+esc(o.l1)+'</a>\n  <a class="nav-link" href="#about">'+esc(o.l2)+'</a>\n  <a class="nav-link" href="#contact">'+esc(o.l3)+'</a>\n</div>',
+  check:c=>[['home','l1'],['about','l2'],['contact','l3']].every(([x,k])=>{const a=el(c,'nav .navbar-nav a.nav-link[href="#'+x+'"]');return !!a&&SAME(a.textContent,O(c)[k])})});
+ // Carousel: slides change by themselves, no buttons
+ set(4,{title:'Start the carousel',opts:[],hint:'Write it after the nav, below </nav>.',
+  code:'<div id="showcase" class="carousel slide" data-bs-ride="carousel">\n  <div class="carousel-inner"></div>\n</div>',
+  check:c=>!!el(c,'#showcase.carousel.slide .carousel-inner')});
+ off(7);
+ // Title, text, button
+ set(8,{title:'Write the title',opts:[['title','Your title','text']],hint:'Write it after the carousel.',
+  code:o=>'<header id="home" class="container py-4 text-center">\n  <h1>'+esc(o.title)+'</h1>\n</header>',
+  check:c=>{const h=el(c,'header#home h1');return !!h&&SAME(h.textContent,O(c).title)}});
+ set(9,{title:'Add the text',opts:[['lead','Your introduction text','text']],hint:'Write it inside the header, after the h1.',
+  code:o=>'<p class="lead">'+esc(o.lead)+'</p>',
+  check:c=>{const p=el(c,'header#home p.lead');return !!p&&SAME(p.textContent,O(c).lead)}});
+ set(10,{title:'Add a button',opts:[['btnText','Button text','text'],['btnColor','Button color','choice',['primary','success','danger','dark']]],hint:'Write it inside the header, after the text.',
+  code:o=>'<a class="btn btn-'+o.btnColor+' btn-lg" href="#about">'+esc(o.btnText)+'</a>',
+  check:c=>{const a=el(c,'header#home a.btn.btn-'+O(c).btnColor);return !!a&&SAME(a.textContent,O(c).btnText)}});
+ // Three simple cards
+ set(11,{title:'Start the cards',opts:[],choice:undefined,hint:'Write it after the header.',
+  code:'<section id="featureGrid" class="container">\n  <div class="row row-cols-3 g-3"></div>\n</section>',
+  check:c=>!!el(c,'#featureGrid .row.row-cols-3')});
+ for(const n of [0,1,2,3]){const l=courseSteps.find(x=>x.card===n);if(!l)continue;Object.assign(l,{simple:true,title:'Card '+(n+1),hint:'Write it inside the row, below the cards you already have.',
+  code:o=>{const k=getCourse().settings.cards[n]||{};return '<div class="col">\n  <div class="card p-3">\n    <h3>'+esc(k.title||'Card '+(n+1))+'</h3>\n    <p>'+esc(k.text||'Write your text on the right')+'</p>\n  </div>\n</div>'},
+  check:c=>{const k=c.settings.cards[n],card=c.doc.querySelectorAll('#featureGrid .col .card')[n];if(!card)return false;const h=card.querySelector('h3'),p=card.querySelector('p');return !!h&&!!p&&SAME(h.textContent,k.title)&&SAME(p.textContent,k.text)}})}
+ // A button that runs a function (no form)
+ set(16,{title:'A button that does something',opts:[['clickText','Button text','text']],choice:undefined,hint:'Write it after the cards section.',when:undefined,
+  code:o=>'<div class="container py-4 text-center">\n  <button class="btn btn-success btn-lg" onclick="hello()">'+esc(o.clickText)+'</button>',
+  check:c=>{const b=el(c,'button[onclick]');return !!b&&/hello\(\)/.test(b.getAttribute('onclick'))&&SAME(b.textContent,O(c).clickText)}});
+ set(17,{title:'The place for the message',opts:[],hint:'Write it below the button.',when:undefined,
+  code:'  <p id="message" class="fs-4 mt-3"></p>\n</div>',
+  check:c=>!!el(c,'p#message')});
+ off(18);
+ set(19,{title:'Write the footer',opts:[['footer','Footer text','text']],hint:'Write it at the very end, after everything.',
+  code:o=>'<footer id="contact" class="bg-dark text-white text-center p-3">'+esc(o.footer)+'</footer>',
+  check:c=>{const f=el(c,'footer#contact');return !!f&&HAS(f.textContent,O(c).footer)}});
+ // JavaScript: one small function
+ set(24,{title:'The function',opts:[['msg','Message','text']],hint:'Start in the empty JS box.',
+  code:o=>'function hello() {\n  document.getElementById("message").textContent = "'+String(o.msg).replace(/\\/g,'\\\\').replace(/"/g,'\\"')+'";\n}',
+  check:c=>/function\s+hello\s*\(\s*\)\s*\{[\s\S]*getElementById\(\s*["']message["']\s*\)\s*\.\s*textContent\s*=/.test(c.js)&&c.js.includes(O(c).msg)});
+ for(const k of [25,26,27,28,29])off(k);
+ // texts of simple steps come from the step itself
+ const oldTexts=stepTexts;
+ stepTexts=function(c,i){const l=courseSteps[i];if(!l.simple)return oldTexts(c,i);const o=c.settings.o;return [l.title,l.hint,typeof l.code==='function'?l.code(o):l.code]};
+ const oldOpts=defaultOptions;
+ defaultOptions=function(){return {...oldOpts(),btnSize:'big',clickText:'Click me',msg:'You made your first website!'}};
+ defaults=function(){return {count:3,form:false,o:defaultOptions(),cards:[{title:'Fun',text:'We play games together.',parts:['Text']},{title:'Learn',text:'We learn to code.',parts:['Text']},{title:'Friends',text:'We make new friends.',parts:['Text']},{title:'',text:'',parts:['Text']}]}};
+ emptyCourse=function(){return {version:5,html:'',css:'',js:'',index:0,complete:false,tested:false,settings:defaults()}};
+ getCourse=function(){const c=state.course;if(!c||c.version!==5)return emptyCourse();c.settings.o={...defaultOptions(),...(c.settings.o||{})};c.settings.form=false;c.settings.count=3;return c};
+ // cards: only title and text to write, no content buttons
+ const oldChoices=drawChoices;
+ drawChoices=function(){oldChoices();const box=$('labChoices');[...box.querySelectorAll('p')].forEach(p=>{if(p.textContent==='Card content'){const row=p.nextElementSibling;p.remove();if(row&&row.classList.contains('choiceGroup'))row.remove()}})};
+ $('labTestLabel').lastChild.textContent=' I tested the menu, the carousel and the button.';
+})();
 
 // ===== 12 projects: Bootstrap design + JavaScript, step by step =====
 // Each block: [title, mode, part, code, extra]. mode: 'copy' (may paste) or 'type'. part: 'html' or 'js'.
